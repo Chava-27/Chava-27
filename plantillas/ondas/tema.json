@@ -130,5 +130,23 @@
         "#5fb7e0"
       ]
     }
+  },
+  "banner": {
+    "titulo": "Chava_27",
+    "frase": "Automatizo lo que no quiero hacer dos veces",
+    "alto": 260,
+    "colores": [
+      "#2c5364",
+      "#203a43",
+      "#0f2027"
+    ],
+    "mar": [
+      "#0f2027",
+      "#162c35",
+      "#203a43"
+    ],
+    "texto": "#ffffff",
+    "titulo_y": 0.34,
+    "frase_y": 0.555
   }
 }

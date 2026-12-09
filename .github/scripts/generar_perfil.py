@@ -423,6 +423,38 @@ def chip(x, y, texto, t, acento, retraso):
             f'<text x="{x + ancho / 2:.1f}" y="{y + 23}" text-anchor="middle" class="chip">{e(texto)}</text>{entrada(retraso, 8)}</g>'), ancho
 
 
+def svg_banner():
+    """Encabezado de ondas (como el de capsule-render) con un mar oscuro más grande al fondo.
+    Fondo transparente: sirve igual en modo claro y oscuro."""
+    b = TEMA["banner"]
+    w, h = ANCHO, b["alto"]
+    def ola(bordes, fase, dur, relleno, op):
+        # Cada forma cuelga desde arriba y termina en un borde ondulado; se anima entre varias formas.
+        def forma(y0, y1, y2):
+            return f"M0 0L0 {y0}Q{w / 4:.0f} {y1} {w / 2:.0f} {(y0 + y2) / 2:.0f}T{w} {y2}L{w} 0Z"
+        valores = ";".join(forma(*v) for v in bordes + bordes[:1])
+        return (f'<path d="{forma(*bordes[0])}" fill="{relleno}" opacity="{op}">'
+                f'<animate attributeName="d" dur="{dur}s" begin="{fase}s" repeatCount="indefinite" calcMode="spline" '
+                f'keyTimes="0;.333;.667;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="{valores}"/></path>')
+    c, m = b["colores"], b["mar"]
+    paradas = lambda cs: "".join(f'<stop offset="{i / (len(cs) - 1):.2f}" stop-color="{x}"/>' for i, x in enumerate(cs))
+    k = h / 240
+    esc = lambda tri: [tuple(round(v * k) for v in t) for t in tri]
+    cuerpo = (
+        # El mar: la capa más oscura, más honda y con oleaje más grande.
+        ola(esc([(205, 250, 215), (225, 185, 235), (195, 235, 200)]), 0, 16, "url(#mar)", .75)
+        + ola(esc([(160, 200, 195), (185, 200, 170), (205, 175, 170)]), 0, 20, "url(#g)", .4)
+        + ola(esc([(175, 220, 200), (190, 160, 180), (185, 165, 205)]), -10, 20, "url(#g)", .4))
+    texto = (f'<text x="50%" y="{b["titulo_y"] * 100:.0f}%" text-anchor="middle" dominant-baseline="middle" class="n">{e(b["titulo"])}</text>'
+             f'<text x="50%" y="{b["frase_y"] * 100:.0f}%" text-anchor="middle" dominant-baseline="middle" class="f">{e(b["frase"])}</text>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{e(b["titulo"])}">'
+            f'<style>text{{font-family:-apple-system,BlinkMacSystemFont,{FUENTE};fill:{b["texto"]}}}'
+            f'.n{{font-size:72px;font-weight:700}}.f{{font-size:19px;font-weight:500}}</style>'
+            f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0">{paradas(c)}</linearGradient>'
+            f'<linearGradient id="mar" x1="0" y1="0" x2="1" y2="0">{paradas(m)}</linearGradient></defs>'
+            f'{cuerpo}<g>{texto}{entrada(0.1, 0, 1.1)}</g></svg>')
+
+
 def color_de(t, clave):
     """'marca' → t['marca']; 'ola.1' → t['ola'][1]; '#abc' se usa tal cual."""
     if clave.startswith("#"):
@@ -640,6 +672,8 @@ def main():
         anios = int(m.group(1)) if m else None
     lenguaje_top = max(lenguajes.items(), key=lambda x: x[1])[0] if lenguajes else None
 
+    if "banner" in TEMA:
+        (ASSETS / "banner.svg").write_text(svg_banner(), encoding="utf-8")
     for modo, t in TEMAS.items():
         archivos = {
             "divisor": svg_divisor(t),

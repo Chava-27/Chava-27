@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=240&section=header&reversal=false&text=Chava_27&fontSize=72&fontColor=ffffff&animation=fadeIn&fontAlignY=40&desc=Automatizo%20lo%20que%20no%20quiero%20hacer%20dos%20veces&descAlignY=60&descSize=19" alt="Chava_27" width="100%" />
+  <img width="100%" src="assets/banner.svg" alt="Chava_27 · Automatizo lo que no quiero hacer dos veces" />
 </p>
 
 <!-- INSIGNIAS:INICIO -->
