@@ -37,18 +37,18 @@ FUENTE = "'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif"
 # un solo tono, de "sin actividad" a "mucha").
 TEMAS = {
     "oscuro": {
-        "fondo": "#0f2027", "fondo2": "#203a43", "borde": "#2c5364", "tinta": "#e3f1f4", "tinta2": "#93b4bd",
-        "titulo": "#5cc8e0", "marca": "#2ea8d8", "punto": "#7fdbca", "brillo": "#2ea8d8",
-        "degradado": ["#2ea8d8", "#7fdbca", "#4f8fc0"],
-        "ola": ["#2c5364", "#2ea8d8"],
-        "rampa": ["#183039", "#1d4b5a", "#22697e", "#2b8fab", "#5cc8e0"],
+        "fondo": "#162a33", "fondo2": "#243f4a", "borde": "#36596a", "tinta": "#e6eef1", "tinta2": "#a5bcc5",
+        "titulo": "#a9cbd8", "marca": "#6f9fb3", "punto": "#9ec3cf", "brillo": "#5f8ea1",
+        "degradado": ["#8fb8c9", "#6f9fb3", "#4f7f93"],
+        "ola": ["#36596a", "#5f8ea1"],
+        "rampa": ["#223a44", "#2f5262", "#3f6d80", "#5b8ea3", "#8fbccc"],
     },
     "claro": {
-        "fondo": "#ffffff", "fondo2": "#eaf4f7", "borde": "#c9dde3", "tinta": "#10252c", "tinta2": "#4d6a73",
-        "titulo": "#17708c", "marca": "#1b82a8", "punto": "#22857a", "brillo": "#2ea8d8",
-        "degradado": ["#17708c", "#22857a", "#2c5364"],
-        "ola": ["#b4d3dc", "#2ea8d8"],
-        "rampa": ["#e8eff1", "#bfe0e8", "#7cc3d4", "#2e93b0", "#1b5f75"],
+        "fondo": "#ffffff", "fondo2": "#eef3f5", "borde": "#cbd9df", "tinta": "#14252c", "tinta2": "#4f646c",
+        "titulo": "#2c5364", "marca": "#3d6b7e", "punto": "#4f7f93", "brillo": "#5f8ea1",
+        "degradado": ["#2c5364", "#4f7f93", "#203a43"],
+        "ola": ["#c7d7de", "#5f8ea1"],
+        "rampa": ["#e7eef1", "#c3d6de", "#8fb2c1", "#55849a", "#2c5364"],
     },
 }
 
@@ -387,9 +387,9 @@ def chip(x, y, texto, t, acento, retraso):
             f'<text x="{x + ancho / 2:.1f}" y="{y + 23}" text-anchor="middle" class="chip">{e(texto)}</text>{entrada(retraso, 8)}</g>'), ancho
 
 
-def svg_hero(t, anios, local, lenguaje_top):
+def svg_hero(t, anios, local, lenguaje_top, estrellas=None):
     """Encabezado: nombre, estado de hoy y un grafo vivo de los proyectos recientes."""
-    ancho, alto = ANCHO, 310
+    ancho, alto = ANCHO, 340
     d0, d1, d2 = t["degradado"]
     tot = (local or {}).get("totales", {})
     recientes = (local or {}).get("recientes", [])[:6]
@@ -397,48 +397,49 @@ def svg_hero(t, anios, local, lenguaje_top):
 
     defs = (
         f'<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["fondo"]}"/><stop offset="1" stop-color="{t["fondo2"]}"/></linearGradient>'
+        f'<pattern id="pt" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="{t["marca"]}" opacity=".16"/></pattern>'
         f'<radialGradient id="glow" cx="0.8" cy="0.5" r="0.45"><stop offset="0" stop-color="{t["brillo"]}" stop-opacity=".30"/><stop offset="1" stop-color="{t["brillo"]}" stop-opacity="0"/></radialGradient>'
+        f'<linearGradient id="nombre" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="{d0}"/><stop offset=".5" stop-color="{d1}"/><stop offset="1" stop-color="{d2}"/>'
+        f'<animateTransform attributeName="gradientTransform" type="translate" values="-0.4 0;0.4 0;-0.4 0" dur="8s" repeatCount="indefinite"/></linearGradient>'
         f'<linearGradient id="arista" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{d0}" stop-opacity=".95"/><stop offset="1" stop-color="{d1}" stop-opacity=".4"/></linearGradient>'
         f'<linearGradient id="barrido" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t["marca"]}" stop-opacity="0"/>'
         f'<stop offset=".5" stop-color="{t["marca"]}" stop-opacity=".10"/><stop offset="1" stop-color="{t["marca"]}" stop-opacity="0"/></linearGradient>'
         f'<clipPath id="caja"><rect x="1" y="1" rx="18" width="{ancho - 2}" height="{alto - 2}"/></clipPath></defs>'
     )
-    estilo = (f"<style>text{{font-family:{FUENTE}}}.ti{{fill:{t['titulo']};font-size:24px;font-weight:700}}"
-              f".tag{{fill:{t['tinta2']};font-size:16px}}.est{{fill:{t['tinta']};font-size:15.5px;font-family:{MONO}}}"
+    estilo = (f"<style>text{{font-family:{FUENTE}}}.n{{font-size:72px;font-weight:800;letter-spacing:-1.5px}}"
+              f".tag{{fill:{t['tinta2']};font-size:21px}}.est{{fill:{t['tinta']};font-size:15.5px;font-family:{MONO}}}"
               f".chip{{fill:{t['tinta']};font-size:15.5px;font-family:{MONO}}}.nl{{fill:{t['tinta2']};font-size:13.5px;font-family:{MONO}}}"
               f".nc{{fill:{t['fondo']};font-size:16px;font-weight:800;font-family:{MONO}}}</style>")
 
     cuerpo = (f'<rect x=".5" y=".5" rx="18" width="{ancho - 1}" height="{alto - 1}" fill="url(#bg)" stroke="{t["borde"]}"/>'
-              f'<g clip-path="url(#caja)">'
+              f'<g clip-path="url(#caja)"><rect width="{ancho}" height="{alto}" fill="url(#pt)"/>'
               f'<rect width="{ancho}" height="{alto}" fill="url(#glow)"><animate attributeName="opacity" values="1;.5;1" dur="6s" repeatCount="indefinite"/></rect>'
               # Un barrido de luz que cruza la tarjeta cada tanto, como un escáner.
-              f'<rect y="0" width="220" height="{alto}" fill="url(#barrido)" x="-240"><animate attributeName="x" values="-240;{ancho + 20}" dur="7s" repeatCount="indefinite"/></rect></g>')
+              f'<rect y="0" width="220" height="{alto}" fill="url(#barrido)" x="-240"><animate attributeName="x" values="-240;{ancho + 20}" dur="7s" repeatCount="indefinite"/></rect>'
+              f'{olas(ancho, alto, t, 22)}</g>')
 
-    cuerpo += f'<g clip-path="url(#caja)">{olas(ancho, alto, t)}</g>'
-    cuerpo += (f'<rect x="40" y="0" width="220" height="3" rx="1.5" fill="url(#arista)"/>'
-               f'<text x="40" y="48" class="ti">Ahora mismo</text>'
-               f'<text x="40" y="74" class="tag">Lo que se mueve en mi carpeta de proyectos</text>')
     # Estado de hoy, con un pulso como de "en línea".
     estado = f"activo · último commit {ultimo:%d/%m/%Y}" if ultimo else "construyendo cosas"
-    cuerpo += (f'<g><circle cx="48" cy="112" r="6" fill="{t["marca"]}"><animate attributeName="r" values="6;11;6" dur="2.4s" repeatCount="indefinite"/>'
+    cuerpo += (f'<g><circle cx="48" cy="58" r="6" fill="{t["marca"]}"><animate attributeName="r" values="6;11;6" dur="2.4s" repeatCount="indefinite"/>'
                f'<animate attributeName="opacity" values=".8;0;.8" dur="2.4s" repeatCount="indefinite"/></circle>'
-               f'<circle cx="48" cy="112" r="5.5" fill="{t["marca"]}"/><text x="66" y="117" class="est">{e(estado)}</text>{entrada(0.1, 6)}</g>')
-    if recientes:
-        p = recientes[0]
-        quien = p["nombre"] if p["nombre"] != "Proyecto privado" else "un proyecto privado"
-        cuerpo += (f'<g><text x="42" y="268" class="tag">Último en moverse: <tspan fill="{t["tinta"]}" font-weight="700">{e(quien)}</tspan>'
-                   f'{" · " + e(CORTOS.get(p.get("lenguaje") or "", p.get("lenguaje") or "")) if p.get("lenguaje") else ""}</text>{entrada(0.8, 8)}</g>')
+               f'<circle cx="48" cy="58" r="5.5" fill="{t["marca"]}"/><text x="66" y="63" class="est">{e(estado)}</text>{entrada(0, 6)}</g>')
+    cuerpo += (f'<g><text x="40" y="146" class="n" fill="url(#nombre)">Chava_27</text>'
+               f'<rect x="378" y="96" width="5" height="54" rx="2" fill="{t["marca"]}"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></rect>'
+               f'{entrada(0.15, 14)}</g>')
+    cuerpo += f'<g><text x="42" y="184" class="tag">Automatizo lo que no quiero hacer dos veces.</text>{entrada(0.3, 10)}</g>'
 
     chips = []
     if anios:
         chips.append((f"{anios} años", False))
+    if estrellas is not None:
+        chips.append((f"★ {estrellas} estrella{'s' if estrellas != 1 else ''}", False))
     if lenguaje_top:
         chips.append((CORTOS.get(lenguaje_top, lenguaje_top) + " · Python · SQL", True))
     if tot.get("commits_7") is not None:
         chips.append((f"{tot['commits_7']} commits esta semana", False))
     if tot.get("proyectos_activos_30"):
         chips.append((f"{tot['proyectos_activos_30']} proyectos activos", False))
-    x, y = 42, 140
+    x, y = 42, 212
     for i, (texto, acento) in enumerate(chips):
         w = 24 + len(texto) * 9.3
         if x + w > 560:
@@ -448,7 +449,7 @@ def svg_hero(t, anios, local, lenguaje_top):
         x += w + 10
 
     # Grafo: el centro soy yo; cada nodo, un proyecto reciente (tamaño = commits en 30 días).
-    cx, cy, radio = 700, 150, 100
+    cx, cy, radio = 700, 166, 106
     grafo = ""
     for i, p in enumerate(recientes):
         ang = -math.pi / 2 + 2 * math.pi * i / max(len(recientes), 1)
@@ -587,7 +588,7 @@ def lineas_animadas(anios, local, repos, cfg):
         t = local["totales"]
         if t["commits_7"]:
             proy = t["proyectos_activos_30"]
-            lineas.append(f"Esta semana: {t['commits_7']} commits · {proy} proyecto{'s' if proy != 1 else ''} activo{'s' if proy != 1 else ''} este mes")
+            lineas.append(f"{t['commits_7']} commits esta semana · {proy} proyecto{'s' if proy != 1 else ''} en marcha")
         reciente = next((p for p in local.get("recientes", []) if p.get("lenguaje")), None)
         if reciente:
             donde = reciente["nombre"] if reciente["nombre"] != "Proyecto privado" else "un proyecto privado"
@@ -608,10 +609,24 @@ def lineas_animadas(anios, local, repos, cfg):
     return [l.replace(";", ",") for l in lineas]
 
 
+MAX_LINEA = 52  # Fira Code a 24 px mide ~14.4 px por letra: 52 caben holgadas en 860 px
+
+
+def ajustar(linea):
+    """Acorta lo que se saldría por los lados: primero nombres largos, al final corta con '…'."""
+    for largo, corto in (("Visual Basic .NET", "VB.NET"), ("Último proyecto público", "Último público"),
+                         ("Mi lenguaje principal", "Lenguaje principal"), ("un proyecto privado", "algo privado")):
+        if len(linea) <= MAX_LINEA:
+            break
+        linea = linea.replace(largo, corto)
+    return linea if len(linea) <= MAX_LINEA else linea[:MAX_LINEA - 1].rstrip() + "…"
+
+
 def url_animada(lineas):
     from urllib.parse import quote_plus
-    return ("https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=27&duration=2800&pause=1100"
-            "&color=2EA8D8&center=true&vCenter=true&width=860&height=56&lines=" + ";".join(quote_plus(l) for l in lineas))
+    lineas = [ajustar(l) for l in lineas]
+    return ("https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2800&pause=1100"
+            "&color=8FB8C9&center=true&vCenter=true&width=860&height=56&lines=" + ";".join(quote_plus(l) for l in lineas))
 
 
 def main():
@@ -652,7 +667,7 @@ def main():
 
     for modo, t in TEMAS.items():
         archivos = {
-            "ahora": svg_hero(t, anios, local, lenguaje_top),
+            "hero": svg_hero(t, anios, local, lenguaje_top, estrellas),
             "divisor": svg_divisor(t),
             "estadisticas": svg_estadisticas(t, tot, estrellas, usuario["followers"]["totalCount"], publicos),
             "lenguajes": svg_lenguajes(t, lenguajes, colores, fuente),
