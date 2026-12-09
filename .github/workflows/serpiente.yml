@@ -7,6 +7,10 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: serpiente
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
