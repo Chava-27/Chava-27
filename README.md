@@ -5,15 +5,15 @@
 <!-- ANIMADO:INICIO -->
 <p align="center">
   <a href="https://github.com/Chava-27">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=27&duration=2800&pause=1100&color=39D353&center=true&vCenter=true&width=860&height=56&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;Esta+semana%3A+16+commits+%C2%B7+6+proyectos+activos+este+mes;Ahora+mismo%3A+Visual+Basic+.NET+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2844%25%29;%2B84%2C033+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+proyecto+p%C3%BAblico%3A+descarga-automatizada-musica;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=27&duration=2800&pause=1100&color=2EA8D8&center=true&vCenter=true&width=860&height=56&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;Esta+semana%3A+16+commits+%C2%B7+6+proyectos+activos+este+mes;Ahora+mismo%3A+Visual+Basic+.NET+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2844%25%29;%2B84%2C033+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+proyecto+p%C3%BAblico%3A+descarga-automatizada-musica;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
   </a>
 </p>
 <!-- ANIMADO:FIN -->
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Chava-27&label=visitas&color=0e4429&style=for-the-badge&labelColor=0a0f0c" alt="Visitas" />
-  <img src="https://img.shields.io/github/followers/Chava-27?label=seguidores&style=for-the-badge&color=006d32&labelColor=0a0f0c&logo=github&logoColor=39d353" alt="Seguidores" />
-  <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=for-the-badge&labelColor=0a0f0c&logo=githubactions&logoColor=39d353" alt="Perfil automático" />
+  <img src="https://komarev.com/ghpvc/?username=Chava-27&label=visitas&color=2c5364&style=for-the-badge&labelColor=1a1b27" alt="Visitas" />
+  <img src="https://img.shields.io/github/followers/Chava-27?label=seguidores&style=for-the-badge&color=203a43&labelColor=1a1b27&logo=github&logoColor=70a5fd" alt="Seguidores" />
+  <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=for-the-badge&labelColor=1a1b27&logo=githubactions&logoColor=70a5fd" alt="Perfil automático" />
 </p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg" /><img width="100%" src="assets/divisor-claro.svg" alt="" /></picture></p>
@@ -60,11 +60,11 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ## 🛠️ Con qué trabajo
 
 <p align="center">
-  <img src="https://img.shields.io/badge/VB.NET-0a0f0c?style=for-the-badge&logo=dotnet&logoColor=39d353" alt="VB.NET" />
-  <img src="https://img.shields.io/badge/SQL%20Server-0a0f0c?style=for-the-badge&logo=databricks&logoColor=39d353" alt="SQL Server" />
-  <img src="https://img.shields.io/badge/Python-0a0f0c?style=for-the-badge&logo=python&logoColor=39d353" alt="Python" />
-  <img src="https://img.shields.io/badge/scikit--learn-0a0f0c?style=for-the-badge&logo=scikitlearn&logoColor=39d353" alt="scikit-learn" />
-  <img src="https://img.shields.io/badge/GitHub%20Actions-0a0f0c?style=for-the-badge&logo=githubactions&logoColor=39d353" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/VB.NET-1a1b27?style=for-the-badge&logo=dotnet&logoColor=70a5fd" alt="VB.NET" />
+  <img src="https://img.shields.io/badge/SQL%20Server-1a1b27?style=for-the-badge&logo=databricks&logoColor=70a5fd" alt="SQL Server" />
+  <img src="https://img.shields.io/badge/Python-1a1b27?style=for-the-badge&logo=python&logoColor=70a5fd" alt="Python" />
+  <img src="https://img.shields.io/badge/scikit--learn-1a1b27?style=for-the-badge&logo=scikitlearn&logoColor=70a5fd" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/GitHub%20Actions-1a1b27?style=for-the-badge&logo=githubactions&logoColor=70a5fd" alt="GitHub Actions" />
 </p>
 
 <p align="center">
@@ -127,8 +127,8 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ¿Tienes algo que se pueda automatizar, un proyecto o una idea? Escríbeme.
 
 <p align="center">
-  <a href="mailto:salvador16117v@gmail.com"><img src="https://img.shields.io/badge/salvador16117v%40gmail.com-0a0f0c?style=for-the-badge&logo=gmail&logoColor=39d353" alt="Correo: salvador16117v@gmail.com" /></a>
-  <a href="https://github.com/Chava-27"><img src="https://img.shields.io/badge/github.com%2FChava--27-0a0f0c?style=for-the-badge&logo=github&logoColor=39d353" alt="GitHub: Chava-27" /></a>
+  <a href="mailto:salvador16117v@gmail.com"><img src="https://img.shields.io/badge/salvador16117v%40gmail.com-1a1b27?style=for-the-badge&logo=gmail&logoColor=70a5fd" alt="Correo: salvador16117v@gmail.com" /></a>
+  <a href="https://github.com/Chava-27"><img src="https://img.shields.io/badge/github.com%2FChava--27-1a1b27?style=for-the-badge&logo=github&logoColor=70a5fd" alt="GitHub: Chava-27" /></a>
 </p>
 
 <p align="center">
@@ -137,5 +137,5 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 </p>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0a0f0c,50:0e4429,100:26a641&height=120&section=footer" alt="" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" alt="" width="100%" />
 </p>

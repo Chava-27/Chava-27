@@ -37,18 +37,17 @@ FUENTE = "'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif"
 # un solo tono, de "sin actividad" a "mucha").
 TEMAS = {
     "oscuro": {
-        "fondo": "#0a0f0c", "fondo2": "#0f1f15", "borde": "#1d3326", "tinta": "#e3f2e8", "tinta2": "#8fab9b",
-        "titulo": "#3ddc84", "marca": "#39d353", "punto": "#a3e635", "brillo": "#22c55e",
-        "degradado": ["#39d353", "#a3e635", "#10b981"],
-        "rampa": ["#132019", "#0e4429", "#006d32", "#26a641", "#39d353"],
+        "fondo": "#1a1b27", "fondo2": "#1f2335", "borde": "#2a2e42", "tinta": "#c0caf5", "tinta2": "#8b93b8",
+        "titulo": "#70a5fd", "marca": "#70a5fd", "punto": "#bf91f3", "brillo": "#70a5fd",
+        "degradado": ["#70a5fd", "#bf91f3", "#38bdae"],
+        "rampa": ["#24283b", "#1f3b63", "#2a5a96", "#3f7fd0", "#7fb2ff"],
     },
     "claro": {
-        "fondo": "#f7fbf8", "fondo2": "#e8f5ec", "borde": "#cfe3d6", "tinta": "#0d1f14", "tinta2": "#4b6356",
-        "titulo": "#0f7a3d", "marca": "#16a34a", "punto": "#4d7c0f", "brillo": "#22c55e",
-        "degradado": ["#15803d", "#4d7c0f", "#047857"],
-        "rampa": ["#e6ece8", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
-    },
-}
+        "fondo": "#ffffff", "fondo2": "#f3f6fb", "borde": "#d0d7de", "tinta": "#1f2328", "tinta2": "#59636e",
+        "titulo": "#0b5cc4", "marca": "#0b5cc4", "punto": "#8250df", "brillo": "#3f86e3",
+        "degradado": ["#0b5cc4", "#8250df", "#0f8a7e"],
+        "rampa": ["#ebeef2", "#c3dafb", "#86b6f4", "#3f86e3", "#0b5cc4"],
+    },}
 
 
 # ----------------------------------------------------------------- GitHub
@@ -583,7 +582,7 @@ def lineas_animadas(anios, local, repos, cfg):
 def url_animada(lineas):
     from urllib.parse import quote_plus
     return ("https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=27&duration=2800&pause=1100"
-            "&color=39D353&center=true&vCenter=true&width=860&height=56&lines=" + ";".join(quote_plus(l) for l in lineas))
+            "&color=2EA8D8&center=true&vCenter=true&width=860&height=56&lines=" + ";".join(quote_plus(l) for l in lineas))
 
 
 def main():
