@@ -1,7 +1,6 @@
 {
-  "generado": "2026-12-08T23:51-06:00",
+  "generado": "2026-12-09T01:00-06:00",
   "commits_por_dia": {
-    "2025-12-10": 0,
     "2025-12-11": 0,
     "2025-12-12": 0,
     "2025-12-13": 0,
@@ -364,24 +363,25 @@
     "2026-12-05": 0,
     "2026-12-06": 2,
     "2026-12-07": 0,
-    "2026-12-08": 10
+    "2026-12-08": 14,
+    "2026-12-09": 24
   },
   "totales": {
-    "commits_7": 16,
-    "commits_30": 164,
-    "lineas_agregadas_30": 84033,
-    "lineas_quitadas_30": 12149,
+    "commits_7": 40,
+    "commits_30": 192,
+    "lineas_agregadas_30": 85471,
+    "lineas_quitadas_30": 12893,
     "proyectos_activos_30": 6,
     "repos": 21,
     "carpetas_sin_git": 10
   },
   "lenguajes": {
     "Visual Basic .NET": 5886160,
-    "Python": 4243908,
+    "Python": 4266900,
     "HTML": 2119455,
     "SQL": 618889,
     "JavaScript": 221649,
-    "PowerShell": 89741,
+    "PowerShell": 91161,
     "CSS": 64489,
     "Shell": 41067,
     "Java": 41000,
