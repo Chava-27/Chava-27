@@ -444,7 +444,7 @@ def chip(x, y, texto, t, acento, retraso):
 
 
 def svg_banner():
-    """Encabezado de ondas (como el de capsule-render) con un mar oscuro más grande al fondo.
+    """Encabezado de ondas (como el de capsule-render), con el texto un poco más arriba.
     Fondo transparente: sirve igual en modo claro y oscuro."""
     b = TEMA["banner"]
     w, h = ANCHO, b["alto"]
@@ -461,9 +461,7 @@ def svg_banner():
     k = h / 240
     esc = lambda tri: [tuple(round(v * k) for v in t) for t in tri]
     cuerpo = (
-        # El mar: la capa más oscura, más honda y con oleaje más grande.
-        ola(esc([(205, 250, 215), (225, 185, 235), (195, 235, 200)]), 0, 16, "url(#mar)", .75)
-        + ola(esc([(160, 200, 195), (185, 200, 170), (205, 175, 170)]), 0, 20, "url(#g)", .4)
+        ola(esc([(160, 200, 195), (185, 200, 170), (205, 175, 170)]), 0, 20, "url(#g)", .4)
         + ola(esc([(175, 220, 200), (190, 160, 180), (185, 165, 205)]), -10, 20, "url(#g)", .4))
     texto = (f'<text x="50%" y="{b["titulo_y"] * 100:.0f}%" text-anchor="middle" dominant-baseline="middle" class="n">{e(b["titulo"])}</text>'
              f'<text x="50%" y="{b["frase_y"] * 100:.0f}%" text-anchor="middle" dominant-baseline="middle" class="f">{e(b["frase"])}</text>')
