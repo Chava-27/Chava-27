@@ -82,9 +82,9 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 
 <p align="center">
   ¿Tienes algo que se pueda automatizar, un proyecto o una idea? Escríbeme.<br/>
-  <a href="mailto:salvador16117v@gmail.com" title="salvador16117v@gmail.com"><img src="https://cdn.simpleicons.org/gmail/9ec3cf" width="40" height="40" alt="Correo: salvador16117v@gmail.com" /></a>
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=salvador16117v@gmail.com" title="Escribirme por Gmail: salvador16117v@gmail.com"><img src="https://cdn.simpleicons.org/gmail/9ec3cf" width="40" height="40" alt="Correo: salvador16117v@gmail.com" /></a>
   &nbsp;&nbsp;
-  <a href="https://github.com/Chava-27" title="github.com/Chava-27"><img src="https://cdn.simpleicons.org/github/9ec3cf" width="40" height="40" alt="GitHub: Chava-27" /></a>
+  <a href="https://github.com/Chava-27/Chava-27/issues/new?title=Hola%20Chava_27&body=Cu%C3%A9ntame%20qu%C3%A9%20quieres%20automatizar%2C%20tu%20proyecto%20o%20tu%20idea%3A%0A%0A" title="Dejarme un mensaje en GitHub"><img src="https://cdn.simpleicons.org/github/9ec3cf" width="40" height="40" alt="GitHub: Chava-27" /></a>
 </p>
 
 <p align="center">
