@@ -12,6 +12,7 @@ Uso: python generar_perfil.py   (variables GITHUB_TOKEN o ESTADISTICAS_TOKEN y U
 """
 
 import datetime as dt
+import hashlib
 import html
 import json
 import math
@@ -636,6 +637,14 @@ def main():
     if anios:
         readme = re.sub(r"Tengo \d+ años", f"Tengo {anios} años", readme)
     readme = reemplazar(readme, "ANIMADO", f'<p align="center">\n  <a href="https://github.com/{USUARIO}">\n    <img src="{url_animada(lineas_animadas(anios, local, repos, cfg))}" alt="Lo que hago" />\n  </a>\n</p>\n')
+    # GitHub y los navegadores guardan las imágenes en caché: cada enlace lleva una huella
+    # del contenido, así un cambio de diseño se ve en cuanto se publica.
+    def huella(m):
+        archivo = ASSETS / m.group(1)
+        if not archivo.exists():
+            return m.group(0)
+        return f"assets/{m.group(1)}?v={hashlib.sha1(archivo.read_bytes()).hexdigest()[:8]}"
+    readme = re.sub(r"assets/([\w-]+\.svg)(?:\?v=\w+)?", huella, readme)
     README.write_text(readme, encoding="utf-8", newline="\n")
     print(f"Listo: {len(repos)} repos de GitHub, datos locales: {'sí' if local else 'no'}, racha {actual}/{mayor}.")
 
