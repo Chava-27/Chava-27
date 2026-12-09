@@ -339,51 +339,71 @@ def svg_mapa_calor(t, por_dia):
     leyenda += f'<text x="{ley_x + 5 * paso + 4:.1f}" y="{ley_y + celda * 0.75:.1f}" class="s">Más</text>'
     total = sum(por_dia.values())
     activos = sum(1 for v in por_dia.values() if v)
-    # Un relámpago ondulado, vertical, que recorre el año semana por semana. Para que se
-    # sienta vivo: el trazo cambia de forma a saltos (como un rayo real que crepita),
-    # suelta ramas que aparecen y se apagan, destella a destiempo e ilumina las celdas
-    # que va pasando con un halo.
+    # Un rayo que recorre el año semana por semana. Para que parezca rayo de verdad:
+    # - cada cuadro es un rayo nuevo, quebrado por desplazamiento de punto medio, con ramas;
+    # - cae en golpes: destello fuerte, eco más débil y un instante apagado, a ritmo irregular;
+    # - en cada golpe se ilumina la tarjeta un instante y saltan chispas donde pega;
+    # - un halo alumbra las celdas que va pasando.
     import random
     azar = random.Random(27)  # fijo: la imagen sólo cambia cuando cambian los datos
-    y0, y1 = arr - 10, arr + 7 * paso + 6
-    def rayo():
-        puntos, n = [], 16
-        for k in range(n + 1):
-            y = y0 + (y1 - y0) * k / n
-            x = 4 * math.sin(k * 0.85 + azar.uniform(0, 6.3)) + azar.uniform(-3.5, 3.5) if 0 < k < n else 0
-            puntos.append((x, y))
-        return puntos
+    y0, y1 = arr - 14, arr + 7 * paso + 8
+
+    def quebrar(xa, ya, xb, yb, desp, nivel):
+        if nivel == 0:
+            return [(xa, ya), (xb, yb)]
+        xm = (xa + xb) / 2 + azar.uniform(-desp, desp)
+        ym = (ya + yb) / 2 + azar.uniform(-desp, desp) * 0.25
+        izq_ = quebrar(xa, ya, xm, ym, desp / 2, nivel - 1)
+        return izq_[:-1] + quebrar(xm, ym, xb, yb, desp / 2, nivel - 1)
+
+    def cuadro():
+        tronco = quebrar(azar.uniform(-3, 3), y0, azar.uniform(-4, 4), y1, 15, 5)
+        ramas = []
+        for _ in range(azar.randint(2, 4)):
+            xa, ya = tronco[azar.randint(4, len(tronco) - 8)]
+            lado = azar.choice((-1, 1))
+            largo = azar.uniform(14, 30)
+            ramas.append(quebrar(xa, ya, xa + lado * largo * .8, ya + largo, 7, 3))
+        return tronco, ramas
+
     def d(puntos):
         return "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in puntos)
-    formas = [rayo() for _ in range(7)]
-    valores = ";".join(d(f) for f in formas)
-    def trazo(ancho_t, op, color, filtro=""):
-        return (f'<path d="{d(formas[0])}" fill="none" stroke="{color}" stroke-width="{ancho_t}" stroke-linejoin="round" '
-                f'stroke-linecap="round" opacity="{op}"{filtro}>'
-                f'<animate attributeName="d" values="{valores}" dur=".63s" calcMode="discrete" repeatCount="indefinite"/></path>')
-    def rama(base, lado, retraso):
-        x, y = base
-        pts = [(x, y)]
-        for _ in range(3):
-            x += lado * azar.uniform(4, 9)
-            y += azar.uniform(3, 8)
-            pts.append((x, y))
-        return (f'<path d="{d(pts)}" fill="none" stroke="{t["punto"]}" stroke-width="1.2" stroke-linecap="round" opacity="0">'
-                f'<animate attributeName="opacity" values="0;.9;0;0;.7;0" keyTimes="0;.08;.16;.55;.6;.7" dur="1.9s" begin="{retraso}s" '
-                f'calcMode="discrete" repeatCount="indefinite"/></path>')
-    ramas = "".join(rama(formas[0][k], (-1) ** k, round(0.31 * k, 2)) for k in (3, 6, 9, 12))
+
+    cuadros = [cuadro() for _ in range(9)]
+    troncos = ";".join(d(tr) for tr, _ in cuadros)
+    ramas = ";".join(" ".join(d(r) for r in rs) for _, rs in cuadros)
+    dur_forma = f"{len(cuadros) * 0.09:.2f}s"
+
+    def capa(dibujo, ancho_t, op, color, extra=""):
+        return (f'<path d="{dibujo.split(";")[0]}" fill="none" stroke="{color}" stroke-width="{ancho_t}" stroke-linejoin="miter" '
+                f'stroke-linecap="round" opacity="{op}"{extra}>'
+                f'<animate attributeName="d" values="{dibujo}" dur="{dur_forma}" calcMode="discrete" repeatCount="indefinite"/></path>')
+
+    claro = luminancia(t["fondo"]) < 0.5
+    nucleo = "#f2fbff" if claro else t["titulo"]
+    # Ritmo de golpes (2.6 s): destello, eco, apagado, destello doble, calma.
+    golpes = 'values="1;.15;.85;0;0;1;.3;1;.1;.55;.2" keyTimes="0;.05;.09;.16;.38;.42;.46;.5;.56;.7;.85" dur="2.6s" calcMode="discrete" repeatCount="indefinite"'
+    destello = 'values="0;.14;0;0;0;.1;0;.12;0;0;0" keyTimes="0;.05;.09;.16;.38;.42;.46;.5;.56;.7;.85" dur="2.6s" calcMode="discrete" repeatCount="indefinite"'
+    chispas = "".join(
+        f'<circle cx="{azar.uniform(-9, 9):.1f}" cy="{y1 - azar.uniform(0, 6):.1f}" r="{azar.uniform(.8, 1.8):.1f}" fill="{t["punto"]}" opacity="0">'
+        f'<animate attributeName="opacity" values="0;1;0" dur=".5s" begin="{azar.uniform(0, 2.6):.2f}s" repeatCount="indefinite"/>'
+        f'<animate attributeName="cy" values="{y1:.1f};{y1 - azar.uniform(6, 14):.1f}" dur=".5s" repeatCount="indefinite"/></circle>'
+        for _ in range(7))
     inicio_x, fin_x = izq + paso / 2, izq + (semanas - 0.5) * paso
     leyenda += (
-        f'<defs><filter id="brillo" x="-200%" y="-20%" width="500%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter>'
-        f'<radialGradient id="halo"><stop offset="0" stop-color="{t["punto"]}" stop-opacity=".45"/>'
+        f'<defs><filter id="brillo" x="-300%" y="-20%" width="700%" height="140%"><feGaussianBlur stdDeviation="3.6"/></filter>'
+        f'<radialGradient id="halo"><stop offset="0" stop-color="{t["punto"]}" stop-opacity=".5"/>'
         f'<stop offset="1" stop-color="{t["punto"]}" stop-opacity="0"/></radialGradient></defs>'
+        # Destello de toda la tarjeta en cada golpe.
+        f'<rect x="0" y="0" width="{ANCHO}" height="{ley_y + celda + 26}" rx="14" fill="{t["punto"]}" opacity="0"><animate attributeName="opacity" {destello}/></rect>'
         f'<g transform="translate({fin_x:.1f} 0)">'
-        f'<animateTransform attributeName="transform" type="translate" values="{inicio_x:.1f} 0;{fin_x:.1f} 0" dur="11s" repeatCount="indefinite"/>'
-        # Halo que alumbra las celdas al pasar, latiendo con los destellos.
-        f'<ellipse cx="0" cy="{(y0 + y1) / 2:.1f}" rx="{paso * 2.6:.1f}" ry="{(y1 - y0) * .62:.1f}" fill="url(#halo)">'
-        f'<animate attributeName="opacity" values=".35;1;.4;.8;.3;.95;.35" dur="1.7s" calcMode="discrete" repeatCount="indefinite"/></ellipse>'
-        f'<g><animate attributeName="opacity" values="1;.35;1;.9;.15;1;.7;1" keyTimes="0;.1;.18;.4;.46;.52;.8;1" dur="2.3s" calcMode="discrete" repeatCount="indefinite"/>'
-        f'{trazo(8, .5, t["ola"][1], " filter=\"url(#brillo)\"")}{trazo(3.5, .45, t["marca"])}{trazo(1.6, 1, "#eaf6fb" if luminancia(t["fondo"]) < 0.5 else t["titulo"])}{ramas}</g></g>')
+        f'<animateTransform attributeName="transform" type="translate" values="{inicio_x:.1f} 0;{fin_x:.1f} 0" dur="12s" repeatCount="indefinite"/>'
+        f'<ellipse cx="0" cy="{(y0 + y1) / 2:.1f}" rx="{paso * 3:.1f}" ry="{(y1 - y0) * .65:.1f}" fill="url(#halo)" opacity=".6">'
+        f'<animate attributeName="opacity" {golpes}/></ellipse>'
+        f'<g><animate attributeName="opacity" {golpes}/>'
+        f'{capa(troncos, 9, .55, t["ola"][1], " filter=\"url(#brillo)\"")}{capa(ramas, 5, .35, t["ola"][1], " filter=\"url(#brillo)\"")}'
+        f'{capa(troncos, 3.4, .6, t["marca"])}{capa(ramas, 1.8, .55, t["marca"])}'
+        f'{capa(troncos, 1.5, 1, nucleo)}{capa(ramas, .9, .9, nucleo)}{chispas}</g></g>')
     return marco(t, ANCHO, ley_y + celda + 26, "En mi máquina · commits locales del último año",
                  cuerpo + leyenda, f"{total:,} commits en {activos} días con actividad, de todos mis proyectos (públicos y privados)")
 
