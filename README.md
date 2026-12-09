@@ -5,7 +5,7 @@
 <!-- ANIMADO:INICIO -->
 <p align="center">
   <a href="https://github.com/Chava-27">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=2EA8D8&center=true&vCenter=true&width=760&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;Esta+semana%3A+16+commits+%C2%B7+6+proyectos+activos;Ahora+mismo%3A+Visual+Basic+.NET+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2844%25%29;%2B84%2C033+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+proyecto+p%C3%BAblico%3A+descarga-automatizada-musica;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=2EA8D8&center=true&vCenter=true&width=760&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;Esta+semana%3A+16+commits+%C2%B7+6+proyectos+activos+este+mes;Ahora+mismo%3A+Visual+Basic+.NET+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2844%25%29;%2B84%2C033+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+proyecto+p%C3%BAblico%3A+descarga-automatizada-musica;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
   </a>
 </p>
 <!-- ANIMADO:FIN -->
