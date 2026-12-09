@@ -1,11 +1,11 @@
 <p align="center">
-  <img width="100%" src="assets/banner.svg?v=e5b6573e" alt="Chava_27 · Automatizo lo que no quiero hacer dos veces" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=240&section=header&reversal=false&text=Chava_27&fontSize=72&fontColor=ffffff&animation=fadeIn&fontAlignY=34&desc=Automatizo%20lo%20que%20no%20quiero%20hacer%20dos%20veces&descAlignY=54&descSize=19" alt="Chava_27" width="100%" />
 </p>
 
 <!-- INSIGNIAS:INICIO -->
 <p align="center">
   <img src="https://img.shields.io/github/followers/Chava-27?label=seguidores&style=flat-square&color=2c5364&labelColor=0f2027&logo=github&logoColor=8fb8c9" alt="Seguidores" />
-  <img src="https://img.shields.io/badge/%E2%98%85%20estrellas-1-2c5364?style=flat-square&labelColor=0f2027" alt="★ estrellas: 1" />
+  <img src="https://img.shields.io/badge/%E2%98%85%20estrellas-2-2c5364?style=flat-square&labelColor=0f2027" alt="★ estrellas: 2" />
   <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=flat-square&color=2c5364&labelColor=0f2027&logo=githubactions&logoColor=8fb8c9" alt="Perfil automático" />
   <img src="https://img.shields.io/badge/proyectos%20activos-6-2c5364?style=flat-square&labelColor=0f2027&logo=files&logoColor=8fb8c9" alt="proyectos activos: 6" />
   <img src="https://img.shields.io/badge/edad-22%20a%C3%B1os-2c5364?style=flat-square&labelColor=0f2027&logo=cakedotjs&logoColor=8fb8c9" alt="edad: 22 años" />
@@ -107,8 +107,8 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ## 📊 En GitHub
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=0cf7bb36" /><img width="49%" src="assets/estadisticas-claro.svg?v=6da8e255" alt="Estadísticas de GitHub" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=9b45e0f5" /><img width="49%" src="assets/lenguajes-claro.svg?v=b9b6d9e2" alt="Lenguajes" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=40a7360e" /><img width="49%" src="assets/estadisticas-claro.svg?v=29efa1de" alt="Estadísticas de GitHub" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=2600644f" /><img width="49%" src="assets/lenguajes-claro.svg?v=81e88684" alt="Lenguajes" /></picture>
 </p>
 
 <p align="center">
@@ -116,7 +116,7 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=6cec4f48" /><img width="100%" src="assets/actividad-claro.svg?v=a12710c5" alt="Contribuciones de los últimos 31 días" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=94e69d0f" /><img width="100%" src="assets/actividad-claro.svg?v=edba3fd6" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
 <p align="center">
