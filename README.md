@@ -2,11 +2,13 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Chava_27&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Automatizo%20lo%20que%20no%20quiero%20hacer%20dos%20veces&descAlignY=58&descSize=18" alt="Chava_27" width="100%" />
 </p>
 
+<!-- ANIMADO:INICIO -->
 <p align="center">
   <a href="https://github.com/Chava-27">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=2EA8D8&center=true&vCenter=true&width=720&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;Planificaci%C3%B3n+de+horarios+con+backtracking+y+gen%C3%A9ticos;Sistemas+de+escritorio+en+VB.NET+%2B+SQL+Server;Machine+Learning+%C2%B7+compiladores;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=2EA8D8&center=true&vCenter=true&width=760&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;Esta+semana%3A+16+commits+%C2%B7+6+proyectos+activos;Ahora+mismo%3A+Visual+Basic+.NET+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2844%25%29;%2B84%2C033+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+proyecto+p%C3%BAblico%3A+descarga-automatizada-musica;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
   </a>
 </p>
+<!-- ANIMADO:FIN -->
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=Chava-27&label=Visitas&color=2c5364&style=flat-square" alt="Visitas" />

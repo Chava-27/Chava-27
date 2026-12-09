@@ -392,6 +392,50 @@ def reemplazar(readme, nombre, contenido):
     return patron.sub(lambda m: m.group(1) + contenido.rstrip("\n") + "\n" + m.group(2), readme)
 
 
+def edad():
+    """Años cumplidos, desde el secreto NACIMIENTO (AAAA-MM-DD). Sin él, no se toca el README."""
+    valor = os.environ.get("NACIMIENTO", "").strip()
+    if not valor:
+        return None
+    n = dt.date.fromisoformat(valor)
+    hoy = dt.datetime.now(ZONA).date()
+    return hoy.year - n.year - ((hoy.month, hoy.day) < (n.month, n.day))
+
+
+def lineas_animadas(anios, local, repos, cfg):
+    """El texto que se escribe solo, armado con lo que de verdad está pasando en los proyectos."""
+    lineas = [f"Desarrollador de software · {anios} años" if anios else "Desarrollador de software"]
+    if local:
+        t = local["totales"]
+        if t["commits_7"]:
+            proy = t["proyectos_activos_30"]
+            lineas.append(f"Esta semana: {t['commits_7']} commits · {proy} proyecto{'s' if proy != 1 else ''} activo{'s' if proy != 1 else ''} este mes")
+        reciente = next((p for p in local.get("recientes", []) if p.get("lenguaje")), None)
+        if reciente:
+            donde = reciente["nombre"] if reciente["nombre"] != "Proyecto privado" else "un proyecto privado"
+            lineas.append(f"Ahora mismo: {reciente['lenguaje']} en {donde}")
+        if local.get("lenguajes"):
+            total = sum(local["lenguajes"].values())
+            n, v = max(local["lenguajes"].items(), key=lambda x: x[1])
+            lineas.append(f"Mi lenguaje principal: {n} ({100 * v / total:.0f}%)")
+        if t["lineas_agregadas_30"] >= 1000:
+            lineas.append(f"+{t['lineas_agregadas_30']:,} líneas escritas en 30 días")
+    ocultar = set(cfg.get("ocultar", [])) | {USUARIO}
+    publico = next((r for r in repos if not r["isPrivate"] and r["name"] not in ocultar
+                    and (r["description"] or r["name"] in cfg.get("detalles", {}))), None)
+    if publico:
+        lineas.append(f"Último proyecto público: {publico['name']}")
+    lineas.append("Si me da flojera hacerlo dos veces, lo automatizo")
+    # El servicio separa las líneas con ';': que no aparezca dentro de ninguna.
+    return [l.replace(";", ",") for l in lineas]
+
+
+def url_animada(lineas):
+    from urllib.parse import quote_plus
+    return ("https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000"
+            "&color=2EA8D8&center=true&vCenter=true&width=760&lines=" + ";".join(quote_plus(l) for l in lineas))
+
+
 def main():
     if not TOKEN:
         sys.exit("Falta GITHUB_TOKEN o ESTADISTICAS_TOKEN")
@@ -446,6 +490,13 @@ def main():
     readme = README.read_text(encoding="utf-8")
     readme = reemplazar(readme, "PROYECTOS", seccion_proyectos(repos, cfg))
     readme = reemplazar(readme, "TALLER", seccion_taller(local))
+    anios = edad()
+    if anios:
+        readme = re.sub(r"Tengo \d+ años", f"Tengo {anios} años", readme)
+    else:
+        m = re.search(r"Tengo (\d+) años", readme)
+        anios = int(m.group(1)) if m else None
+    readme = reemplazar(readme, "ANIMADO", f'<p align="center">\n  <a href="https://github.com/{USUARIO}">\n    <img src="{url_animada(lineas_animadas(anios, local, repos, cfg))}" alt="Lo que hago" />\n  </a>\n</p>\n')
     README.write_text(readme, encoding="utf-8", newline="\n")
     print(f"Listo: {len(repos)} repos de GitHub, datos locales: {'sí' if local else 'no'}, racha {actual}/{mayor}.")
 

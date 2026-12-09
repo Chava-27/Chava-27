@@ -36,6 +36,7 @@ jobs:
           ESTADISTICAS_TOKEN: ${{ secrets.ESTADISTICAS_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USUARIO: ${{ github.repository_owner }}
+          NACIMIENTO: ${{ secrets.NACIMIENTO }}
         run: python .github/scripts/generar_perfil.py
 
       - name: Guardar si cambió algo
