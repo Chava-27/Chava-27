@@ -62,7 +62,7 @@ Tengo 22 años y un problema: **todo lo que me da flojera hacer, lo intento auto
 |---|---|---|
 | 🏠 **SGC · Sistema Gestor de Cuartos** | Escritorio para negocios de rentas: cuartos, inquilinos, contratos, cobranza, caja, finanzas y contabilidad, con actualizaciones automáticas firmadas. | VB.NET, SQL Server |
 
-<sub>Se actualiza solo cada día · última vez: 08/12/2026</sub>
+<sub>Se actualiza solo cada día · última vez: 09/12/2026</sub>
 <!-- PROYECTOS:FIN -->
 
 ---
