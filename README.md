@@ -107,16 +107,16 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ## 📊 En GitHub
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=a78c8ffa" /><img width="49%" src="assets/estadisticas-claro.svg?v=932c6b26" alt="Estadísticas de GitHub" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=b2ae6347" /><img width="49%" src="assets/estadisticas-claro.svg?v=9692f9f1" alt="Estadísticas de GitHub" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=333b0aef" /><img width="49%" src="assets/lenguajes-claro.svg?v=cdf9ad79" alt="Lenguajes" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=9c32071d" /><img width="100%" src="assets/racha-claro.svg?v=17ac714a" alt="Racha de contribuciones" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=e836660a" /><img width="100%" src="assets/racha-claro.svg?v=05934624" alt="Racha de contribuciones" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=82f42f88" /><img width="100%" src="assets/actividad-claro.svg?v=9e9fe578" alt="Contribuciones de los últimos 31 días" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=6e8c0866" /><img width="100%" src="assets/actividad-claro.svg?v=a7d41b4e" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
 <p align="center">
