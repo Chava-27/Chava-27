@@ -4,7 +4,7 @@ Cada carpeta de aquí es un diseño completo del perfil. El generador arma el `R
 
 | Plantilla | Cómo se ve |
 |---|---|
-| `ondas` | Encabezado y pie de ondas en azul petróleo, tarjetas oscuras con ondas al pie, separadores de ondas entrelazadas, rayo en el mapa de commits y serpiente azul con barra en degradado. |
+| `ondas` (v1, etiqueta `plantilla-ondas-v1`) | Encabezado y pie de ondas en azul petróleo, insignias de cifras, tarjetas oscuras con ondas al pie y letra grande, separadores de ondas entrelazadas, rayo en el mapa de commits, serpiente azul con barra en degradado y contacto con íconos de línea. |
 
 ## Usar otra plantilla
 
@@ -21,6 +21,9 @@ En `proyectos.json`, cambia `"plantilla": "ondas"` por el nombre de la carpeta. 
      - `insignias`: colores de las insignias de cifras.
      - `texto_animado`: fuente, tamaño, color, ancho y máximo de letras por frase.
      - `serpiente`: color del cuerpo, los 5 colores de los cuadros y los colores de la barra en degradado, para cada modo.
+     - `contacto`: el texto pequeño bajo los íconos de correo y GitHub.
 3. Pon el nombre en `proyectos.json` y súbelo.
 
 Nada fuera de `plantillas/` guarda colores: las tarjetas, la serpiente y la barra leen todo de aquí.
+
+Para volver a una versión guardada de una plantilla: `git checkout plantilla-ondas-v1 -- plantillas/ondas`.
