@@ -178,9 +178,9 @@ def marco(t, ancho, alto, titulo, cuerpo, subtitulo=""):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{ancho}" height="{alto}" viewBox="0 0 {ancho} {alto}" role="img" aria-label="{e(titulo)}">'
         f"<title>{e(titulo)}</title>"
-        f"<style>text{{font-family:{FUENTE}}}.t{{fill:{t['titulo']};font-size:21px;font-weight:700;letter-spacing:.2px}}"
-        f".l{{fill:{t['tinta2']};font-size:16px}}.v{{fill:{t['tinta']};font-size:17px;font-weight:700}}"
-        f".g{{fill:{t['tinta']};font-size:38px;font-weight:800}}.s{{fill:{t['tinta2']};font-size:14px}}</style>"
+        f"<style>text{{font-family:{FUENTE}}}.t{{fill:{t['titulo']};font-size:24px;font-weight:700;letter-spacing:.2px}}"
+        f".l{{fill:{t['tinta2']};font-size:18px}}.v{{fill:{t['tinta']};font-size:19px;font-weight:700}}"
+        f".g{{fill:{t['tinta']};font-size:44px;font-weight:800}}.s{{fill:{t['tinta2']};font-size:15.5px}}</style>"
         f'<defs><linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["fondo"]}"/><stop offset="1" stop-color="{t["fondo2"]}"/></linearGradient>'
         f'<linearGradient id="acento" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{d0}"/><stop offset=".5" stop-color="{d1}"/><stop offset="1" stop-color="{d2}" stop-opacity="0"/></linearGradient>'
         f'<clipPath id="cm"><rect x="1" y="1" rx="13" width="{ancho - 2}" height="{alto - 2}"/></clipPath></defs>'
