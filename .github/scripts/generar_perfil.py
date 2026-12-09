@@ -443,7 +443,7 @@ def svg_divisor(t):
             f'<defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
             f'<stop offset=".25" stop-color="#fff"/><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
             f'<mask id="k"><rect width="{ANCHO}" height="{alto}" fill="url(#m)"/></mask></defs>'
-            f'<g mask="url(#k)">{linea(4, 120, t["borde"], 2.5, 1, 9)}{linea(3, 90, t["ola"][1], 2, .75, 6)}{linea(3.5, 150, t["marca"], 1.5, .5, 12)}</g></svg>')
+            f'<g mask="url(#k)">{linea(3, 100, t["borde"], 2.5, 1, 9)}{linea(2.5, 90, t["ola"][1], 2, .95, 7)}{linea(2.5, 110, t["marca"], 1.6, .85, 11)}</g></svg>')
 
 
 # ----------------------------------------------------------------- README

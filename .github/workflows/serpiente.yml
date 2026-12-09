@@ -30,7 +30,7 @@ jobs:
           path: repo
 
       - name: Barra de progreso en degradado
-        run: python3 repo/.github/scripts/barra_serpiente.py dist/github-snake.svg dist/github-snake-dark.svg
+        run: sudo python3 repo/.github/scripts/barra_serpiente.py dist/github-snake.svg dist/github-snake-dark.svg
 
       - name: Publicar en la rama output
         uses: crazy-max/ghaction-github-pages@v4

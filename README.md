@@ -5,7 +5,7 @@
 <!-- INSIGNIAS:INICIO -->
 <p align="center">
   <img src="https://img.shields.io/github/followers/Chava-27?label=seguidores&style=flat-square&color=2c5364&labelColor=0f2027&logo=github&logoColor=8fb8c9" alt="Seguidores" />
-  <img src="https://img.shields.io/badge/%E2%98%85%20estrellas-1-2c5364?style=flat-square&labelColor=0f2027" alt="★ estrellas: 1" />
+  <img src="https://img.shields.io/badge/%E2%98%85%20estrellas-2-2c5364?style=flat-square&labelColor=0f2027" alt="★ estrellas: 2" />
   <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=flat-square&color=2c5364&labelColor=0f2027&logo=githubactions&logoColor=8fb8c9" alt="Perfil automático" />
   <img src="https://img.shields.io/badge/proyectos%20activos-6-2c5364?style=flat-square&labelColor=0f2027&logo=files&logoColor=8fb8c9" alt="proyectos activos: 6" />
   <img src="https://img.shields.io/badge/edad-22%20a%C3%B1os-2c5364?style=flat-square&labelColor=0f2027&logo=cakedotjs&logoColor=8fb8c9" alt="edad: 22 años" />
@@ -22,7 +22,7 @@
 <!-- ANIMADO:FIN -->
 
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=a7442bef" /><img width="100%" src="assets/divisor-claro.svg?v=e3a8788d" alt="" /></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=3b51c21b" /><img width="100%" src="assets/divisor-claro.svg?v=c926b4ba" alt="" /></picture></p>
 
 ## 👋 Sobre mí
 
@@ -32,7 +32,7 @@ Tengo 22 años y un problema: **todo lo que me da flojera hacer, lo intento auto
 - 🌱 **Aprendiendo:** algoritmos de optimización (recocido simulado, búsqueda tabú, meméticos), arquitectura de software y Rust.
 - ⚙️ **Me gusta:** que las cosas funcionen solas, la documentación clara y las pruebas que avisan antes de que algo se rompa.
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=a7442bef" /><img width="100%" src="assets/divisor-claro.svg?v=e3a8788d" alt="" /></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=3b51c21b" /><img width="100%" src="assets/divisor-claro.svg?v=c926b4ba" alt="" /></picture></p>
 
 ## 🔧 En mi taller
 
@@ -61,7 +61,7 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 <sub>21 repos y 10 carpetas escaneadas en mi equipo · datos del 08/12/2026 23:51 (hora del centro de México)</sub>
 <!-- TALLER:FIN -->
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=a7442bef" /><img width="100%" src="assets/divisor-claro.svg?v=e3a8788d" alt="" /></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=3b51c21b" /><img width="100%" src="assets/divisor-claro.svg?v=c926b4ba" alt="" /></picture></p>
 
 ## 🛠️ Con qué trabajo
 
@@ -78,7 +78,7 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
   <img src="https://skillicons.dev/icons?i=git,github,docker,linux,windows,vscode,visualstudio&perline=7&theme=dark" alt="Herramientas" />
 </p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=a7442bef" /><img width="100%" src="assets/divisor-claro.svg?v=e3a8788d" alt="" /></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=3b51c21b" /><img width="100%" src="assets/divisor-claro.svg?v=c926b4ba" alt="" /></picture></p>
 
 ## 🚀 Proyectos destacados
 
@@ -102,13 +102,13 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 | 🏠 **SGC · Sistema Gestor de Cuartos** | Escritorio para negocios de rentas: cuartos, inquilinos, contratos, cobranza, caja, finanzas y contabilidad, con actualizaciones automáticas firmadas. | VB.NET, SQL Server |
 <!-- PROYECTOS:FIN -->
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=a7442bef" /><img width="100%" src="assets/divisor-claro.svg?v=e3a8788d" alt="" /></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=3b51c21b" /><img width="100%" src="assets/divisor-claro.svg?v=c926b4ba" alt="" /></picture></p>
 
 ## 📊 En GitHub
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=0c475649" /><img width="49%" src="assets/estadisticas-claro.svg?v=85f7ceff" alt="Estadísticas de GitHub" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=9b45e0f5" /><img width="49%" src="assets/lenguajes-claro.svg?v=b9b6d9e2" alt="Lenguajes" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=97354b5e" /><img width="49%" src="assets/estadisticas-claro.svg?v=813e9b00" alt="Estadísticas de GitHub" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=2600644f" /><img width="49%" src="assets/lenguajes-claro.svg?v=81e88684" alt="Lenguajes" /></picture>
 </p>
 
 <p align="center">
@@ -116,7 +116,7 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=9d7e616a" /><img width="100%" src="assets/actividad-claro.svg?v=70d8aa3d" alt="Contribuciones de los últimos 31 días" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=07e9acb0" /><img width="100%" src="assets/actividad-claro.svg?v=028c15f4" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
 <p align="center">
@@ -126,7 +126,7 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
   </picture>
 </p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=a7442bef" /><img width="100%" src="assets/divisor-claro.svg?v=e3a8788d" alt="" /></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=3b51c21b" /><img width="100%" src="assets/divisor-claro.svg?v=c926b4ba" alt="" /></picture></p>
 
 ## 📫 Contacto
 
