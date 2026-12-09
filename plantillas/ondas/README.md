@@ -81,14 +81,14 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ## 📫 Contacto
 
 <p align="center">
-  ¿Tienes algo que se pueda automatizar, un proyecto o una idea? Escríbeme.<br/><br/>
-  <a href="mailto:salvador16117v@gmail.com"><img src="https://img.shields.io/badge/salvador16117v%40gmail.com-203a43?style=for-the-badge&logo=gmail&logoColor=9ec3cf" alt="Correo: salvador16117v@gmail.com" /></a>
-  <a href="https://github.com/Chava-27"><img src="https://img.shields.io/badge/github.com%2FChava--27-203a43?style=for-the-badge&logo=github&logoColor=9ec3cf" alt="GitHub: Chava-27" /></a>
+  ¿Tienes algo que se pueda automatizar, un proyecto o una idea? Escríbeme.<br/>
+  <a href="mailto:salvador16117v@gmail.com" title="salvador16117v@gmail.com"><img src="https://cdn.simpleicons.org/gmail/9ec3cf" width="40" height="40" alt="Correo: salvador16117v@gmail.com" /></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/Chava-27" title="github.com/Chava-27"><img src="https://cdn.simpleicons.org/github/9ec3cf" width="40" height="40" alt="GitHub: Chava-27" /></a>
 </p>
 
 <p align="center">
-  <i>"Si lo tengo que hacer dos veces, mejor le dedico una tarde a que se haga solo."</i><br/>
-  <b>— C27</b>
+  <b>C27 —</b> <i>"Si lo tengo que hacer dos veces, mejor le dedico una tarde a que se haga solo."</i>
 </p>
 
 <p align="center">

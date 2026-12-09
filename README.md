@@ -5,7 +5,7 @@
 <!-- INSIGNIAS:INICIO -->
 <p align="center">
   <img src="https://img.shields.io/github/followers/Chava-27?label=seguidores&style=flat-square&color=2c5364&labelColor=0f2027&logo=github&logoColor=8fb8c9" alt="Seguidores" />
-  <img src="https://img.shields.io/badge/%E2%98%85%20estrellas-1-2c5364?style=flat-square&labelColor=0f2027" alt="★ estrellas: 1" />
+  <img src="https://img.shields.io/badge/%E2%98%85%20estrellas-2-2c5364?style=flat-square&labelColor=0f2027" alt="★ estrellas: 2" />
   <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=flat-square&color=2c5364&labelColor=0f2027&logo=githubactions&logoColor=8fb8c9" alt="Perfil automático" />
   <img src="https://img.shields.io/badge/proyectos%20activos-6-2c5364?style=flat-square&labelColor=0f2027&logo=files&logoColor=8fb8c9" alt="proyectos activos: 6" />
   <img src="https://img.shields.io/badge/edad-22%20a%C3%B1os-2c5364?style=flat-square&labelColor=0f2027&logo=cakedotjs&logoColor=8fb8c9" alt="edad: 22 años" />
@@ -107,8 +107,8 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ## 📊 En GitHub
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=a6d810d1" /><img width="49%" src="assets/estadisticas-claro.svg?v=8b949356" alt="Estadísticas de GitHub" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=333b0aef" /><img width="49%" src="assets/lenguajes-claro.svg?v=cdf9ad79" alt="Lenguajes" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=35bcf7e7" /><img width="49%" src="assets/estadisticas-claro.svg?v=53b48e8f" alt="Estadísticas de GitHub" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=ffaea8f0" /><img width="49%" src="assets/lenguajes-claro.svg?v=586b4139" alt="Lenguajes" /></picture>
 </p>
 
 <p align="center">
@@ -116,7 +116,7 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=bad1cb32" /><img width="100%" src="assets/actividad-claro.svg?v=7654db8d" alt="Contribuciones de los últimos 31 días" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=1418dfe0" /><img width="100%" src="assets/actividad-claro.svg?v=56a03dd9" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
 <p align="center">
@@ -131,14 +131,14 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ## 📫 Contacto
 
 <p align="center">
-  ¿Tienes algo que se pueda automatizar, un proyecto o una idea? Escríbeme.<br/><br/>
-  <a href="mailto:salvador16117v@gmail.com"><img src="https://img.shields.io/badge/salvador16117v%40gmail.com-203a43?style=for-the-badge&logo=gmail&logoColor=9ec3cf" alt="Correo: salvador16117v@gmail.com" /></a>
-  <a href="https://github.com/Chava-27"><img src="https://img.shields.io/badge/github.com%2FChava--27-203a43?style=for-the-badge&logo=github&logoColor=9ec3cf" alt="GitHub: Chava-27" /></a>
+  ¿Tienes algo que se pueda automatizar, un proyecto o una idea? Escríbeme.<br/>
+  <a href="mailto:salvador16117v@gmail.com" title="salvador16117v@gmail.com"><img src="https://cdn.simpleicons.org/gmail/9ec3cf" width="40" height="40" alt="Correo: salvador16117v@gmail.com" /></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/Chava-27" title="github.com/Chava-27"><img src="https://cdn.simpleicons.org/github/9ec3cf" width="40" height="40" alt="GitHub: Chava-27" /></a>
 </p>
 
 <p align="center">
-  <i>"Si lo tengo que hacer dos veces, mejor le dedico una tarde a que se haga solo."</i><br/>
-  <b>— C27</b>
+  <b>C27 —</b> <i>"Si lo tengo que hacer dos veces, mejor le dedico una tarde a que se haga solo."</i>
 </p>
 
 <p align="center">
