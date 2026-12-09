@@ -1,0 +1,58 @@
+{
+  "_ayuda": "Lo que el generador no puede sacar de GitHub. 'orden': los que van primero. 'ocultar': repos públicos que no se listan. 'detalles': emoji y texto propios (si no, usa la descripción y los lenguajes del repo). 'privados': los únicos privados que se muestran.",
+  "orden": [
+    "descarga-automatizada-musica",
+    "muestreo_internet",
+    "fraud_detection",
+    "diabetes_detection",
+    "ngg_compilador",
+    "nexo_compiler",
+    "SGC-actualizaciones"
+  ],
+  "ocultar": [],
+  "detalles": {
+    "descarga-automatizada-musica": {
+      "emoji": "🎵",
+      "descripcion": "Descarga en lote canciones de YouTube como MP3 desde una lista de texto: un clic, FFmpeg incluido, reintentos y búsqueda de respaldo.",
+      "tecnologia": "Python, PowerShell"
+    },
+    "muestreo_internet": {
+      "emoji": "📶",
+      "descripcion": "Mide tu conexión una y otra vez (velocidad, latencia, jitter, pérdida, DNS, Wi-Fi) y diagnostica si la falla es tu red o tu proveedor.",
+      "tecnologia": "Python"
+    },
+    "fraud_detection": {
+      "emoji": "💳",
+      "descripcion": "Pipeline de Machine Learning que compara modelos para detectar transacciones fraudulentas, con reportes visuales y conclusiones con IA. Todo desde `config.yaml`.",
+      "tecnologia": "Python, scikit-learn, XGBoost"
+    },
+    "diabetes_detection": {
+      "emoji": "🩺",
+      "descripcion": "Detección de diabetes con varios datasets, validación cruzada y optimización de hiperparámetros.",
+      "tecnologia": "Python, scikit-learn"
+    },
+    "ngg_compilador": {
+      "emoji": "⚙️",
+      "descripcion": "Compilador experimental: lenguaje NGG → C → ejecutable nativo con GCC, con análisis léxico, AST y tabla de símbolos.",
+      "tecnologia": "Java"
+    },
+    "nexo_compiler": {
+      "emoji": "🧩",
+      "descripcion": "Compilador completo del lenguaje Nexo: léxico, sintáctico, semántico, bytecode, optimización y máquina virtual de pila propia.",
+      "tecnologia": "Python"
+    },
+    "SGC-actualizaciones": {
+      "emoji": "📦",
+      "descripcion": "Instaladores y manifiestos firmados con los que se actualiza SGC.",
+      "tecnologia": "Distribución"
+    }
+  },
+  "privados": [
+    {
+      "emoji": "🏠",
+      "nombre": "SGC · Sistema Gestor de Cuartos",
+      "descripcion": "Escritorio para negocios de rentas: cuartos, inquilinos, contratos, cobranza, caja, finanzas y contabilidad, con actualizaciones automáticas firmadas.",
+      "tecnologia": "VB.NET, SQL Server"
+    }
+  ]
+}

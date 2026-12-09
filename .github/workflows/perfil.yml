@@ -1,0 +1,50 @@
+name: Actualizar perfil
+
+on:
+  schedule:
+    - cron: "30 6 * * *"   # todos los días, 00:30 en el centro de México
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - proyectos.json
+      - .github/scripts/**
+      - .github/workflows/perfil.yml
+
+concurrency:
+  group: perfil
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generar proyectos y estadísticas
+        env:
+          # Con el secreto ESTADISTICAS_TOKEN también cuenta los lenguajes de tus repos privados.
+          ESTADISTICAS_TOKEN: ${{ secrets.ESTADISTICAS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USUARIO: ${{ github.repository_owner }}
+        run: python .github/scripts/generar_perfil.py
+
+      - name: Guardar si cambió algo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+          else
+            git commit -m "Perfil: proyectos y estadísticas al día"
+            git push
+          fi

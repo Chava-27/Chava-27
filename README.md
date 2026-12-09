@@ -43,16 +43,8 @@ Tengo 22 años y un problema: **todo lo que me da flojera hacer, lo intento auto
 
 ## 🚀 Proyectos destacados
 
+<!-- PROYECTOS:INICIO -->
 ### Públicos
-
-<p align="center">
-  <a href="https://github.com/Chava-27/descarga-automatizada-musica"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Chava-27&repo=descarga-automatizada-musica&theme=tokyonight&hide_border=true" alt="descarga-automatizada-musica" /></a>
-  <a href="https://github.com/Chava-27/muestreo_internet"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Chava-27&repo=muestreo_internet&theme=tokyonight&hide_border=true" alt="muestreo_internet" /></a>
-  <a href="https://github.com/Chava-27/fraud_detection"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Chava-27&repo=fraud_detection&theme=tokyonight&hide_border=true" alt="fraud_detection" /></a>
-  <a href="https://github.com/Chava-27/diabetes_detection"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Chava-27&repo=diabetes_detection&theme=tokyonight&hide_border=true" alt="diabetes_detection" /></a>
-  <a href="https://github.com/Chava-27/ngg_compilador"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Chava-27&repo=ngg_compilador&theme=tokyonight&hide_border=true" alt="ngg_compilador" /></a>
-  <a href="https://github.com/Chava-27/nexo_compiler"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Chava-27&repo=nexo_compiler&theme=tokyonight&hide_border=true" alt="nexo_compiler" /></a>
-</p>
 
 | Proyecto | Qué hace | Tecnología |
 |---|---|---|
@@ -62,7 +54,7 @@ Tengo 22 años y un problema: **todo lo que me da flojera hacer, lo intento auto
 | 🩺 [diabetes_detection](https://github.com/Chava-27/diabetes_detection) | Detección de diabetes con varios datasets, validación cruzada y optimización de hiperparámetros. | Python, scikit-learn |
 | ⚙️ [ngg_compilador](https://github.com/Chava-27/ngg_compilador) | Compilador experimental: lenguaje NGG → C → ejecutable nativo con GCC, con análisis léxico, AST y tabla de símbolos. | Java |
 | 🧩 [nexo_compiler](https://github.com/Chava-27/nexo_compiler) | Compilador completo del lenguaje Nexo: léxico, sintáctico, semántico, bytecode, optimización y máquina virtual de pila propia. | Python |
-| 📦 [SGC-actualizaciones](https://github.com/Chava-27/SGC-actualizaciones) | Instaladores y manifiestos firmados con los que se actualiza SGC. | Distribución |
+| 📦 [SGC-actualizaciones](https://github.com/Chava-27/SGC-actualizaciones) ⭐ 1 | Instaladores y manifiestos firmados con los que se actualiza SGC. | Distribución |
 
 ### Código privado
 
@@ -70,21 +62,24 @@ Tengo 22 años y un problema: **todo lo que me da flojera hacer, lo intento auto
 |---|---|---|
 | 🏠 **SGC · Sistema Gestor de Cuartos** | Escritorio para negocios de rentas: cuartos, inquilinos, contratos, cobranza, caja, finanzas y contabilidad, con actualizaciones automáticas firmadas. | VB.NET, SQL Server |
 
+<sub>Se actualiza solo cada día · última vez: 08/12/2026</sub>
+<!-- PROYECTOS:FIN -->
+
 ---
 
 ## 📊 Estadísticas
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=Chava-27&show_icons=true&count_private=true&include_all_commits=true&theme=tokyonight&hide_border=true&locale=es" alt="Estadísticas" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Chava-27&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&locale=es" alt="Lenguajes más usados" />
+  <img height="225" src="assets/estadisticas.svg" alt="Estadísticas de GitHub" />
+  <img height="225" src="assets/lenguajes.svg" alt="Lenguajes más usados" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=Chava-27&theme=tokyonight&hide_border=true&locale=es" alt="Racha" />
+  <img src="assets/racha.svg" alt="Racha de contribuciones" />
 </p>
 
 <p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Chava-27&theme=tokyo-night&hide_border=true&area=true" alt="Actividad" />
+  <img width="100%" src="assets/actividad.svg" alt="Contribuciones de los últimos 31 días" />
 </p>
 
 ---
