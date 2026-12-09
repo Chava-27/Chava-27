@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-oscuro.svg" /><img width="100%" src="assets/hero-claro.svg" alt="Chava_27 · desarrollador de software" /></picture>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Chava_27&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Automatizo%20lo%20que%20no%20quiero%20hacer%20dos%20veces&descAlignY=58&descSize=18" alt="Chava_27" width="100%" />
 </p>
 
 <!-- ANIMADO:INICIO -->
@@ -11,9 +11,9 @@
 <!-- ANIMADO:FIN -->
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Chava-27&label=visitas&color=2c5364&style=for-the-badge&labelColor=1a1b27" alt="Visitas" />
-  <img src="https://img.shields.io/github/followers/Chava-27?label=seguidores&style=for-the-badge&color=203a43&labelColor=1a1b27&logo=github&logoColor=70a5fd" alt="Seguidores" />
-  <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=for-the-badge&labelColor=1a1b27&logo=githubactions&logoColor=70a5fd" alt="Perfil automático" />
+  <img src="https://komarev.com/ghpvc/?username=Chava-27&label=Visitas&color=2c5364&style=flat-square" alt="Visitas" />
+  <img src="https://img.shields.io/github/followers/Chava-27?label=Seguidores&style=flat-square&color=203a43" alt="Seguidores" />
+  <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=flat-square" alt="Perfil automático" />
 </p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg" /><img width="100%" src="assets/divisor-claro.svg" alt="" /></picture></p>
@@ -31,6 +31,8 @@ Tengo 22 años y un problema: **todo lo que me da flojera hacer, lo intento auto
 ## 🔧 En mi taller
 
 Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi computadora. Los proyectos privados aparecen sin nombre.
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ahora-oscuro.svg" /><img width="100%" src="assets/ahora-claro.svg" alt="Ahora mismo: estado y proyectos recientes" /></picture></p>
 
 <!-- TALLER:INICIO -->
 <p align="center">
@@ -60,11 +62,11 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ## 🛠️ Con qué trabajo
 
 <p align="center">
-  <img src="https://img.shields.io/badge/VB.NET-1a1b27?style=for-the-badge&logo=dotnet&logoColor=70a5fd" alt="VB.NET" />
-  <img src="https://img.shields.io/badge/SQL%20Server-1a1b27?style=for-the-badge&logo=databricks&logoColor=70a5fd" alt="SQL Server" />
-  <img src="https://img.shields.io/badge/Python-1a1b27?style=for-the-badge&logo=python&logoColor=70a5fd" alt="Python" />
-  <img src="https://img.shields.io/badge/scikit--learn-1a1b27?style=for-the-badge&logo=scikitlearn&logoColor=70a5fd" alt="scikit-learn" />
-  <img src="https://img.shields.io/badge/GitHub%20Actions-1a1b27?style=for-the-badge&logo=githubactions&logoColor=70a5fd" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/VB.NET-203a43?style=for-the-badge&logo=dotnet&logoColor=7fdbca" alt="VB.NET" />
+  <img src="https://img.shields.io/badge/SQL%20Server-203a43?style=for-the-badge&logo=databricks&logoColor=7fdbca" alt="SQL Server" />
+  <img src="https://img.shields.io/badge/Python-203a43?style=for-the-badge&logo=python&logoColor=7fdbca" alt="Python" />
+  <img src="https://img.shields.io/badge/scikit--learn-203a43?style=for-the-badge&logo=scikitlearn&logoColor=7fdbca" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/GitHub%20Actions-203a43?style=for-the-badge&logo=githubactions&logoColor=7fdbca" alt="GitHub Actions" />
 </p>
 
 <p align="center">
@@ -127,8 +129,8 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ¿Tienes algo que se pueda automatizar, un proyecto o una idea? Escríbeme.
 
 <p align="center">
-  <a href="mailto:salvador16117v@gmail.com"><img src="https://img.shields.io/badge/salvador16117v%40gmail.com-1a1b27?style=for-the-badge&logo=gmail&logoColor=70a5fd" alt="Correo: salvador16117v@gmail.com" /></a>
-  <a href="https://github.com/Chava-27"><img src="https://img.shields.io/badge/github.com%2FChava--27-1a1b27?style=for-the-badge&logo=github&logoColor=70a5fd" alt="GitHub: Chava-27" /></a>
+  <a href="mailto:salvador16117v@gmail.com"><img src="https://img.shields.io/badge/salvador16117v%40gmail.com-203a43?style=for-the-badge&logo=gmail&logoColor=7fdbca" alt="Correo: salvador16117v@gmail.com" /></a>
+  <a href="https://github.com/Chava-27"><img src="https://img.shields.io/badge/github.com%2FChava--27-203a43?style=for-the-badge&logo=github&logoColor=7fdbca" alt="GitHub: Chava-27" /></a>
 </p>
 
 <p align="center">
