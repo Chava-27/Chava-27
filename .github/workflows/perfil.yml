@@ -31,23 +31,34 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generar proyectos y estadísticas
+      # Genera y sube. Si mientras tanto llegó otro cambio (la tarea de mi equipo o yo),
+      # se trae lo nuevo, se vuelve a generar encima y se reintenta, hasta 4 veces.
+      - name: Generar y guardar
         env:
           # Con el secreto ESTADISTICAS_TOKEN también cuenta los lenguajes de tus repos privados.
           ESTADISTICAS_TOKEN: ${{ secrets.ESTADISTICAS_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USUARIO: ${{ github.repository_owner }}
           NACIMIENTO: ${{ secrets.NACIMIENTO }}
-        run: python .github/scripts/generar_perfil.py
-
-      - name: Guardar si cambió algo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets
-          if git diff --cached --quiet; then
-            echo "Sin cambios."
-          else
-            git commit -m "Perfil: proyectos y estadísticas al día"
-            git push
-          fi
+          for intento in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python .github/scripts/generar_perfil.py
+            git add README.md assets
+            if git diff --cached --quiet; then
+              echo "Sin cambios."
+              exit 0
+            fi
+            git commit -qm "Perfil: proyectos y estadísticas al día"
+            if git push -q origin HEAD:main; then
+              echo "Guardado en el intento $intento."
+              exit 0
+            fi
+            echo "Llegó otro cambio mientras tanto; reintento."
+            sleep $((intento * 5))
+          done
+          echo "No se pudo guardar después de 4 intentos." >&2
+          exit 1
