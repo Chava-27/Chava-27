@@ -36,22 +36,16 @@ FUENTE = "'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif"
 # Dos temas elegidos a mano (no invertidos): superficie, borde, tinta principal,
 # tinta secundaria, acento del título, marca de serie y rampa secuencial (5 pasos,
 # un solo tono, de "sin actividad" a "mucha").
-TEMAS = {
-    "oscuro": {
-        "fondo": "#0f1e25", "fondo2": "#1a3039", "borde": "#2b4855", "tinta": "#e6eef1", "tinta2": "#a5bcc5",
-        "titulo": "#a9cbd8", "marca": "#6f9fb3", "punto": "#9ec3cf", "brillo": "#5f8ea1",
-        "degradado": ["#8fb8c9", "#6f9fb3", "#4f7f93"],
-        "ola": ["#2b4855", "#4f7f93"],
-        "rampa": ["#1c3039", "#2a4b59", "#3b6678", "#56889d", "#8fbccc"],
-    },
-    "claro": {
-        "fondo": "#ffffff", "fondo2": "#eef3f5", "borde": "#cbd9df", "tinta": "#14252c", "tinta2": "#4f646c",
-        "titulo": "#2c5364", "marca": "#3d6b7e", "punto": "#4f7f93", "brillo": "#5f8ea1",
-        "degradado": ["#2c5364", "#4f7f93", "#203a43"],
-        "ola": ["#c7d7de", "#5f8ea1"],
-        "rampa": ["#e7eef1", "#c3d6de", "#8fb2c1", "#55849a", "#2c5364"],
-    },
-}
+PLANTILLAS = RAIZ / "plantillas"
+NOMBRE_PLANTILLA = (os.environ.get("PLANTILLA")
+                    or json.loads(CONFIG.read_text(encoding="utf-8")).get("plantilla") or "ondas")
+PLANTILLA = PLANTILLAS / NOMBRE_PLANTILLA
+TEMA = json.loads((PLANTILLA / "tema.json").read_text(encoding="utf-8"))
+# Dos temas elegidos a mano (no invertidos): superficie, borde, tinta principal,
+# tinta secundaria, acento del título, marca de serie y rampa secuencial (5 pasos,
+# un solo tono, de "sin actividad" a "mucha"). Viven en plantillas/<nombre>/tema.json.
+TEMAS = TEMA["temas"]
+
 
 
 # ----------------------------------------------------------------- GitHub
@@ -429,6 +423,14 @@ def chip(x, y, texto, t, acento, retraso):
             f'<text x="{x + ancho / 2:.1f}" y="{y + 23}" text-anchor="middle" class="chip">{e(texto)}</text>{entrada(retraso, 8)}</g>'), ancho
 
 
+def color_de(t, clave):
+    """'marca' → t['marca']; 'ola.1' → t['ola'][1]; '#abc' se usa tal cual."""
+    if clave.startswith("#"):
+        return clave
+    nombre, _, i = clave.partition(".")
+    return t[nombre][int(i)] if i else t[nombre]
+
+
 def svg_divisor(t):
     d0, d1, _ = t["degradado"]
     alto, base = 34, 17
@@ -443,7 +445,7 @@ def svg_divisor(t):
             f'<defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
             f'<stop offset=".25" stop-color="#fff"/><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
             f'<mask id="k"><rect width="{ANCHO}" height="{alto}" fill="url(#m)"/></mask></defs>'
-            f'<g mask="url(#k)">{linea(3, 100, t["borde"], 2.5, 1, 9)}{linea(2.5, 90, t["ola"][1], 2, .95, 7)}{linea(2.5, 110, t["marca"], 1.6, .85, 11)}</g></svg>')
+            f'<g mask="url(#k)">{"".join(linea(l["amplitud"], l["periodo"], color_de(t, l["color"]), l["grosor"], l["opacidad"], l["duracion"]) for l in TEMA["divisor"])}</g></svg>')
 
 
 # ----------------------------------------------------------------- README
@@ -558,7 +560,7 @@ def lineas_animadas(anios, local, repos, cfg):
     return [l.replace(";", ",") for l in lineas]
 
 
-MAX_LINEA = 52  # Fira Code a 24 px mide ~14.4 px por letra: 52 caben holgadas en 860 px
+MAX_LINEA = TEMA["texto_animado"]["max_letras"]  # Fira Code a 24 px mide ~14.4 px por letra: 52 caben en 860 px
 
 
 def ajustar(linea):
@@ -575,14 +577,16 @@ def insignias(anios, estrellas, local):
     """Las cifras bajo el encabezado: seguidores y estado del flujo en vivo; el resto, del generador."""
     from urllib.parse import quote
     tot = (local or {}).get("totales", {})
+    ins = TEMA["insignias"]
+    c, fe, lc, estilo = ins["color"], ins["fondo_etiqueta"], ins["logo"], ins["estilo"]
     def fija(etq, valor, logo):
-        return (f'  <img src="https://img.shields.io/badge/{quote(etq)}-{quote(str(valor))}-2c5364?style=flat-square'
-                f'&labelColor=0f2027{"&logo=" + logo + "&logoColor=8fb8c9" if logo else ""}" alt="{e(etq)}: {e(str(valor))}" />\n')
+        return (f'  <img src="https://img.shields.io/badge/{quote(etq)}-{quote(str(valor))}-{c}?style={estilo}'
+                f'&labelColor={fe}{"&logo=" + logo + "&logoColor=" + lc if logo else ""}" alt="{e(etq)}: {e(str(valor))}" />\n')
     texto = ('<p align="center">\n'
-             f'  <img src="https://img.shields.io/github/followers/{USUARIO}?label=seguidores&style=flat-square&color=2c5364&labelColor=0f2027&logo=github&logoColor=8fb8c9" alt="Seguidores" />\n'
+             f'  <img src="https://img.shields.io/github/followers/{USUARIO}?label=seguidores&style={estilo}&color={c}&labelColor={fe}&logo=github&logoColor={lc}" alt="Seguidores" />\n'
              + fija("★ estrellas", estrellas, ""))
     texto += (f'  <img src="https://img.shields.io/github/actions/workflow/status/{USUARIO}/{USUARIO}/perfil.yml?label=perfil%20autom%C3%A1tico'
-              f'&style=flat-square&color=2c5364&labelColor=0f2027&logo=githubactions&logoColor=8fb8c9" alt="Perfil automático" />\n')
+              f'&style={estilo}&color={c}&labelColor={fe}&logo=githubactions&logoColor={lc}" alt="Perfil automático" />\n')
     if tot.get("proyectos_activos_30") is not None:
         texto += fija("proyectos activos", tot["proyectos_activos_30"], "files")
     if anios:
@@ -595,8 +599,9 @@ def insignias(anios, estrellas, local):
 def url_animada(lineas):
     from urllib.parse import quote_plus
     lineas = [ajustar(l) for l in lineas]
-    return ("https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2800&pause=1100"
-            "&color=8FB8C9&center=true&vCenter=true&width=860&height=56&lines=" + ";".join(quote_plus(l) for l in lineas))
+    ta = TEMA["texto_animado"]
+    return (f"https://readme-typing-svg.demolab.com?font={quote_plus(ta['fuente'])}&weight=600&size={ta['tamano']}&duration=2800&pause=1100"
+            f"&color={ta['color']}&center=true&vCenter=true&width={ta['ancho']}&height={ta['alto']}&lines=" + ";".join(quote_plus(l) for l in lineas))
 
 
 def main():
@@ -628,10 +633,10 @@ def main():
     for viejo in ("estadisticas.svg", "lenguajes.svg", "racha.svg", "actividad.svg"):
         (ASSETS / viejo).unlink(missing_ok=True)
 
-    readme = README.read_text(encoding="utf-8")
+    readme = (PLANTILLA / "README.md").read_text(encoding="utf-8")
     anios = edad()
-    if anios is None:
-        m = re.search(r"Tengo (\d+) años", readme)
+    if anios is None and README.exists():
+        m = re.search(r"Tengo (\d+) años", README.read_text(encoding="utf-8"))
         anios = int(m.group(1)) if m else None
     lenguaje_top = max(lenguajes.items(), key=lambda x: x[1])[0] if lenguajes else None
 

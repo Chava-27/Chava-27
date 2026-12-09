@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 */12 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - plantillas/*/tema.json
+      - proyectos.json
+      - .github/scripts/barra_serpiente.py
 
 concurrency:
   group: serpiente
@@ -17,17 +22,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v5
+        with:
+          path: repo
+
+      # Los colores salen de la plantilla elegida en proyectos.json (plantillas/<nombre>/tema.json).
+      - name: Colores de la plantilla
+        id: colores
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          raiz = "repo/"
+          cfg = json.load(open(raiz + "proyectos.json", encoding="utf-8"))
+          tema = json.load(open(f"{raiz}plantillas/{cfg.get('plantilla') or 'ondas'}/tema.json", encoding="utf-8"))["serpiente"]
+          c, o = tema["claro"], tema["oscuro"]
+          print("salidas<<FIN")
+          print(f"dist/github-snake.svg?color_snake={c['cuerpo']}&color_dots={','.join(c['puntos'])}")
+          print(f"dist/github-snake-dark.svg?palette=github-dark&color_snake={o['cuerpo']}&color_dots={','.join(o['puntos'])}")
+          print("FIN")
+          EOF
+
       - name: Generar la serpiente
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg?color_snake=#0f6f96&color_dots=#ebedf0,#a9c0c9,#4f7f93,#2c5364,#0f2027
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=#5fb7e0&color_dots=#161b22,#0f2027,#203a43,#2c5364,#4f7f93
-
-      - uses: actions/checkout@v5
-        with:
-          path: repo
+          outputs: ${{ steps.colores.outputs.salidas }}
 
       - name: Barra de progreso en degradado
         run: sudo python3 repo/.github/scripts/barra_serpiente.py dist/github-snake.svg dist/github-snake-dark.svg

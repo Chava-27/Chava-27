@@ -1,5 +1,6 @@
 {
-  "_ayuda": "Lo que el generador no puede sacar de GitHub. 'orden': los que van primero. 'ocultar': repos públicos que no se listan. 'detalles': emoji y texto propios (si no, usa la descripción y los lenguajes del repo). 'privados': los únicos privados que se muestran.",
+  "_ayuda": "Lo que el generador no puede sacar de GitHub. 'orden': los que van primero. 'ocultar': repos públicos que no se listan. 'detalles': emoji y texto propios (si no, usa la descripción y los lenguajes del repo). 'privados': los únicos privados que se muestran. 'plantilla': carpeta de plantillas/ con el diseño (README y colores).",
+  "plantilla": "ondas",
   "orden": [
     "descarga-automatizada-musica",
     "muestreo_internet",

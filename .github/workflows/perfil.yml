@@ -9,6 +9,7 @@ on:
     paths:
       - proyectos.json
       - datos/**
+      - plantillas/**
       - .github/scripts/**
       - .github/workflows/perfil.yml
 

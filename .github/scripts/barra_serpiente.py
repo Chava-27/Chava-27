@@ -4,14 +4,17 @@ Los bloques originales siguen animándose igual, pero ahora sirven de máscara: 
 una sola barra con degradado, así que avanza al mismo ritmo y se ve de un solo trazo.
 Uso: python barra_serpiente.py dist/github-snake.svg dist/github-snake-dark.svg
 """
+import json
+import os
 import re
 import sys
 from pathlib import Path
 
-DEGRADADOS = {
-    "claro": ["#a9c0c9", "#4f7f93", "#2c5364", "#0f6f96"],
-    "oscuro": ["#2c5364", "#3f7f9c", "#4f9cc0", "#5fb7e0"],
-}
+RAIZ = Path(__file__).resolve().parents[2]
+_cfg = json.loads((RAIZ / "proyectos.json").read_text(encoding="utf-8"))
+_tema = json.loads((RAIZ / "plantillas" / (os.environ.get("PLANTILLA") or _cfg.get("plantilla") or "ondas") / "tema.json")
+                   .read_text(encoding="utf-8"))
+DEGRADADOS = {modo: _tema["serpiente"][modo]["barra"] for modo in ("claro", "oscuro")}
 
 
 def convertir(ruta):

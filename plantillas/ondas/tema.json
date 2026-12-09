@@ -1,0 +1,134 @@
+{
+  "nombre": "ondas",
+  "descripcion": "Encabezado y pie de ondas (capsule-render) en azul petróleo; tarjetas oscuras con ondas al pie, separadores de ondas entrelazadas, rayo en el mapa de commits y serpiente azul.",
+  "temas": {
+    "oscuro": {
+      "fondo": "#0f1e25",
+      "fondo2": "#1a3039",
+      "borde": "#2b4855",
+      "tinta": "#e6eef1",
+      "tinta2": "#a5bcc5",
+      "titulo": "#a9cbd8",
+      "marca": "#6f9fb3",
+      "punto": "#9ec3cf",
+      "brillo": "#5f8ea1",
+      "degradado": [
+        "#8fb8c9",
+        "#6f9fb3",
+        "#4f7f93"
+      ],
+      "ola": [
+        "#2b4855",
+        "#4f7f93"
+      ],
+      "rampa": [
+        "#1c3039",
+        "#2a4b59",
+        "#3b6678",
+        "#56889d",
+        "#8fbccc"
+      ]
+    },
+    "claro": {
+      "fondo": "#ffffff",
+      "fondo2": "#eef3f5",
+      "borde": "#cbd9df",
+      "tinta": "#14252c",
+      "tinta2": "#4f646c",
+      "titulo": "#2c5364",
+      "marca": "#3d6b7e",
+      "punto": "#4f7f93",
+      "brillo": "#5f8ea1",
+      "degradado": [
+        "#2c5364",
+        "#4f7f93",
+        "#203a43"
+      ],
+      "ola": [
+        "#c7d7de",
+        "#5f8ea1"
+      ],
+      "rampa": [
+        "#e7eef1",
+        "#c3d6de",
+        "#8fb2c1",
+        "#55849a",
+        "#2c5364"
+      ]
+    }
+  },
+  "divisor": [
+    {
+      "amplitud": 3,
+      "periodo": 100,
+      "color": "borde",
+      "grosor": 2.5,
+      "opacidad": 1,
+      "duracion": 9
+    },
+    {
+      "amplitud": 2.5,
+      "periodo": 90,
+      "color": "ola.1",
+      "grosor": 2,
+      "opacidad": 0.95,
+      "duracion": 7
+    },
+    {
+      "amplitud": 2.5,
+      "periodo": 110,
+      "color": "marca",
+      "grosor": 1.6,
+      "opacidad": 0.85,
+      "duracion": 11
+    }
+  ],
+  "insignias": {
+    "color": "2c5364",
+    "fondo_etiqueta": "0f2027",
+    "logo": "8fb8c9",
+    "estilo": "flat-square"
+  },
+  "texto_animado": {
+    "fuente": "Fira Code",
+    "tamano": 24,
+    "color": "8FB8C9",
+    "ancho": 860,
+    "alto": 56,
+    "max_letras": 52
+  },
+  "serpiente": {
+    "claro": {
+      "cuerpo": "#0f6f96",
+      "puntos": [
+        "#ebedf0",
+        "#a9c0c9",
+        "#4f7f93",
+        "#2c5364",
+        "#0f2027"
+      ],
+      "barra": [
+        "#a9c0c9",
+        "#4f7f93",
+        "#2c5364",
+        "#0f6f96"
+      ]
+    },
+    "oscuro": {
+      "cuerpo": "#5fb7e0",
+      "puntos": [
+        "#161b22",
+        "#0f2027",
+        "#203a43",
+        "#2c5364",
+        "#4f7f93"
+      ],
+      "barra": [
+        "#2c5364",
+        "#3f7f9c",
+        "#4f9cc0",
+        "#5fb7e0"
+      ]
+    }
+  }
+}
