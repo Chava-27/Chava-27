@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-09T01:00-06:00",
+  "generado": "2026-12-09T01:03-06:00",
   "commits_por_dia": {
     "2025-12-11": 0,
     "2025-12-12": 0,
@@ -364,20 +364,20 @@
     "2026-12-06": 2,
     "2026-12-07": 0,
     "2026-12-08": 14,
-    "2026-12-09": 24
+    "2026-12-09": 26
   },
   "totales": {
-    "commits_7": 40,
-    "commits_30": 192,
-    "lineas_agregadas_30": 85471,
-    "lineas_quitadas_30": 12893,
+    "commits_7": 42,
+    "commits_30": 194,
+    "lineas_agregadas_30": 85499,
+    "lineas_quitadas_30": 12902,
     "proyectos_activos_30": 6,
     "repos": 21,
     "carpetas_sin_git": 10
   },
   "lenguajes": {
     "Visual Basic .NET": 5886160,
-    "Python": 4266900,
+    "Python": 4267909,
     "HTML": 2119455,
     "SQL": 618889,
     "JavaScript": 221649,
@@ -432,5 +432,8 @@
       "ultimo": "2026-11-13T23:37:50-06:00",
       "commits_30": 7
     }
-  ]
+  ],
+  "github": {
+    "estrellas": 23
+  }
 }
