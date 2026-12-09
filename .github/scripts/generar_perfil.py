@@ -37,14 +37,16 @@ FUENTE = "'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif"
 # un solo tono, de "sin actividad" a "mucha").
 TEMAS = {
     "oscuro": {
-        "fondo": "#1a1b27", "borde": "#2a2e42", "tinta": "#c0caf5", "tinta2": "#8b93b8",
-        "titulo": "#70a5fd", "marca": "#70a5fd", "punto": "#bf91f3",
-        "rampa": ["#24283b", "#1f3b63", "#2a5a96", "#3f7fd0", "#7fb2ff"],
+        "fondo": "#0a0f0c", "fondo2": "#0f1f15", "borde": "#1d3326", "tinta": "#e3f2e8", "tinta2": "#8fab9b",
+        "titulo": "#3ddc84", "marca": "#39d353", "punto": "#a3e635", "brillo": "#22c55e",
+        "degradado": ["#39d353", "#a3e635", "#10b981"],
+        "rampa": ["#132019", "#0e4429", "#006d32", "#26a641", "#39d353"],
     },
     "claro": {
-        "fondo": "#ffffff", "borde": "#d0d7de", "tinta": "#1f2328", "tinta2": "#59636e",
-        "titulo": "#0b5cc4", "marca": "#0b5cc4", "punto": "#8250df",
-        "rampa": ["#ebeef2", "#c3dafb", "#86b6f4", "#3f86e3", "#0b5cc4"],
+        "fondo": "#f7fbf8", "fondo2": "#e8f5ec", "borde": "#cfe3d6", "tinta": "#0d1f14", "tinta2": "#4b6356",
+        "titulo": "#0f7a3d", "marca": "#16a34a", "punto": "#4d7c0f", "brillo": "#22c55e",
+        "degradado": ["#15803d", "#4d7c0f", "#047857"],
+        "rampa": ["#e6ece8", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
     },
 }
 
@@ -150,21 +152,25 @@ def rachas(dias):
 
 ANCHO = 880
 MEDIA = 435
-ALTO_MEDIA = 250
+ALTO_MEDIA = 300
 
 e = html.escape
 
 
 def marco(t, ancho, alto, titulo, cuerpo, subtitulo=""):
-    sub = f'<text x="24" y="56" class="s">{e(subtitulo)}</text>' if subtitulo else ""
+    sub = f'<text x="26" y="64" class="s">{e(subtitulo)}</text>' if subtitulo else ""
+    d0, d1, d2 = t["degradado"]
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{ancho}" height="{alto}" viewBox="0 0 {ancho} {alto}" role="img" aria-label="{e(titulo)}">'
         f"<title>{e(titulo)}</title>"
-        f"<style>text{{font-family:{FUENTE}}}.t{{fill:{t['titulo']};font-size:18px;font-weight:600}}"
-        f".l{{fill:{t['tinta2']};font-size:14px}}.v{{fill:{t['tinta']};font-size:15px;font-weight:700}}"
-        f".g{{fill:{t['tinta']};font-size:32px;font-weight:700}}.s{{fill:{t['tinta2']};font-size:12.5px}}</style>"
-        f'<rect x=".5" y=".5" rx="12" width="{ancho - 1}" height="{alto - 1}" fill="{t["fondo"]}" stroke="{t["borde"]}"/>'
-        f'<text x="24" y="36" class="t">{e(titulo)}</text>{sub}{cuerpo}</svg>'
+        f"<style>text{{font-family:{FUENTE}}}.t{{fill:{t['titulo']};font-size:21px;font-weight:700;letter-spacing:.2px}}"
+        f".l{{fill:{t['tinta2']};font-size:16px}}.v{{fill:{t['tinta']};font-size:17px;font-weight:700}}"
+        f".g{{fill:{t['tinta']};font-size:38px;font-weight:800}}.s{{fill:{t['tinta2']};font-size:14px}}</style>"
+        f'<defs><linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["fondo"]}"/><stop offset="1" stop-color="{t["fondo2"]}"/></linearGradient>'
+        f'<linearGradient id="acento" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{d0}"/><stop offset=".5" stop-color="{d1}"/><stop offset="1" stop-color="{d2}" stop-opacity="0"/></linearGradient></defs>'
+        f'<rect x=".5" y=".5" rx="14" width="{ancho - 1}" height="{alto - 1}" fill="url(#fondo)" stroke="{t["borde"]}"/>'
+        f'<rect x="26" y="0" width="{min(ancho - 52, 220)}" height="3" rx="1.5" fill="url(#acento)"/>'
+        f'<text x="26" y="40" class="t">{e(titulo)}</text>{sub}{cuerpo}</svg>'
     )
 
 
@@ -172,13 +178,13 @@ def svg_estadisticas(t, tot, estrellas, seguidores, repos_publicos):
     filas = [("Commits", tot["commits"]), ("Pull requests", tot["prs"]), ("Issues", tot["issues"]),
              ("Contribuciones privadas", tot["privadas"]), ("Repos públicos", repos_publicos),
              ("Estrellas", estrellas), ("Seguidores", seguidores)]
-    paso = (ALTO_MEDIA - 78) / len(filas)
+    paso = (ALTO_MEDIA - 86) / len(filas)
     cuerpo = ""
     for n, (etq, val) in enumerate(filas):
-        y = 74 + n * paso + paso / 2
-        cuerpo += (f'<circle cx="30" cy="{y - 5:.1f}" r="4" fill="{t["punto"]}"/>'
-                   f'<text x="44" y="{y:.1f}" class="l">{etq}</text>'
-                   f'<text x="{MEDIA - 24}" y="{y:.1f}" class="v" text-anchor="end">{val:,}</text>')
+        y = 80 + n * paso + paso / 2
+        cuerpo += (f'<g><circle cx="32" cy="{y - 6:.1f}" r="4.5" fill="{t["punto"]}"/>'
+                   f'<text x="48" y="{y:.1f}" class="l">{etq}</text>'
+                   f'<text x="{MEDIA - 26}" y="{y:.1f}" class="v" text-anchor="end">{val:,}</text>{entrada(0.08 * n, 6)}</g>')
     return marco(t, MEDIA, ALTO_MEDIA, "En GitHub", cuerpo)
 
 
@@ -205,36 +211,36 @@ def svg_lenguajes(t, lenguajes, colores, fuente):
     colores = {n: visible(c, t["fondo"]) for n, c in colores.items()}
     top = sorted(lenguajes.items(), key=lambda x: -x[1])[:8]
     total = sum(v for _, v in top) or 1
-    ancho, x, barra = MEDIA - 48, 24.0, ""
+    ancho, x, barra = MEDIA - 52, 26.0, ""
     for n, v in top:
         w = ancho * v / total
         # 2 px de superficie entre segmentos, para que no se fundan colores vecinos.
-        barra += f'<rect x="{x:.2f}" y="72" width="{max(w - 2, 1):.2f}" height="10" fill="{colores.get(n, "#8b93b8")}"><title>{e(n)}: {100 * v / total:.1f}%</title></rect>'
+        barra += f'<rect x="{x:.2f}" y="82" width="{max(w - 2, 1):.2f}" height="12" fill="{colores.get(n, "#8b93b8")}"><title>{e(n)}: {100 * v / total:.1f}%</title>{crecer('width', round(max(w - 2, 1), 2), 0.1, 1.1)}</rect>'
         x += w
-    barra = f'<clipPath id="c"><rect x="24" y="72" width="{ancho}" height="10" rx="4"/></clipPath><g clip-path="url(#c)">{barra}</g>'
-    lista, col = "", (MEDIA - 48) / 2
+    barra = f'<clipPath id="c"><rect x="26" y="82" width="{ancho}" height="12" rx="5"/></clipPath><g clip-path="url(#c)">{barra}</g>'
+    lista, col = "", (MEDIA - 52) / 2
     filas = (len(top) + 1) // 2
-    paso = (ALTO_MEDIA - 100) / max(filas, 1)
+    paso = (ALTO_MEDIA - 112) / max(filas, 1)
     for i, (n, v) in enumerate(top):
-        cx, cy = 24 + (i % 2) * col, 104 + (i // 2) * paso + paso / 2
-        lista += (f'<circle cx="{cx + 5:.1f}" cy="{cy - 5:.1f}" r="5" fill="{colores.get(n, "#8b93b8")}"/>'
-                  f'<text x="{cx + 17:.1f}" y="{cy:.1f}" class="l">{e(n)}</text>'
-                  f'<text x="{cx + col - 14:.1f}" y="{cy:.1f}" class="v" text-anchor="end">{100 * v / total:.1f}%</text>')
+        cx, cy = 26 + (i % 2) * col, 112 + (i // 2) * paso + paso / 2
+        lista += (f'<g><circle cx="{cx + 5:.1f}" cy="{cy - 6:.1f}" r="5.5" fill="{colores.get(n, "#8b93b8")}"/>'
+                  f'<text x="{cx + 18:.1f}" y="{cy:.1f}" class="l">{e({'Visual Basic .NET': 'VB.NET'}.get(n, n))}</text>'
+                  f'<text x="{cx + col - 12:.1f}" y="{cy:.1f}" class="v" text-anchor="end">{100 * v / total:.1f}%</text>{entrada(0.2 + 0.07 * i, 6)}</g>')
     return marco(t, MEDIA, ALTO_MEDIA, "Lenguajes", barra + lista, fuente)
 
 
 def svg_cifras(t, titulo, subtitulo, cifras):
-    alto = 170
-    col = (ANCHO - 48) / len(cifras)
+    alto = 196
+    col = (ANCHO - 52) / len(cifras)
     cuerpo = ""
     for i, (val, etq, sub) in enumerate(cifras):
-        cx = 24 + col * i + col / 2
-        cuerpo += (f'<text x="{cx:.1f}" y="112" class="g" text-anchor="middle">{e(val)}</text>'
-                   f'<text x="{cx:.1f}" y="136" class="l" text-anchor="middle">{e(etq)}</text>'
-                   f'<text x="{cx:.1f}" y="154" class="s" text-anchor="middle">{e(sub)}</text>')
+        cx = 26 + col * i + col / 2
+        cuerpo += (f'<g><text x="{cx:.1f}" y="128" class="g" text-anchor="middle">{e(val)}</text>'
+                   f'<text x="{cx:.1f}" y="156" class="l" text-anchor="middle">{e(etq)}</text>'
+                   f'<text x="{cx:.1f}" y="176" class="s" text-anchor="middle">{e(sub)}</text>{entrada(0.12 * i, 12)}</g>')
         if i:
-            x = 24 + col * i
-            cuerpo += f'<line x1="{x:.1f}" y1="80" x2="{x:.1f}" y2="152" stroke="{t["borde"]}"/>'
+            x = 26 + col * i
+            cuerpo += f'<line x1="{x:.1f}" y1="88" x2="{x:.1f}" y2="176" stroke="{t["borde"]}"/>'
     return marco(t, ANCHO, alto, titulo, cuerpo, subtitulo)
 
 
@@ -247,7 +253,7 @@ def tope_redondo(maximo):
 
 def svg_actividad(t, dias, n=31):
     ultimos = list(dias.items())[-n:]
-    alto, izq, der, arr, abj = 280, 52, 24, 76, 40
+    alto, izq, der, arr, abj = 310, 56, 26, 88, 44
     maximo = tope_redondo(max([v for _, v in ultimos] + [4]))
     paso = (ANCHO - izq - der) / max(len(ultimos) - 1, 1)
     alto_util = alto - arr - abj
@@ -261,12 +267,15 @@ def svg_actividad(t, dias, n=31):
         rejilla += f'<text x="{izq - 10}" y="{y + 4:.1f}" class="s" text-anchor="end">{maximo * (4 - k) // 4}</text>'
     etiquetas = "".join(f'<text x="{x:.1f}" y="{alto - 14}" class="s" text-anchor="middle">{f[8:10]}/{f[5:7]}</text>'
                         for i, ((f, _), (x, _)) in enumerate(zip(ultimos, pts)) if i % 5 == 0 or i == len(ultimos) - 1)
-    puntos = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{t["marca"]}" stroke="{t["fondo"]}" stroke-width="2"><title>{f[8:10]}/{f[5:7]}: {v}</title></circle>'
-                     for (f, v), (x, y) in zip(ultimos, pts))
+    puntos = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{t["punto"]}" stroke="{t["fondo"]}" stroke-width="2"><title>{f[8:10]}/{f[5:7]}: {v}</title>{crecer('r', 4.5, 0.6 + i * 0.03, 0.4)}</circle>'
+                     for i, ((f, v), (x, y)) in enumerate(zip(ultimos, pts)))
     total = sum(v for _, v in ultimos)
+    largo = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
     cuerpo = (f'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t["marca"]}" stop-opacity=".30"/>'
               f'<stop offset="1" stop-color="{t["marca"]}" stop-opacity="0"/></linearGradient></defs>{rejilla}'
-              f'<polygon points="{area}" fill="url(#g)"/><polyline points="{linea}" fill="none" stroke="{t["marca"]}" stroke-width="2" stroke-linejoin="round"/>{puntos}{etiquetas}')
+              f'<g><polygon points="{area}" fill="url(#g)"/>{entrada(0.5, 0, 0.9)}</g>'
+              f'<polyline points="{linea}" fill="none" stroke="{t["marca"]}" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="{largo:.0f}" stroke-dashoffset="0">'
+              f'<animate attributeName="stroke-dashoffset" values="{largo:.0f};0" dur="1.6s" fill="freeze" {SALIDA}/></polyline>{puntos}{etiquetas}')
     return marco(t, ANCHO, alto, f"Contribuciones en GitHub · últimos {n} días", cuerpo, f"{total:,} en total")
 
 
@@ -280,7 +289,7 @@ def svg_mapa_calor(t, por_dia):
     semanas = (fin - inicio).days // 7 + 1
     q = sorted(v for v in por_dia.values() if v > 0)
     cortes = [q[len(q) * k // 4] for k in (1, 2, 3)] if q else []  # cuartiles de los días con actividad
-    izq, der, arr = 56, 24, 84
+    izq, der, arr = 60, 26, 100
     hueco = 3
     celda = min(20, int((ANCHO - izq - der) / semanas) - hueco)  # llena el ancho de la tarjeta
     paso = celda + hueco
@@ -302,11 +311,11 @@ def svg_mapa_calor(t, por_dia):
             cuerpo += f'<rect x="{x:.1f}" y="{y}" width="{celda}" height="{celda}" rx="3" fill="{t["rampa"][nivel(v)]}"><title>{dia:%d/%m/%Y}: {v} commits</title></rect>'
         primero = inicio + dt.timedelta(days=s * 7)
         if primero.month != mes_previo and s < semanas - 1:
-            cuerpo += f'<text x="{izq + s * paso:.1f}" y="{arr - 10}" class="s">{meses[primero.month - 1]}</text>'
+            cuerpo += f'<text x="{izq + s * paso:.1f}" y="{arr - 12}" class="s">{meses[primero.month - 1]}</text>'
             mes_previo = primero.month
     for d, nombre in ((1, "lun"), (3, "mié"), (5, "vie")):
         cuerpo += f'<text x="{izq - 10:.1f}" y="{arr + d * paso + celda * 0.75:.1f}" class="s" text-anchor="end">{nombre}</text>'
-    ley_y = arr + 7 * paso + 12
+    ley_y = arr + 7 * paso + 14
     ley_x = izq + semanas * paso - hueco - 5 * paso - 36
     leyenda = f'<text x="{ley_x - 8:.1f}" y="{ley_y + celda * 0.75:.1f}" class="s" text-anchor="end">Menos</text>'
     for i, c in enumerate(t["rampa"]):
@@ -314,8 +323,149 @@ def svg_mapa_calor(t, por_dia):
     leyenda += f'<text x="{ley_x + 5 * paso + 4:.1f}" y="{ley_y + celda * 0.75:.1f}" class="s">Más</text>'
     total = sum(por_dia.values())
     activos = sum(1 for v in por_dia.values() if v)
-    return marco(t, ANCHO, ley_y + celda + 24, "En mi máquina · commits locales del último año",
+    # Un barrido de luz que recorre el año, semana por semana.
+    leyenda += (f'<rect y="{arr - 4}" width="{paso + 4}" height="{7 * paso + 4}" rx="5" fill="none" stroke="{t["punto"]}" stroke-opacity=".55" x="{izq - 2:.1f}">'
+                f'<animate attributeName="x" values="{izq - 2:.1f};{izq + (semanas - 1) * paso - 2:.1f}" dur="9s" repeatCount="indefinite"/></rect>')
+    return marco(t, ANCHO, ley_y + celda + 26, "En mi máquina · commits locales del último año",
                  cuerpo + leyenda, f"{total:,} commits en {activos} días con actividad, de todos mis proyectos (públicos y privados)")
+
+
+# ----------------------------------------------------------------- Encabezado y divisores
+# Animaciones con SMIL: el valor base del atributo es el estado final, así que si un
+# visor no anima (apps móviles, vistas previas) todo se ve igual, solo quieto.
+# Curva de salida suave para las entradas y movimientos lentos para lo decorativo.
+
+CORTOS = {"Visual Basic .NET": "VB.NET", "JavaScript": "JS", "TypeScript": "TS", "PowerShell": "PS"}
+MONO = "'Fira Code', 'JetBrains Mono', Consolas, monospace"
+SALIDA = 'calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"'
+
+
+def entrada(retraso, dy=10, dur=0.7):
+    """Sube y aparece al cargar (transform + opacity); sin animación queda en su lugar.
+    El retraso va dentro de la animación (empieza oculto desde el cuadro 0, sin parpadeo)."""
+    total = retraso + dur
+    k = retraso / total
+    tiempos = f'keyTimes="0;{k:.3f};1" keySplines="0 0 1 1;0.22 1 0.36 1" calcMode="spline"'
+    return (f'<animateTransform attributeName="transform" type="translate" values="0 {dy};0 {dy};0 0" dur="{total:.2f}s" fill="freeze" {tiempos}/>'
+            f'<animate attributeName="opacity" values="0;0;1" dur="{total:.2f}s" fill="freeze" {tiempos}/>')
+
+
+def crecer(atributo, final, retraso=0.0, dur=0.9):
+    """Un atributo crece de 0 a su valor (barras, radios); el valor base ya es el final."""
+    total = retraso + dur
+    k = retraso / total
+    return (f'<animate attributeName="{atributo}" values="0;0;{final}" dur="{total:.2f}s" fill="freeze" '
+            f'keyTimes="0;{k:.3f};1" keySplines="0 0 1 1;0.22 1 0.36 1" calcMode="spline"/>')
+
+
+def chip(x, y, texto, t, acento, retraso):
+    ancho = 24 + len(texto) * 9.3
+    borde = t["marca"] if acento else t["borde"]
+    return (f'<g><rect x="{x:.1f}" y="{y}" width="{ancho:.1f}" height="36" rx="18" fill="{t["fondo2"]}" stroke="{borde}" stroke-width="1.5"/>'
+            f'<text x="{x + ancho / 2:.1f}" y="{y + 23}" text-anchor="middle" class="chip">{e(texto)}</text>{entrada(retraso, 8)}</g>'), ancho
+
+
+def svg_hero(t, anios, local, lenguaje_top):
+    """Encabezado: nombre, estado de hoy y un grafo vivo de los proyectos recientes."""
+    ancho, alto = ANCHO, 340
+    d0, d1, d2 = t["degradado"]
+    tot = (local or {}).get("totales", {})
+    recientes = (local or {}).get("recientes", [])[:6]
+    ultimo = dt.datetime.fromisoformat(recientes[0]["ultimo"]).astimezone(ZONA) if recientes else None
+
+    defs = (
+        f'<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["fondo"]}"/><stop offset="1" stop-color="{t["fondo2"]}"/></linearGradient>'
+        f'<pattern id="pt" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="{t["marca"]}" opacity=".16"/></pattern>'
+        f'<radialGradient id="glow" cx="0.8" cy="0.5" r="0.45"><stop offset="0" stop-color="{t["brillo"]}" stop-opacity=".30"/><stop offset="1" stop-color="{t["brillo"]}" stop-opacity="0"/></radialGradient>'
+        f'<linearGradient id="nombre" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="{d0}"/><stop offset=".5" stop-color="{d1}"/><stop offset="1" stop-color="{d2}"/>'
+        f'<animateTransform attributeName="gradientTransform" type="translate" values="-0.4 0;0.4 0;-0.4 0" dur="8s" repeatCount="indefinite"/></linearGradient>'
+        f'<linearGradient id="arista" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{d0}" stop-opacity=".95"/><stop offset="1" stop-color="{d1}" stop-opacity=".4"/></linearGradient>'
+        f'<linearGradient id="barrido" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t["marca"]}" stop-opacity="0"/>'
+        f'<stop offset=".5" stop-color="{t["marca"]}" stop-opacity=".10"/><stop offset="1" stop-color="{t["marca"]}" stop-opacity="0"/></linearGradient>'
+        f'<clipPath id="caja"><rect x="1" y="1" rx="18" width="{ancho - 2}" height="{alto - 2}"/></clipPath></defs>'
+    )
+    estilo = (f"<style>text{{font-family:{FUENTE}}}.n{{font-size:72px;font-weight:800;letter-spacing:-1.5px}}"
+              f".tag{{fill:{t['tinta2']};font-size:21px}}.est{{fill:{t['tinta']};font-size:15.5px;font-family:{MONO}}}"
+              f".chip{{fill:{t['tinta']};font-size:15.5px;font-family:{MONO}}}.nl{{fill:{t['tinta2']};font-size:13.5px;font-family:{MONO}}}"
+              f".nc{{fill:{t['fondo']};font-size:16px;font-weight:800;font-family:{MONO}}}</style>")
+
+    cuerpo = (f'<rect x=".5" y=".5" rx="18" width="{ancho - 1}" height="{alto - 1}" fill="url(#bg)" stroke="{t["borde"]}"/>'
+              f'<g clip-path="url(#caja)"><rect width="{ancho}" height="{alto}" fill="url(#pt)"/>'
+              f'<rect width="{ancho}" height="{alto}" fill="url(#glow)"><animate attributeName="opacity" values="1;.5;1" dur="6s" repeatCount="indefinite"/></rect>'
+              # Un barrido de luz que cruza la tarjeta cada tanto, como un escáner.
+              f'<rect y="0" width="220" height="{alto}" fill="url(#barrido)" x="-240"><animate attributeName="x" values="-240;{ancho + 20}" dur="7s" repeatCount="indefinite"/></rect></g>')
+
+    # Estado de hoy, con un pulso como de "en línea".
+    estado = f"activo · último commit {ultimo:%d/%m/%Y}" if ultimo else "construyendo cosas"
+    cuerpo += (f'<g><circle cx="48" cy="58" r="6" fill="{t["marca"]}"><animate attributeName="r" values="6;11;6" dur="2.4s" repeatCount="indefinite"/>'
+               f'<animate attributeName="opacity" values=".8;0;.8" dur="2.4s" repeatCount="indefinite"/></circle>'
+               f'<circle cx="48" cy="58" r="5.5" fill="{t["marca"]}"/><text x="66" y="63" class="est">{e(estado)}</text>{entrada(0, 6)}</g>')
+    cuerpo += (f'<g><text x="40" y="146" class="n" fill="url(#nombre)">Chava_27</text>'
+               f'<rect x="378" y="96" width="5" height="54" rx="2" fill="{t["marca"]}"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></rect>'
+               f'{entrada(0.15, 14)}</g>')
+    cuerpo += f'<g><text x="42" y="184" class="tag">Automatizo lo que no quiero hacer dos veces.</text>{entrada(0.3, 10)}</g>'
+
+    chips = []
+    if anios:
+        chips.append((f"{anios} años", False))
+    if lenguaje_top:
+        chips.append((CORTOS.get(lenguaje_top, lenguaje_top) + " · Python · SQL", True))
+    if tot.get("commits_7") is not None:
+        chips.append((f"{tot['commits_7']} commits esta semana", False))
+    if tot.get("proyectos_activos_30"):
+        chips.append((f"{tot['proyectos_activos_30']} proyectos activos", False))
+    x, y = 42, 212
+    for i, (texto, acento) in enumerate(chips):
+        w = 24 + len(texto) * 9.3
+        if x + w > 560:
+            x, y = 42, y + 48
+        pieza, w = chip(x, y, texto, t, acento, 0.45 + i * 0.1)
+        cuerpo += pieza
+        x += w + 10
+
+    # Grafo: el centro soy yo; cada nodo, un proyecto reciente (tamaño = commits en 30 días).
+    cx, cy, radio = 700, 166, 106
+    grafo = ""
+    for i, p in enumerate(recientes):
+        ang = -math.pi / 2 + 2 * math.pi * i / max(len(recientes), 1)
+        nx, ny = cx + radio * math.cos(ang), cy + radio * math.sin(ang)
+        r = min(8 + math.sqrt(p.get("commits_30", 0)) * 1.6, 22)
+        nombre = p["nombre"] if p["nombre"] != "Proyecto privado" else CORTOS.get(p.get("lenguaje") or "", p.get("lenguaje") or "privado")
+        nombre = nombre.split(" · ")[0]
+        nombre = nombre if len(nombre) <= 12 else nombre[:11] + "…"
+        ret = 0.6 + i * 0.12
+        # Un "paquete" de luz viaja del centro a cada proyecto, como datos fluyendo.
+        grafo += (f'<line x1="{cx}" y1="{cy}" x2="{nx:.1f}" y2="{ny:.1f}" stroke="url(#arista)" stroke-width="2" stroke-dasharray="5 7">'
+                  f'<animate attributeName="stroke-dashoffset" values="0;-24" dur="1.4s" repeatCount="indefinite"/></line>'
+                  f'<circle r="3.5" fill="{t["punto"]}" opacity="0"><animateMotion path="M{cx},{cy} L{nx:.1f},{ny:.1f}" dur="2.6s" begin="{i * 0.43:.2f}s" repeatCount="indefinite"/>'
+                  f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="2.6s" begin="{i * 0.43:.2f}s" repeatCount="indefinite"/></circle>'
+                  f'<g><circle cx="{nx:.1f}" cy="{ny:.1f}" r="{r + 8:.1f}" fill="{t["marca"]}" opacity=".16">'
+                  f'<animate attributeName="opacity" values=".16;.42;.16" dur="3.2s" begin="{i * 0.5:.1f}s" repeatCount="indefinite"/></circle>'
+                  f'<circle cx="{nx:.1f}" cy="{ny:.1f}" r="{r:.1f}" fill="{t["fondo2"]}" stroke="{t["marca"]}" stroke-width="2.5"/>'
+                  f'<text x="{nx:.1f}" y="{ny + r + 21:.1f}" text-anchor="middle" class="nl">{e(nombre)}</text>{entrada(ret, 6)}</g>')
+    # Una órbita lenta alrededor del grafo y el nodo central.
+    grafo += (f'<circle cx="{cx}" cy="{cy}" r="{radio + 34}" fill="none" stroke="{t["borde"]}" stroke-dasharray="2 8"/>'
+              f'<circle r="4" fill="{t["marca"]}" opacity="0"><animate attributeName="opacity" values="1;1" dur="16s" repeatCount="indefinite"/><animateMotion dur="16s" repeatCount="indefinite" '
+              f'path="M{cx},{cy - radio - 34} a{radio + 34},{radio + 34} 0 1,1 -0.1,0"/></circle>'
+              f'<circle cx="{cx}" cy="{cy}" r="34" fill="{t["marca"]}" opacity=".25"><animate attributeName="r" values="32;44;32" dur="3s" repeatCount="indefinite"/>'
+              f'<animate attributeName="opacity" values=".3;.05;.3" dur="3s" repeatCount="indefinite"/></circle>'
+              f'<circle cx="{cx}" cy="{cy}" r="30" fill="{t["marca"]}"/><text x="{cx}" y="{cy + 6}" text-anchor="middle" class="nc">&lt;/&gt;</text>')
+
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{ancho}" height="{alto}" viewBox="0 0 {ancho} {alto}" role="img" aria-label="Chava_27">'
+            f"<title>Chava_27 · desarrollador de software</title>{defs}{estilo}{cuerpo}{grafo}</svg>")
+
+
+def svg_divisor(t, icono=""):
+    d0, d1, _ = t["degradado"]
+    medio = ANCHO / 2
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{ANCHO}" height="28" viewBox="0 0 {ANCHO} 28" role="presentation">'
+            f'<defs><linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{d0}" stop-opacity="0"/>'
+            f'<stop offset=".5" stop-color="{d1}"/><stop offset="1" stop-color="{d0}" stop-opacity="0"/></linearGradient></defs>'
+            f'<rect x="0" y="13" width="{ANCHO}" height="2" fill="url(#l)"/>'
+            f'<circle cy="14" r="3.5" fill="{d1}" cx="60"><animate attributeName="cx" values="60;{ANCHO - 60};60" dur="10s" repeatCount="indefinite" '
+            f'calcMode="spline" keyTimes="0;.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/></circle>'
+            f'<g transform="rotate(45 {medio} 14)"><rect x="{medio - 7}" y="7" width="14" height="14" rx="3" fill="{t["fondo"]}" stroke="{d0}" stroke-width="2"/></g>'
+            f'<circle cx="{medio}" cy="14" r="2.5" fill="{d0}"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle></svg>')
 
 
 # ----------------------------------------------------------------- README
@@ -432,8 +582,8 @@ def lineas_animadas(anios, local, repos, cfg):
 
 def url_animada(lineas):
     from urllib.parse import quote_plus
-    return ("https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000"
-            "&color=2EA8D8&center=true&vCenter=true&width=760&lines=" + ";".join(quote_plus(l) for l in lineas))
+    return ("https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=27&duration=2800&pause=1100"
+            "&color=39D353&center=true&vCenter=true&width=860&height=56&lines=" + ";".join(quote_plus(l) for l in lineas))
 
 
 def main():
@@ -465,8 +615,17 @@ def main():
     for viejo in ("estadisticas.svg", "lenguajes.svg", "racha.svg", "actividad.svg"):
         (ASSETS / viejo).unlink(missing_ok=True)
 
+    readme = README.read_text(encoding="utf-8")
+    anios = edad()
+    if anios is None:
+        m = re.search(r"Tengo (\d+) años", readme)
+        anios = int(m.group(1)) if m else None
+    lenguaje_top = max(lenguajes.items(), key=lambda x: x[1])[0] if lenguajes else None
+
     for modo, t in TEMAS.items():
         archivos = {
+            "hero": svg_hero(t, anios, local, lenguaje_top),
+            "divisor": svg_divisor(t),
             "estadisticas": svg_estadisticas(t, tot, estrellas, usuario["followers"]["totalCount"], publicos),
             "lenguajes": svg_lenguajes(t, lenguajes, colores, fuente),
             "racha": svg_cifras(t, "Racha en GitHub", "Días seguidos con al menos una contribución",
@@ -487,15 +646,10 @@ def main():
         for nombre, svg in archivos.items():
             (ASSETS / f"{nombre}-{modo}.svg").write_text(svg, encoding="utf-8")
 
-    readme = README.read_text(encoding="utf-8")
     readme = reemplazar(readme, "PROYECTOS", seccion_proyectos(repos, cfg))
     readme = reemplazar(readme, "TALLER", seccion_taller(local))
-    anios = edad()
     if anios:
         readme = re.sub(r"Tengo \d+ años", f"Tengo {anios} años", readme)
-    else:
-        m = re.search(r"Tengo (\d+) años", readme)
-        anios = int(m.group(1)) if m else None
     readme = reemplazar(readme, "ANIMADO", f'<p align="center">\n  <a href="https://github.com/{USUARIO}">\n    <img src="{url_animada(lineas_animadas(anios, local, repos, cfg))}" alt="Lo que hago" />\n  </a>\n</p>\n')
     README.write_text(readme, encoding="utf-8", newline="\n")
     print(f"Listo: {len(repos)} repos de GitHub, datos locales: {'sí' if local else 'no'}, racha {actual}/{mayor}.")

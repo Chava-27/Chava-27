@@ -1,32 +1,32 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Chava_27&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Automatizo%20lo%20que%20no%20quiero%20hacer%20dos%20veces&descAlignY=58&descSize=18" alt="Chava_27" width="100%" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-oscuro.svg" /><img width="100%" src="assets/hero-claro.svg" alt="Chava_27 · desarrollador de software" /></picture>
 </p>
 
 <!-- ANIMADO:INICIO -->
 <p align="center">
   <a href="https://github.com/Chava-27">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=2EA8D8&center=true&vCenter=true&width=760&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;Esta+semana%3A+16+commits+%C2%B7+6+proyectos+activos+este+mes;Ahora+mismo%3A+Visual+Basic+.NET+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2844%25%29;%2B84%2C033+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+proyecto+p%C3%BAblico%3A+descarga-automatizada-musica;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=27&duration=2800&pause=1100&color=39D353&center=true&vCenter=true&width=860&height=56&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;Esta+semana%3A+16+commits+%C2%B7+6+proyectos+activos+este+mes;Ahora+mismo%3A+Visual+Basic+.NET+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2844%25%29;%2B84%2C033+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+proyecto+p%C3%BAblico%3A+descarga-automatizada-musica;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
   </a>
 </p>
 <!-- ANIMADO:FIN -->
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Chava-27&label=Visitas&color=2c5364&style=flat-square" alt="Visitas" />
-  <img src="https://img.shields.io/github/followers/Chava-27?label=Seguidores&style=flat-square&color=203a43" alt="Seguidores" />
-  <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=flat-square" alt="Perfil automático" />
+  <img src="https://komarev.com/ghpvc/?username=Chava-27&label=visitas&color=0e4429&style=for-the-badge&labelColor=0a0f0c" alt="Visitas" />
+  <img src="https://img.shields.io/github/followers/Chava-27?label=seguidores&style=for-the-badge&color=006d32&labelColor=0a0f0c&logo=github&logoColor=39d353" alt="Seguidores" />
+  <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=for-the-badge&labelColor=0a0f0c&logo=githubactions&logoColor=39d353" alt="Perfil automático" />
 </p>
 
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg" /><img width="100%" src="assets/divisor-claro.svg" alt="" /></picture></p>
 
 ## 👋 Sobre mí
 
 Tengo 22 años y un problema: **todo lo que me da flojera hacer, lo intento automatizar**. De ahí salen casi todos mis proyectos: un sistema que lleva la administración de un negocio de rentas, un script que descarga mi música con un clic, otro que vigila mi internet mientras duermo… y este perfil, que se actualiza solo con lo que hago en mi equipo.
 
-- 🔭 Ahora: **planificación de horarios** con backtracking y algoritmos genéticos, y cómo hacerla más rápida.
-- 🌱 Aprendiendo: algoritmos de optimización (recocido simulado, búsqueda tabú, meméticos), arquitectura de software y Rust.
-- ⚙️ Me gusta: que las cosas funcionen solas, la documentación clara y las pruebas que avisan antes de que algo se rompa.
+- 🔭 **Ahora:** planificación de horarios con backtracking y algoritmos genéticos, y cómo hacerla más rápida.
+- 🌱 **Aprendiendo:** algoritmos de optimización (recocido simulado, búsqueda tabú, meméticos), arquitectura de software y Rust.
+- ⚙️ **Me gusta:** que las cosas funcionen solas, la documentación clara y las pruebas que avisan antes de que algo se rompa.
 
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg" /><img width="100%" src="assets/divisor-claro.svg" alt="" /></picture></p>
 
 ## 🔧 En mi taller
 
@@ -55,22 +55,24 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 <sub>21 repos y 10 carpetas escaneadas en mi equipo · datos del 08/12/2026 23:51 (hora del centro de México)</sub>
 <!-- TALLER:FIN -->
 
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg" /><img width="100%" src="assets/divisor-claro.svg" alt="" /></picture></p>
 
 ## 🛠️ Con qué trabajo
 
 <p align="center">
-  <img src="https://img.shields.io/badge/VB.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="VB.NET" />
-  <img src="https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge&logoColor=white" alt="SQL Server" />
-  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/VB.NET-0a0f0c?style=for-the-badge&logo=dotnet&logoColor=39d353" alt="VB.NET" />
+  <img src="https://img.shields.io/badge/SQL%20Server-0a0f0c?style=for-the-badge&logo=databricks&logoColor=39d353" alt="SQL Server" />
+  <img src="https://img.shields.io/badge/Python-0a0f0c?style=for-the-badge&logo=python&logoColor=39d353" alt="Python" />
+  <img src="https://img.shields.io/badge/scikit--learn-0a0f0c?style=for-the-badge&logo=scikitlearn&logoColor=39d353" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/GitHub%20Actions-0a0f0c?style=for-the-badge&logo=githubactions&logoColor=39d353" alt="GitHub Actions" />
 </p>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=dotnet,py,java,cpp,c,powershell,bash&perline=7" alt="Lenguajes" /><br/>
-  <img src="https://skillicons.dev/icons?i=git,github,docker,linux,windows,vscode,visualstudio&perline=7" alt="Herramientas" />
+  <img src="https://skillicons.dev/icons?i=dotnet,py,java,cpp,c,powershell,bash&perline=7&theme=dark" alt="Lenguajes" /><br/>
+  <img src="https://skillicons.dev/icons?i=git,github,docker,linux,windows,vscode,visualstudio&perline=7&theme=dark" alt="Herramientas" />
 </p>
 
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg" /><img width="100%" src="assets/divisor-claro.svg" alt="" /></picture></p>
 
 ## 🚀 Proyectos destacados
 
@@ -94,7 +96,7 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 | 🏠 **SGC · Sistema Gestor de Cuartos** | Escritorio para negocios de rentas: cuartos, inquilinos, contratos, cobranza, caja, finanzas y contabilidad, con actualizaciones automáticas firmadas. | VB.NET, SQL Server |
 <!-- PROYECTOS:FIN -->
 
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg" /><img width="100%" src="assets/divisor-claro.svg" alt="" /></picture></p>
 
 ## 📊 En GitHub
 
@@ -111,18 +113,23 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg" /><img width="100%" src="assets/actividad-claro.svg" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
----
-
-## 🐍 Mis contribuciones, comidas por una serpiente
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Chava-27/Chava-27/output/github-snake-dark.svg" />
-    <img src="https://raw.githubusercontent.com/Chava-27/Chava-27/output/github-snake.svg" alt="Serpiente de contribuciones" />
+    <img width="100%" src="https://raw.githubusercontent.com/Chava-27/Chava-27/output/github-snake.svg" alt="Serpiente comiéndose mis contribuciones" />
   </picture>
 </p>
 
----
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg" /><img width="100%" src="assets/divisor-claro.svg" alt="" /></picture></p>
+
+## 📫 Contacto
+
+¿Tienes algo que se pueda automatizar, un proyecto o una idea? Escríbeme.
+
+<p align="center">
+  <a href="mailto:salvador16117v@gmail.com"><img src="https://img.shields.io/badge/salvador16117v%40gmail.com-0a0f0c?style=for-the-badge&logo=gmail&logoColor=39d353" alt="Correo: salvador16117v@gmail.com" /></a>
+  <a href="https://github.com/Chava-27"><img src="https://img.shields.io/badge/github.com%2FChava--27-0a0f0c?style=for-the-badge&logo=github&logoColor=39d353" alt="GitHub: Chava-27" /></a>
+</p>
 
 <p align="center">
   <i>"Si lo tengo que hacer dos veces, mejor le dedico una tarde a que se haga solo."</i><br/>
@@ -130,5 +137,5 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 </p>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=110&section=footer" alt="" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0a0f0c,50:0e4429,100:26a641&height=120&section=footer" alt="" width="100%" />
 </p>
