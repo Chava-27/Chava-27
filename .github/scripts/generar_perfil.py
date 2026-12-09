@@ -554,7 +554,7 @@ def insignias(anios, estrellas, local):
              f'  <img src="https://img.shields.io/github/followers/{USUARIO}?label=seguidores&style=flat-square&color=2c5364&labelColor=0f2027&logo=github&logoColor=8fb8c9" alt="Seguidores" />\n'
              + fija("★ estrellas", estrellas, ""))
     texto += (f'  <img src="https://img.shields.io/github/actions/workflow/status/{USUARIO}/{USUARIO}/perfil.yml?label=perfil%20autom%C3%A1tico'
-              f'&style=flat-square&labelColor=0f2027&logo=githubactions&logoColor=8fb8c9" alt="Perfil automático" />\n')
+              f'&style=flat-square&color=2c5364&labelColor=0f2027&logo=githubactions&logoColor=8fb8c9" alt="Perfil automático" />\n')
     if tot.get("proyectos_activos_30") is not None:
         texto += fija("proyectos activos", tot["proyectos_activos_30"], "files")
     if anios:
