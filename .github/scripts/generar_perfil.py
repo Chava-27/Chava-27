@@ -1,8 +1,12 @@
-"""Regenera el perfil: la sección de proyectos del README y las imágenes de estadísticas.
+"""Regenera el perfil: secciones del README e imágenes, en modo oscuro y claro.
 
-Lee todo con la API GraphQL de GitHub. Con GITHUB_TOKEN solo ve lo público; con un
-token personal (secreto ESTADISTICAS_TOKEN) también cuenta los lenguajes de los repos
-privados. Los repos privados nunca se listan: solo los que estén en proyectos.json.
+Fuentes:
+- API GraphQL de GitHub (con GITHUB_TOKEN solo lo público; con el secreto
+  ESTADISTICAS_TOKEN también los lenguajes de los repos privados).
+- datos/local.json, que sube la tarea programada de la máquina de desarrollo
+  (local/escanear_proyectos.py) con lo que pasa en C:\\Proyectos.
+
+Los repos privados nunca se listan por nombre, salvo los de "privados" en proyectos.json.
 
 Uso: python generar_perfil.py   (variables GITHUB_TOKEN o ESTADISTICAS_TOKEN y USUARIO)
 """
@@ -10,6 +14,7 @@ Uso: python generar_perfil.py   (variables GITHUB_TOKEN o ESTADISTICAS_TOKEN y U
 import datetime as dt
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -19,21 +24,37 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 README = RAIZ / "README.md"
 CONFIG = RAIZ / "proyectos.json"
+LOCAL = RAIZ / "datos" / "local.json"
 ASSETS = RAIZ / "assets"
 
 USUARIO = os.environ.get("USUARIO", "Chava-27")
 TOKEN = os.environ.get("ESTADISTICAS_TOKEN") or os.environ.get("GITHUB_TOKEN")
-
-# Paleta "tokyonight", la misma del resto del perfil.
-FONDO, BORDE, TITULO, TEXTO, ACENTO, ICONO = "#1a1b27", "#2a2e42", "#70a5fd", "#38bdae", "#bf91f3", "#e0af68"
+ZONA = dt.timezone(dt.timedelta(hours=-6))  # centro de México
 FUENTE = "'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif"
 
+# Dos temas elegidos a mano (no invertidos): superficie, borde, tinta principal,
+# tinta secundaria, acento del título, marca de serie y rampa secuencial (5 pasos,
+# un solo tono, de "sin actividad" a "mucha").
+TEMAS = {
+    "oscuro": {
+        "fondo": "#1a1b27", "borde": "#2a2e42", "tinta": "#c0caf5", "tinta2": "#8b93b8",
+        "titulo": "#70a5fd", "marca": "#70a5fd", "punto": "#bf91f3",
+        "rampa": ["#24283b", "#1f3b63", "#2a5a96", "#3f7fd0", "#7fb2ff"],
+    },
+    "claro": {
+        "fondo": "#ffffff", "borde": "#d0d7de", "tinta": "#1f2328", "tinta2": "#59636e",
+        "titulo": "#0b5cc4", "marca": "#0b5cc4", "punto": "#8250df",
+        "rampa": ["#ebeef2", "#c3dafb", "#86b6f4", "#3f86e3", "#0b5cc4"],
+    },
+}
+
+
+# ----------------------------------------------------------------- GitHub
 
 def consultar(query, variables):
     cuerpo = json.dumps({"query": query, "variables": variables}).encode()
     pet = urllib.request.Request(
-        "https://api.github.com/graphql",
-        data=cuerpo,
+        "https://api.github.com/graphql", data=cuerpo,
         headers={"Authorization": f"bearer {TOKEN}", "Content-Type": "application/json", "User-Agent": "perfil-generador"},
     )
     with urllib.request.urlopen(pet, timeout=60) as r:
@@ -53,7 +74,6 @@ query($login: String!, $cursor: String) {
       pageInfo { hasNextPage endCursor }
       nodes {
         name description url isPrivate isArchived stargazerCount pushedAt
-        primaryLanguage { name color }
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name color } }
         }
@@ -88,12 +108,10 @@ def leer_usuario():
 
 
 def leer_contribuciones(creado):
-    """Suma por año desde que se creó la cuenta (la API da como máximo un año por consulta)."""
     hoy = dt.datetime.now(dt.timezone.utc)
-    inicio = dt.datetime.fromisoformat(creado.replace("Z", "+00:00"))
+    desde = dt.datetime.fromisoformat(creado.replace("Z", "+00:00"))
     tot = {"commits": 0, "prs": 0, "issues": 0, "privadas": 0}
     dias = {}
-    desde = inicio
     while desde < hoy:
         hasta = min(desde + dt.timedelta(days=365), hoy)
         c = consultar(Q_ANIO, {"login": USUARIO, "desde": desde.isoformat(), "hasta": hasta.isoformat()})["user"]["contributionsCollection"]
@@ -110,10 +128,9 @@ def leer_contribuciones(creado):
 
 def rachas(dias):
     fechas = list(dias)
-    hoy = dt.date.today().isoformat()
-    # La racha actual no se rompe si hoy todavía no hay contribuciones.
+    hoy = dt.datetime.now(ZONA).date().isoformat()
     i = len(fechas) - 1
-    if i >= 0 and fechas[i] == hoy and dias[fechas[i]] == 0:
+    if i >= 0 and fechas[i] >= hoy and dias[fechas[i]] == 0:  # hoy todavía no cuenta en contra
         i -= 1
     actual = 0
     while i >= 0 and dias[fechas[i]] > 0:
@@ -127,108 +144,178 @@ def rachas(dias):
 
 
 # ----------------------------------------------------------------- SVG
+# Rejilla común: tarjetas anchas de 880 px y medias de 435 px, todas de la misma
+# altura dentro de su fila, para que el README las acomode sin deformarlas.
+# Sin animaciones que oculten texto: lo que se ve en la imagen es lo que hay.
 
-def marco(ancho, alto, titulo, cuerpo):
+ANCHO = 880
+MEDIA = 435
+ALTO_MEDIA = 250
+
+e = html.escape
+
+
+def marco(t, ancho, alto, titulo, cuerpo, subtitulo=""):
+    sub = f'<text x="24" y="56" class="s">{e(subtitulo)}</text>' if subtitulo else ""
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{ancho}" height="{alto}" viewBox="0 0 {ancho} {alto}" role="img" aria-label="{html.escape(titulo)}">'
-        f"<style>text{{font-family:{FUENTE}}}.t{{fill:{TITULO};font-size:18px;font-weight:600}}"
-        f".l{{fill:{TEXTO};font-size:14px}}.v{{fill:{ACENTO};font-size:14px;font-weight:700}}"
-        f".g{{fill:{ACENTO};font-size:28px;font-weight:700}}.s{{fill:{TEXTO};font-size:12px}}"
-        "@keyframes a{from{opacity:0}to{opacity:1}}.f{animation:a .8s ease-in forwards;opacity:0}</style>"
-        f'<rect x=".5" y=".5" rx="10" width="{ancho - 1}" height="{alto - 1}" fill="{FONDO}" stroke="{BORDE}"/>'
-        f'<text x="25" y="35" class="t">{html.escape(titulo)}</text>{cuerpo}</svg>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{ancho}" height="{alto}" viewBox="0 0 {ancho} {alto}" role="img" aria-label="{e(titulo)}">'
+        f"<title>{e(titulo)}</title>"
+        f"<style>text{{font-family:{FUENTE}}}.t{{fill:{t['titulo']};font-size:18px;font-weight:600}}"
+        f".l{{fill:{t['tinta2']};font-size:14px}}.v{{fill:{t['tinta']};font-size:15px;font-weight:700}}"
+        f".g{{fill:{t['tinta']};font-size:32px;font-weight:700}}.s{{fill:{t['tinta2']};font-size:12.5px}}</style>"
+        f'<rect x=".5" y=".5" rx="12" width="{ancho - 1}" height="{alto - 1}" fill="{t["fondo"]}" stroke="{t["borde"]}"/>'
+        f'<text x="24" y="36" class="t">{e(titulo)}</text>{sub}{cuerpo}</svg>'
     )
 
 
-def svg_estadisticas(tot, estrellas, seguidores, repos_publicos):
-    filas = [
-        ("Commits", tot["commits"]),
-        ("Pull requests", tot["prs"]),
-        ("Issues", tot["issues"]),
-        ("Contribuciones privadas", tot["privadas"]),
-        ("Repos públicos", repos_publicos),
-        ("Estrellas", estrellas),
-        ("Seguidores", seguidores),
-    ]
+def svg_estadisticas(t, tot, estrellas, seguidores, repos_publicos):
+    filas = [("Commits", tot["commits"]), ("Pull requests", tot["prs"]), ("Issues", tot["issues"]),
+             ("Contribuciones privadas", tot["privadas"]), ("Repos públicos", repos_publicos),
+             ("Estrellas", estrellas), ("Seguidores", seguidores)]
+    paso = (ALTO_MEDIA - 78) / len(filas)
     cuerpo = ""
     for n, (etq, val) in enumerate(filas):
-        y = 70 + n * 25
-        cuerpo += (
-            f'<g class="f" style="animation-delay:{150 * n}ms">'
-            f'<circle cx="32" cy="{y - 5}" r="4" fill="{ICONO}"/>'
-            f'<text x="45" y="{y}" class="l">{etq}:</text>'
-            f'<text x="300" y="{y}" class="v" text-anchor="end">{val:,}</text></g>'
-        )
-    return marco(330, 70 + len(filas) * 25, "Estadísticas de GitHub", cuerpo)
+        y = 74 + n * paso + paso / 2
+        cuerpo += (f'<circle cx="30" cy="{y - 5:.1f}" r="4" fill="{t["punto"]}"/>'
+                   f'<text x="44" y="{y:.1f}" class="l">{etq}</text>'
+                   f'<text x="{MEDIA - 24}" y="{y:.1f}" class="v" text-anchor="end">{val:,}</text>')
+    return marco(t, MEDIA, ALTO_MEDIA, "En GitHub", cuerpo)
 
 
-def svg_lenguajes(repos):
-    suma, color = {}, {}
-    for r in repos:
-        for e in r["languages"]["edges"]:
-            n = e["node"]["name"]
-            suma[n] = suma.get(n, 0) + e["size"]
-            color[n] = e["node"]["color"] or "#888888"
-    top = sorted(suma.items(), key=lambda x: -x[1])[:8]
+def luminancia(hexa):
+    r, g, b = (int(hexa[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+
+def visible(color, fondo, minimo=2.0):
+    """Aclara u oscurece un color de lenguaje hasta que se distinga del fondo (contraste ≥ 2:1)."""
+    color = color or "#8b93b8"
+    destino = (255, 255, 255) if luminancia(fondo) < 0.5 else (0, 0, 0)
+    for k in range(11):
+        rgb = [round(int(color[i:i + 2], 16) * (1 - k / 10) + destino[j] * k / 10) for j, i in enumerate((1, 3, 5))]
+        prueba = "#{:02x}{:02x}{:02x}".format(*rgb)
+        a, b = sorted((luminancia(prueba), luminancia(fondo)), reverse=True)
+        if (a + 0.05) / (b + 0.05) >= minimo:
+            return prueba
+    return prueba
+
+
+def svg_lenguajes(t, lenguajes, colores, fuente):
+    colores = {n: visible(c, t["fondo"]) for n, c in colores.items()}
+    top = sorted(lenguajes.items(), key=lambda x: -x[1])[:8]
     total = sum(v for _, v in top) or 1
-    ancho_barra, x, barra = 280, 25, ""
+    ancho, x, barra = MEDIA - 48, 24.0, ""
     for n, v in top:
-        w = ancho_barra * v / total
-        barra += f'<rect x="{x:.2f}" y="55" width="{w:.2f}" height="10" fill="{color[n]}"/>'
+        w = ancho * v / total
+        # 2 px de superficie entre segmentos, para que no se fundan colores vecinos.
+        barra += f'<rect x="{x:.2f}" y="72" width="{max(w - 2, 1):.2f}" height="10" fill="{colores.get(n, "#8b93b8")}"><title>{e(n)}: {100 * v / total:.1f}%</title></rect>'
         x += w
-    barra = f'<clipPath id="c"><rect x="25" y="55" width="{ancho_barra}" height="10" rx="5"/></clipPath><g clip-path="url(#c)">{barra}</g>'
-    lista = ""
+    barra = f'<clipPath id="c"><rect x="24" y="72" width="{ancho}" height="10" rx="4"/></clipPath><g clip-path="url(#c)">{barra}</g>'
+    lista, col = "", (MEDIA - 48) / 2
+    filas = (len(top) + 1) // 2
+    paso = (ALTO_MEDIA - 100) / max(filas, 1)
     for i, (n, v) in enumerate(top):
-        cx = 25 + (i % 2) * 150
-        cy = 92 + (i // 2) * 24
-        lista += (
-            f'<g class="f" style="animation-delay:{120 * i}ms"><circle cx="{cx + 5}" cy="{cy - 4}" r="5" fill="{color[n]}"/>'
-            f'<text x="{cx + 16}" y="{cy}" class="s">{html.escape(n)} {100 * v / total:.1f}%</text></g>'
-        )
-    return marco(330, 92 + ((len(top) + 1) // 2) * 24, "Lenguajes más usados", barra + lista)
+        cx, cy = 24 + (i % 2) * col, 104 + (i // 2) * paso + paso / 2
+        lista += (f'<circle cx="{cx + 5:.1f}" cy="{cy - 5:.1f}" r="5" fill="{colores.get(n, "#8b93b8")}"/>'
+                  f'<text x="{cx + 17:.1f}" y="{cy:.1f}" class="l">{e(n)}</text>'
+                  f'<text x="{cx + col - 14:.1f}" y="{cy:.1f}" class="v" text-anchor="end">{100 * v / total:.1f}%</text>')
+    return marco(t, MEDIA, ALTO_MEDIA, "Lenguajes", barra + lista, fuente)
 
 
-def svg_racha(dias, actual, mayor):
-    total = sum(dias.values())
-    cols = [("Contribuciones", total, "en total"), ("Racha actual", actual, "días"), ("Racha más larga", mayor, "días")]
+def svg_cifras(t, titulo, subtitulo, cifras):
+    alto = 170
+    col = (ANCHO - 48) / len(cifras)
     cuerpo = ""
-    for i, (etq, val, sub) in enumerate(cols):
-        cx = 95 + i * 165
-        cuerpo += (
-            f'<g class="f" style="animation-delay:{200 * i}ms">'
-            f'<text x="{cx}" y="85" class="g" text-anchor="middle">{val:,}</text>'
-            f'<text x="{cx}" y="110" class="l" text-anchor="middle">{etq}</text>'
-            f'<text x="{cx}" y="128" class="s" text-anchor="middle">{sub}</text></g>'
-        )
+    for i, (val, etq, sub) in enumerate(cifras):
+        cx = 24 + col * i + col / 2
+        cuerpo += (f'<text x="{cx:.1f}" y="112" class="g" text-anchor="middle">{e(val)}</text>'
+                   f'<text x="{cx:.1f}" y="136" class="l" text-anchor="middle">{e(etq)}</text>'
+                   f'<text x="{cx:.1f}" y="154" class="s" text-anchor="middle">{e(sub)}</text>')
         if i:
-            cuerpo += f'<line x1="{cx - 82}" y1="55" x2="{cx - 82}" y2="130" stroke="{BORDE}"/>'
-    return marco(495, 150, "Racha de contribuciones", cuerpo)
+            x = 24 + col * i
+            cuerpo += f'<line x1="{x:.1f}" y1="80" x2="{x:.1f}" y2="152" stroke="{t["borde"]}"/>'
+    return marco(t, ANCHO, alto, titulo, cuerpo, subtitulo)
 
 
-def svg_actividad(dias, n=31):
+def tope_redondo(maximo):
+    """Máximo del eje: 4 marcas con un paso 'redondo' (1, 1.5, 2, 2.5, 3, 4, 5, 6 u 8 × 10^k)."""
+    bruto = max(maximo, 4) / 4
+    base = 10 ** math.floor(math.log10(bruto))
+    paso = next(m * base for m in (1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10) if m * base >= bruto)
+    return int(math.ceil(paso)) * 4
+
+def svg_actividad(t, dias, n=31):
     ultimos = list(dias.items())[-n:]
-    ancho, alto, izq, arr, abj = 900, 260, 45, 55, 40
-    maximo = max([v for _, v in ultimos] + [1])
-    paso = (ancho - izq - 25) / max(len(ultimos) - 1, 1)
-    pts = [(izq + i * paso, alto - abj - (alto - arr - abj) * v / maximo) for i, (_, v) in enumerate(ultimos)]
+    alto, izq, der, arr, abj = 280, 52, 24, 76, 40
+    maximo = tope_redondo(max([v for _, v in ultimos] + [4]))
+    paso = (ANCHO - izq - der) / max(len(ultimos) - 1, 1)
+    alto_util = alto - arr - abj
+    pts = [(izq + i * paso, alto - abj - alto_util * v / maximo) for i, (_, v) in enumerate(ultimos)]
     linea = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
     area = f"{izq},{alto - abj} {linea} {pts[-1][0]:.1f},{alto - abj}"
     rejilla = ""
     for k in range(5):
-        y = arr + (alto - arr - abj) * k / 4
-        rejilla += f'<line x1="{izq}" y1="{y:.1f}" x2="{ancho - 25}" y2="{y:.1f}" stroke="{BORDE}"/>'
-        rejilla += f'<text x="{izq - 8}" y="{y + 4:.1f}" class="s" text-anchor="end">{round(maximo * (4 - k) / 4)}</text>'
-    etiquetas = "".join(
-        f'<text x="{x:.1f}" y="{alto - 15}" class="s" text-anchor="middle">{f[8:10]}/{f[5:7]}</text>'
-        for i, ((f, _), (x, _)) in enumerate(zip(ultimos, pts)) if i % 5 == 0
-    )
-    puntos = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{ICONO}"/>' for x, y in pts)
-    cuerpo = (
-        f'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{TITULO}" stop-opacity=".45"/>'
-        f'<stop offset="1" stop-color="{TITULO}" stop-opacity="0"/></linearGradient></defs>{rejilla}'
-        f'<g class="f"><polygon points="{area}" fill="url(#g)"/><polyline points="{linea}" fill="none" stroke="{TITULO}" stroke-width="2.5"/>{puntos}</g>{etiquetas}'
-    )
-    return marco(ancho, alto, f"Contribuciones de los últimos {n} días", cuerpo)
+        y = arr + alto_util * k / 4
+        rejilla += f'<line x1="{izq}" y1="{y:.1f}" x2="{ANCHO - der}" y2="{y:.1f}" stroke="{t["borde"]}"{"" if k == 4 else " stroke-dasharray=\"3 4\""}/>'
+        rejilla += f'<text x="{izq - 10}" y="{y + 4:.1f}" class="s" text-anchor="end">{maximo * (4 - k) // 4}</text>'
+    etiquetas = "".join(f'<text x="{x:.1f}" y="{alto - 14}" class="s" text-anchor="middle">{f[8:10]}/{f[5:7]}</text>'
+                        for i, ((f, _), (x, _)) in enumerate(zip(ultimos, pts)) if i % 5 == 0 or i == len(ultimos) - 1)
+    puntos = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{t["marca"]}" stroke="{t["fondo"]}" stroke-width="2"><title>{f[8:10]}/{f[5:7]}: {v}</title></circle>'
+                     for (f, v), (x, y) in zip(ultimos, pts))
+    total = sum(v for _, v in ultimos)
+    cuerpo = (f'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t["marca"]}" stop-opacity=".30"/>'
+              f'<stop offset="1" stop-color="{t["marca"]}" stop-opacity="0"/></linearGradient></defs>{rejilla}'
+              f'<polygon points="{area}" fill="url(#g)"/><polyline points="{linea}" fill="none" stroke="{t["marca"]}" stroke-width="2" stroke-linejoin="round"/>{puntos}{etiquetas}')
+    return marco(t, ANCHO, alto, f"Contribuciones en GitHub · últimos {n} días", cuerpo, f"{total:,} en total")
+
+
+def svg_mapa_calor(t, por_dia):
+    fechas = sorted(por_dia)
+    if not fechas:
+        return None
+    inicio = dt.date.fromisoformat(fechas[0])
+    inicio -= dt.timedelta(days=(inicio.weekday() + 1) % 7)  # semanas de domingo a sábado
+    fin = dt.date.fromisoformat(fechas[-1])
+    semanas = (fin - inicio).days // 7 + 1
+    q = sorted(v for v in por_dia.values() if v > 0)
+    cortes = [q[len(q) * k // 4] for k in (1, 2, 3)] if q else []  # cuartiles de los días con actividad
+    izq, der, arr = 56, 24, 84
+    hueco = 3
+    celda = min(20, int((ANCHO - izq - der) / semanas) - hueco)  # llena el ancho de la tarjeta
+    paso = celda + hueco
+    izq = (ANCHO - semanas * paso + hueco) / 2 + 16  # centrado, con espacio para los días
+
+    def nivel(v):
+        return 0 if v == 0 else 1 + sum(v > c for c in cortes)
+
+    cuerpo, mes_previo = "", None
+    meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+    for s in range(semanas):
+        for d in range(7):
+            dia = inicio + dt.timedelta(days=s * 7 + d)
+            iso = dia.isoformat()
+            if iso not in por_dia:
+                continue
+            v = por_dia[iso]
+            x, y = izq + s * paso, arr + d * paso
+            cuerpo += f'<rect x="{x:.1f}" y="{y}" width="{celda}" height="{celda}" rx="3" fill="{t["rampa"][nivel(v)]}"><title>{dia:%d/%m/%Y}: {v} commits</title></rect>'
+        primero = inicio + dt.timedelta(days=s * 7)
+        if primero.month != mes_previo and s < semanas - 1:
+            cuerpo += f'<text x="{izq + s * paso:.1f}" y="{arr - 10}" class="s">{meses[primero.month - 1]}</text>'
+            mes_previo = primero.month
+    for d, nombre in ((1, "lun"), (3, "mié"), (5, "vie")):
+        cuerpo += f'<text x="{izq - 10:.1f}" y="{arr + d * paso + celda * 0.75:.1f}" class="s" text-anchor="end">{nombre}</text>'
+    ley_y = arr + 7 * paso + 12
+    ley_x = izq + semanas * paso - hueco - 5 * paso - 36
+    leyenda = f'<text x="{ley_x - 8:.1f}" y="{ley_y + celda * 0.75:.1f}" class="s" text-anchor="end">Menos</text>'
+    for i, c in enumerate(t["rampa"]):
+        leyenda += f'<rect x="{ley_x + i * paso:.1f}" y="{ley_y}" width="{celda}" height="{celda}" rx="3" fill="{c}"/>'
+    leyenda += f'<text x="{ley_x + 5 * paso + 4:.1f}" y="{ley_y + celda * 0.75:.1f}" class="s">Más</text>'
+    total = sum(por_dia.values())
+    activos = sum(1 for v in por_dia.values() if v)
+    return marco(t, ANCHO, ley_y + celda + 24, "En mi máquina · commits locales del último año",
+                 cuerpo + leyenda, f"{total:,} commits en {activos} días con actividad, de todos mis proyectos (públicos y privados)")
 
 
 # ----------------------------------------------------------------- README
@@ -237,24 +324,34 @@ def celda(texto):
     return (texto or "").replace("|", "\\|").replace("\n", " ").strip()
 
 
+def hace(iso):
+    delta = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(iso)
+    horas = delta.total_seconds() / 3600
+    if horas < 1:
+        return "hace un momento"
+    if horas < 24:
+        return f"hace {int(horas)} h"
+    dias = int(horas // 24)
+    return "ayer" if dias == 1 else f"hace {dias} días"
+
+
 def seccion_proyectos(repos, cfg):
     detalles, ocultar, orden = cfg.get("detalles", {}), set(cfg.get("ocultar", [])), cfg.get("orden", [])
     publicos = [r for r in repos if not r["isPrivate"] and not r["isArchived"] and r["name"] not in ocultar and r["name"] != USUARIO]
+
     def clave(r):
         fijo = orden.index(r["name"]) if r["name"] in orden else len(orden)
         reciente = -dt.datetime.fromisoformat(r["pushedAt"].replace("Z", "+00:00")).timestamp() if r["pushedAt"] else 0
         return fijo, reciente
 
-    publicos.sort(key=clave)
-
     filas = []
-    for r in publicos:
+    for r in sorted(publicos, key=clave):
         d = detalles.get(r["name"], {})
         descripcion = d.get("descripcion") or r["description"]
         if not descripcion:
             print(f"Aviso: {r['name']} no tiene descripción; no se lista (agrégala en GitHub o en proyectos.json).")
             continue
-        tecnologia = d.get("tecnologia") or ", ".join(e["node"]["name"] for e in r["languages"]["edges"][:2]) or "—"
+        tecnologia = d.get("tecnologia") or ", ".join(x["node"]["name"] for x in r["languages"]["edges"][:2]) or "—"
         estrellas = f" ⭐ {r['stargazerCount']}" if r["stargazerCount"] else ""
         filas.append(f"| {d.get('emoji', '📁')} [{r['name']}]({r['url']}){estrellas} | {celda(descripcion)} | {celda(tecnologia)} |")
 
@@ -263,7 +360,28 @@ def seccion_proyectos(repos, cfg):
     if privados:
         texto += "\n### Código privado\n\n| Proyecto | Qué hace | Tecnología |\n|---|---|---|\n"
         texto += "\n".join(f"| {p.get('emoji', '🔒')} **{celda(p['nombre'])}** | {celda(p['descripcion'])} | {celda(p['tecnologia'])} |" for p in privados) + "\n"
-    texto += f"\n<sub>Se actualiza solo cada día · última vez: {dt.date.today():%d/%m/%Y}</sub>\n"
+    return texto
+
+
+def picture(nombre, alt, extra='width="100%" '):
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{nombre}-oscuro.svg" />'
+            f'<img {extra}src="assets/{nombre}-claro.svg" alt="{e(alt)}" /></picture>')
+
+
+def seccion_taller(local):
+    if not local:
+        return "<sub>Todavía no hay datos de la máquina de desarrollo.</sub>\n"
+    t = local["totales"]
+    texto = (f'<p align="center">\n  {picture("taller", "Resumen del taller local")}\n</p>\n\n'
+             f'<p align="center">\n  {picture("mapa-local", "Commits locales por día")}\n</p>\n\n')
+    if local.get("recientes"):
+        texto += "**Lo último que toqué**\n\n| Proyecto | Lenguaje | Commits en 30 días | Última actividad |\n|---|---|---:|---|\n"
+        for p in local["recientes"]:
+            nombre = f"[{p['nombre']}]({p['url']})" if p.get("url") else (f"**{p['nombre']}**" if p["nombre"] != "Proyecto privado" else "🔒 Proyecto privado")
+            texto += f"| {nombre} | {celda(p.get('lenguaje') or '—')} | {p['commits_30']} | {dt.datetime.fromisoformat(p['ultimo']).astimezone(ZONA):%d/%m/%Y} |\n"
+    generado = dt.datetime.fromisoformat(local["generado"]).astimezone(ZONA)
+    texto += (f"\n<sub>{t['repos']} repos y {t['carpetas_sin_git']} carpetas escaneadas en mi equipo · "
+              f"datos del {generado:%d/%m/%Y %H:%M} (hora del centro de México)</sub>\n")
     return texto
 
 
@@ -278,26 +396,58 @@ def main():
     if not TOKEN:
         sys.exit("Falta GITHUB_TOKEN o ESTADISTICAS_TOKEN")
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    local = json.loads(LOCAL.read_text(encoding="utf-8")) if LOCAL.exists() else None
     usuario, repos = leer_usuario()
     tot, dias = leer_contribuciones(usuario["createdAt"])
     actual, mayor = rachas(dias)
 
-    ASSETS.mkdir(exist_ok=True)
+    colores = {}
+    lenguajes_gh = {}
+    for r in repos:
+        for x in r["languages"]["edges"]:
+            n = x["node"]["name"]
+            lenguajes_gh[n] = lenguajes_gh.get(n, 0) + x["size"]
+            colores[n] = x["node"]["color"] or colores.get(n)
+    colores.update({"SQL": colores.get("TSQL", "#e38c00"), "Arduino": "#00979d", "C/C++": "#555555",
+                    "Batch": "#c1f12e", "Ensamblador": "#6e4c13", "Shell": colores.get("Shell", "#89e051")})
+    if local and local.get("lenguajes"):
+        lenguajes, fuente = local["lenguajes"], "Todo el código de mi equipo, con y sin git"
+    else:
+        lenguajes, fuente = lenguajes_gh, "Repos en GitHub"
+
     estrellas = sum(r["stargazerCount"] for r in repos)
-    publicos = sum(1 for r in repos if not r["isPrivate"])
-    archivos = {
-        "estadisticas.svg": svg_estadisticas(tot, estrellas, usuario["followers"]["totalCount"], publicos),
-        "lenguajes.svg": svg_lenguajes(repos),
-        "racha.svg": svg_racha(dias, actual, mayor),
-        "actividad.svg": svg_actividad(dias),
-    }
-    for nombre, svg in archivos.items():
-        (ASSETS / nombre).write_text(svg, encoding="utf-8")
+    publicos = sum(1 for r in repos if not r["isPrivate"] and r["name"] != USUARIO)
+    ASSETS.mkdir(exist_ok=True)
+    for viejo in ("estadisticas.svg", "lenguajes.svg", "racha.svg", "actividad.svg"):
+        (ASSETS / viejo).unlink(missing_ok=True)
+
+    for modo, t in TEMAS.items():
+        archivos = {
+            "estadisticas": svg_estadisticas(t, tot, estrellas, usuario["followers"]["totalCount"], publicos),
+            "lenguajes": svg_lenguajes(t, lenguajes, colores, fuente),
+            "racha": svg_cifras(t, "Racha en GitHub", "Días seguidos con al menos una contribución",
+                                [(f"{sum(dias.values()):,}", "Contribuciones", "en total"),
+                                 (str(actual), "Racha actual", "días"), (str(mayor), "Racha más larga", "días")]),
+            "actividad": svg_actividad(t, dias),
+        }
+        if local:
+            lt = local["totales"]
+            archivos["taller"] = svg_cifras(t, "En mi máquina", "Todo lo que pasa en mi carpeta de proyectos",
+                                            [(str(lt["commits_7"]), "Commits", "últimos 7 días"),
+                                             (str(lt["commits_30"]), "Commits", "últimos 30 días"),
+                                             (f"+{lt['lineas_agregadas_30']:,}", "Líneas escritas", "últimos 30 días"),
+                                             (str(lt["proyectos_activos_30"]), "Proyectos activos", "últimos 30 días")])
+            mapa = svg_mapa_calor(t, local["commits_por_dia"])
+            if mapa:
+                archivos["mapa-local"] = mapa
+        for nombre, svg in archivos.items():
+            (ASSETS / f"{nombre}-{modo}.svg").write_text(svg, encoding="utf-8")
 
     readme = README.read_text(encoding="utf-8")
     readme = reemplazar(readme, "PROYECTOS", seccion_proyectos(repos, cfg))
+    readme = reemplazar(readme, "TALLER", seccion_taller(local))
     README.write_text(readme, encoding="utf-8", newline="\n")
-    print(f"Listo: {len(repos)} repos leídos, racha actual {actual}, más larga {mayor}.")
+    print(f"Listo: {len(repos)} repos de GitHub, datos locales: {'sí' if local else 'no'}, racha {actual}/{mayor}.")
 
 
 if __name__ == "__main__":

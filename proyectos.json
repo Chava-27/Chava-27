@@ -50,6 +50,7 @@
   "privados": [
     {
       "emoji": "🏠",
+      "repo": "SGC",
       "nombre": "SGC · Sistema Gestor de Cuartos",
       "descripcion": "Escritorio para negocios de rentas: cuartos, inquilinos, contratos, cobranza, caja, finanzas y contabilidad, con actualizaciones automáticas firmadas.",
       "tecnologia": "VB.NET, SQL Server"

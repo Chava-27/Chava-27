@@ -1,28 +1,57 @@
-<!-- Encabezado animado -->
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Chava_27&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Automatizo%20lo%20que%20no%20quiero%20hacer%20dos%20veces&descAlignY=58&descSize=18" alt="Chava_27" width="100%" />
 </p>
 
 <p align="center">
   <a href="https://github.com/Chava-27">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=2EA8D8&center=true&vCenter=true&width=720&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;Motores+de+horarios+con+backtracking+y+gen%C3%A9ticos;Sistemas+de+escritorio+en+VB.NET+%2B+SQL+Server;Machine+Learning+%C2%B7+compiladores;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=2EA8D8&center=true&vCenter=true&width=720&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;Planificaci%C3%B3n+de+horarios+con+backtracking+y+gen%C3%A9ticos;Sistemas+de+escritorio+en+VB.NET+%2B+SQL+Server;Machine+Learning+%C2%B7+compiladores;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
   </a>
 </p>
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=Chava-27&label=Visitas&color=2c5364&style=flat-square" alt="Visitas" />
   <img src="https://img.shields.io/github/followers/Chava-27?label=Seguidores&style=flat-square&color=203a43" alt="Seguidores" />
+  <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=flat-square" alt="Perfil automático" />
 </p>
 
 ---
 
 ## 👋 Sobre mí
 
-Tengo 22 años y un problema: **todo lo que me da flojera hacer, lo intento automatizar**. De ahí salen casi todos mis proyectos: un sistema que lleva la administración de un negocio de rentas, un script que descarga mi música con un clic y otro que vigila mi internet mientras duermo.
+Tengo 22 años y un problema: **todo lo que me da flojera hacer, lo intento automatizar**. De ahí salen casi todos mis proyectos: un sistema que lleva la administración de un negocio de rentas, un script que descarga mi música con un clic, otro que vigila mi internet mientras duermo… y este perfil, que se actualiza solo con lo que hago en mi equipo.
 
 - 🔭 Ahora: **planificación de horarios** con backtracking y algoritmos genéticos, y cómo hacerla más rápida.
 - 🌱 Aprendiendo: algoritmos de optimización (recocido simulado, búsqueda tabú, meméticos), arquitectura de software y Rust.
 - ⚙️ Me gusta: que las cosas funcionen solas, la documentación clara y las pruebas que avisan antes de que algo se rompa.
+
+---
+
+## 🔧 En mi taller
+
+Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi computadora. Los proyectos privados aparecen sin nombre.
+
+<!-- TALLER:INICIO -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/taller-oscuro.svg" /><img width="100%" src="assets/taller-claro.svg" alt="Resumen del taller local" /></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/mapa-local-oscuro.svg" /><img width="100%" src="assets/mapa-local-claro.svg" alt="Commits locales por día" /></picture>
+</p>
+
+**Lo último que toqué**
+
+| Proyecto | Lenguaje | Commits en 30 días | Última actividad |
+|---|---|---:|---|
+| 🔒 Proyecto privado | Visual Basic .NET | 13 | 08/12/2026 |
+| [descarga-automatizada-musica](https://github.com/Chava-27/descarga-automatizada-musica) | Python | 3 | 06/12/2026 |
+| 🔒 Proyecto privado | Python | 9 | 02/12/2026 |
+| 🔒 Proyecto privado | — | 5 | 29/11/2026 |
+| **SGC · Sistema Gestor de Cuartos** | Visual Basic .NET | 122 | 22/11/2026 |
+| [muestreo_internet](https://github.com/Chava-27/muestreo_internet) | Python | 7 | 13/11/2026 |
+
+<sub>21 repos y 10 carpetas escaneadas en mi equipo · datos del 08/12/2026 23:49 (hora del centro de México)</sub>
+<!-- TALLER:FIN -->
 
 ---
 
@@ -61,25 +90,23 @@ Tengo 22 años y un problema: **todo lo que me da flojera hacer, lo intento auto
 | Proyecto | Qué hace | Tecnología |
 |---|---|---|
 | 🏠 **SGC · Sistema Gestor de Cuartos** | Escritorio para negocios de rentas: cuartos, inquilinos, contratos, cobranza, caja, finanzas y contabilidad, con actualizaciones automáticas firmadas. | VB.NET, SQL Server |
-
-<sub>Se actualiza solo cada día · última vez: 09/12/2026</sub>
 <!-- PROYECTOS:FIN -->
 
 ---
 
-## 📊 Estadísticas
+## 📊 En GitHub
 
 <p align="center">
-  <img height="225" src="assets/estadisticas.svg" alt="Estadísticas de GitHub" />
-  <img height="225" src="assets/lenguajes.svg" alt="Lenguajes más usados" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg" /><img width="49%" src="assets/estadisticas-claro.svg" alt="Estadísticas de GitHub" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg" /><img width="49%" src="assets/lenguajes-claro.svg" alt="Lenguajes" /></picture>
 </p>
 
 <p align="center">
-  <img src="assets/racha.svg" alt="Racha de contribuciones" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg" /><img width="100%" src="assets/racha-claro.svg" alt="Racha de contribuciones" /></picture>
 </p>
 
 <p align="center">
-  <img width="100%" src="assets/actividad.svg" alt="Contribuciones de los últimos 31 días" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg" /><img width="100%" src="assets/actividad-claro.svg" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
 ---
@@ -96,7 +123,8 @@ Tengo 22 años y un problema: **todo lo que me da flojera hacer, lo intento auto
 ---
 
 <p align="center">
-  <i>"Si lo tengo que hacer dos veces, mejor le dedico una tarde a que se haga solo."</i>
+  <i>"Si lo tengo que hacer dos veces, mejor le dedico una tarde a que se haga solo."</i><br/>
+  <sub>Este perfil se arma solo: GitHub Actions cada día y una tarea programada en mi equipo cada 2 horas.</sub>
 </p>
 
 <p align="center">
