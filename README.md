@@ -5,18 +5,18 @@
 <!-- INSIGNIAS:INICIO -->
 <p align="center">
   <img src="https://img.shields.io/github/followers/Chava-27?label=seguidores&style=flat-square&color=2c5364&labelColor=0f2027&logo=github&logoColor=8fb8c9" alt="Seguidores" />
-  <img src="https://img.shields.io/badge/%E2%98%85%20estrellas-1-2c5364?style=flat-square&labelColor=0f2027" alt="★ estrellas: 1" />
+  <img src="https://img.shields.io/badge/%E2%98%85%20estrellas-8-2c5364?style=flat-square&labelColor=0f2027" alt="★ estrellas: 8" />
   <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=flat-square&color=2c5364&labelColor=0f2027&logo=githubactions&logoColor=8fb8c9" alt="Perfil automático" />
   <img src="https://img.shields.io/badge/proyectos%20activos-6-2c5364?style=flat-square&labelColor=0f2027&logo=files&logoColor=8fb8c9" alt="proyectos activos: 6" />
   <img src="https://img.shields.io/badge/edad-22%20a%C3%B1os-2c5364?style=flat-square&labelColor=0f2027&logo=cakedotjs&logoColor=8fb8c9" alt="edad: 22 años" />
-  <img src="https://img.shields.io/badge/commits%20esta%20semana-16-2c5364?style=flat-square&labelColor=0f2027&logo=git&logoColor=8fb8c9" alt="commits esta semana: 16" />
+  <img src="https://img.shields.io/badge/commits%20esta%20semana-40-2c5364?style=flat-square&labelColor=0f2027&logo=git&logoColor=8fb8c9" alt="commits esta semana: 40" />
 </p>
 <!-- INSIGNIAS:FIN -->
 
 <!-- ANIMADO:INICIO -->
 <p align="center">
   <a href="https://github.com/Chava-27">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2800&pause=1100&color=8FB8C9&center=true&vCenter=true&width=860&height=56&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;16+commits+esta+semana+%C2%B7+6+proyectos+en+marcha;Ahora+mismo%3A+VB.NET+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2844%25%29;%2B84%2C033+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+p%C3%BAblico%3A+descarga-automatizada-musica;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2800&pause=1100&color=8FB8C9&center=true&vCenter=true&width=860&height=56&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;40+commits+esta+semana+%C2%B7+6+proyectos+en+marcha;Ahora+mismo%3A+VB.NET+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2844%25%29;%2B85%2C471+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+p%C3%BAblico%3A+descarga-automatizada-musica;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
   </a>
 </p>
 <!-- ANIMADO:FIN -->
@@ -40,11 +40,11 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 
 <!-- TALLER:INICIO -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/taller-oscuro.svg?v=e54b6ca4" /><img width="100%" src="assets/taller-claro.svg?v=13ea8c4a" alt="Resumen del taller local" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/taller-oscuro.svg?v=0bdac1bf" /><img width="100%" src="assets/taller-claro.svg?v=33fbf4ba" alt="Resumen del taller local" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/mapa-local-oscuro.svg?v=9e8250a0" /><img width="100%" src="assets/mapa-local-claro.svg?v=b17d77a5" alt="Commits locales por día" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/mapa-local-oscuro.svg?v=b853ae52" /><img width="100%" src="assets/mapa-local-claro.svg?v=d240ef25" alt="Commits locales por día" /></picture>
 </p>
 
 **Lo último que toqué**
@@ -58,7 +58,7 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 | **SGC · Sistema Gestor de Cuartos** | Visual Basic .NET | 122 | 22/11/2026 |
 | [muestreo_internet](https://github.com/Chava-27/muestreo_internet) | Python | 7 | 13/11/2026 |
 
-<sub>21 repos y 10 carpetas escaneadas en mi equipo · datos del 08/12/2026 23:51 (hora del centro de México)</sub>
+<sub>21 repos y 10 carpetas escaneadas en mi equipo · datos del 09/12/2026 01:00 (hora del centro de México)</sub>
 <!-- TALLER:FIN -->
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=3b51c21b" /><img width="100%" src="assets/divisor-claro.svg?v=c926b4ba" alt="" /></picture></p>
@@ -87,12 +87,12 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 
 | Proyecto | Qué hace | Tecnología |
 |---|---|---|
-| 🎵 [descarga-automatizada-musica](https://github.com/Chava-27/descarga-automatizada-musica) | Descarga en lote canciones de YouTube como MP3 desde una lista de texto: un clic, FFmpeg incluido, reintentos y búsqueda de respaldo. | Python, PowerShell |
-| 📶 [muestreo_internet](https://github.com/Chava-27/muestreo_internet) | Mide tu conexión una y otra vez (velocidad, latencia, jitter, pérdida, DNS, Wi-Fi) y diagnostica si la falla es tu red o tu proveedor. | Python |
-| 💳 [fraud_detection](https://github.com/Chava-27/fraud_detection) | Pipeline de Machine Learning que compara modelos para detectar transacciones fraudulentas, con reportes visuales y conclusiones con IA. Todo desde `config.yaml`. | Python, scikit-learn, XGBoost |
-| 🩺 [diabetes_detection](https://github.com/Chava-27/diabetes_detection) | Detección de diabetes con varios datasets, validación cruzada y optimización de hiperparámetros. | Python, scikit-learn |
-| ⚙️ [ngg_compilador](https://github.com/Chava-27/ngg_compilador) | Compilador experimental: lenguaje NGG → C → ejecutable nativo con GCC, con análisis léxico, AST y tabla de símbolos. | Java |
-| 🧩 [nexo_compiler](https://github.com/Chava-27/nexo_compiler) | Compilador completo del lenguaje Nexo: léxico, sintáctico, semántico, bytecode, optimización y máquina virtual de pila propia. | Python |
+| 🎵 [descarga-automatizada-musica](https://github.com/Chava-27/descarga-automatizada-musica) ⭐ 1 | Descarga en lote canciones de YouTube como MP3 desde una lista de texto: un clic, FFmpeg incluido, reintentos y búsqueda de respaldo. | Python, PowerShell |
+| 📶 [muestreo_internet](https://github.com/Chava-27/muestreo_internet) ⭐ 1 | Mide tu conexión una y otra vez (velocidad, latencia, jitter, pérdida, DNS, Wi-Fi) y diagnostica si la falla es tu red o tu proveedor. | Python |
+| 💳 [fraud_detection](https://github.com/Chava-27/fraud_detection) ⭐ 1 | Pipeline de Machine Learning que compara modelos para detectar transacciones fraudulentas, con reportes visuales y conclusiones con IA. Todo desde `config.yaml`. | Python, scikit-learn, XGBoost |
+| 🩺 [diabetes_detection](https://github.com/Chava-27/diabetes_detection) ⭐ 1 | Detección de diabetes con varios datasets, validación cruzada y optimización de hiperparámetros. | Python, scikit-learn |
+| ⚙️ [ngg_compilador](https://github.com/Chava-27/ngg_compilador) ⭐ 1 | Compilador experimental: lenguaje NGG → C → ejecutable nativo con GCC, con análisis léxico, AST y tabla de símbolos. | Java |
+| 🧩 [nexo_compiler](https://github.com/Chava-27/nexo_compiler) ⭐ 1 | Compilador completo del lenguaje Nexo: léxico, sintáctico, semántico, bytecode, optimización y máquina virtual de pila propia. | Python |
 | 📦 [SGC-actualizaciones](https://github.com/Chava-27/SGC-actualizaciones) ⭐ 1 | Instaladores y manifiestos firmados con los que se actualiza SGC. | Distribución |
 
 ### Código privado
@@ -107,16 +107,16 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ## 📊 En GitHub
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=b2ae6347" /><img width="49%" src="assets/estadisticas-claro.svg?v=9692f9f1" alt="Estadísticas de GitHub" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=333b0aef" /><img width="49%" src="assets/lenguajes-claro.svg?v=cdf9ad79" alt="Lenguajes" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=fa796acd" /><img width="49%" src="assets/estadisticas-claro.svg?v=998ba94d" alt="Estadísticas de GitHub" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=9918edc8" /><img width="49%" src="assets/lenguajes-claro.svg?v=7158c14b" alt="Lenguajes" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=e836660a" /><img width="100%" src="assets/racha-claro.svg?v=05934624" alt="Racha de contribuciones" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=6be32c5d" /><img width="100%" src="assets/racha-claro.svg?v=870b3321" alt="Racha de contribuciones" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=6e8c0866" /><img width="100%" src="assets/actividad-claro.svg?v=a7d41b4e" alt="Contribuciones de los últimos 31 días" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=eff211cd" /><img width="100%" src="assets/actividad-claro.svg?v=d917e830" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
 <p align="center">
