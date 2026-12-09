@@ -115,6 +115,20 @@ def archivos_sueltos(carpeta):
             yield Path(raiz) / n
 
 
+def estrellas_totales():
+    """Estrellas de todos mis repos, privados incluidos. GitHub Actions solo ve los públicos,
+    así que este total sale de aquí, con la sesión de gh de este equipo. Sin gh, no se manda."""
+    try:
+        r = subprocess.run(["gh", "api", "user/repos?per_page=100&affiliation=owner", "--paginate",
+                            "--jq", ".[].stargazers_count"], capture_output=True, text=True, timeout=60,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        if r.returncode != 0:
+            return None
+        return sum(int(x) for x in r.stdout.split())
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+
+
 def main():
     if "--sin-subir" not in sys.argv:
         git(PERFIL, "pull", "--rebase", "--autostash")
@@ -189,6 +203,9 @@ def main():
         "lenguajes": dict(lenguajes.most_common(12)),
         "recientes": proyectos[:6],
     }
+    estrellas = estrellas_totales()
+    if estrellas is not None:
+        datos["github"] = {"estrellas": estrellas}
 
     SALIDA.parent.mkdir(exist_ok=True)
     anterior = SALIDA.read_text(encoding="utf-8") if SALIDA.exists() else ""

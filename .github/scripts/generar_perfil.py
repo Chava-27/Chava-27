@@ -710,6 +710,8 @@ def main():
         lenguajes, fuente = lenguajes_gh, "Repos en GitHub"
 
     estrellas = sum(r["stargazerCount"] for r in repos)
+    # En Actions el token solo ve repos públicos; el total con privados lo manda mi equipo.
+    estrellas = max(estrellas, ((local or {}).get("github") or {}).get("estrellas") or 0)
     publicos = sum(1 for r in repos if not r["isPrivate"] and r["name"] != USUARIO)
     ASSETS.mkdir(exist_ok=True)
     for viejo in ("estadisticas.svg", "lenguajes.svg", "racha.svg", "actividad.svg"):
