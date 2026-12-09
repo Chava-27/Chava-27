@@ -50,7 +50,7 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 | **SGC · Sistema Gestor de Cuartos** | Visual Basic .NET | 122 | 22/11/2026 |
 | [muestreo_internet](https://github.com/Chava-27/muestreo_internet) | Python | 7 | 13/11/2026 |
 
-<sub>21 repos y 10 carpetas escaneadas en mi equipo · datos del 08/12/2026 23:49 (hora del centro de México)</sub>
+<sub>21 repos y 10 carpetas escaneadas en mi equipo · datos del 08/12/2026 23:51 (hora del centro de México)</sub>
 <!-- TALLER:FIN -->
 
 ---
