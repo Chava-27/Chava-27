@@ -5,7 +5,7 @@
 <!-- INSIGNIAS:INICIO -->
 <p align="center">
   <img src="https://img.shields.io/github/followers/Chava-27?label=seguidores&style=flat-square&color=2c5364&labelColor=0f2027&logo=github&logoColor=8fb8c9" alt="Seguidores" />
-  <img src="https://img.shields.io/badge/%E2%98%85%20estrellas-1-2c5364?style=flat-square&labelColor=0f2027" alt="★ estrellas: 1" />
+  <img src="https://img.shields.io/badge/%E2%98%85%20estrellas-2-2c5364?style=flat-square&labelColor=0f2027" alt="★ estrellas: 2" />
   <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=flat-square&color=2c5364&labelColor=0f2027&logo=githubactions&logoColor=8fb8c9" alt="Perfil automático" />
   <img src="https://img.shields.io/badge/proyectos%20activos-6-2c5364?style=flat-square&labelColor=0f2027&logo=files&logoColor=8fb8c9" alt="proyectos activos: 6" />
   <img src="https://img.shields.io/badge/edad-22%20a%C3%B1os-2c5364?style=flat-square&labelColor=0f2027&logo=cakedotjs&logoColor=8fb8c9" alt="edad: 22 años" />
@@ -107,8 +107,8 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ## 📊 En GitHub
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=fcd98020" /><img width="49%" src="assets/estadisticas-claro.svg?v=f3a0ccd5" alt="Estadísticas de GitHub" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=333b0aef" /><img width="49%" src="assets/lenguajes-claro.svg?v=cdf9ad79" alt="Lenguajes" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=f69aec7f" /><img width="49%" src="assets/estadisticas-claro.svg?v=f010fbb0" alt="Estadísticas de GitHub" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=ffaea8f0" /><img width="49%" src="assets/lenguajes-claro.svg?v=586b4139" alt="Lenguajes" /></picture>
 </p>
 
 <p align="center">
@@ -116,7 +116,7 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=55c651c4" /><img width="100%" src="assets/actividad-claro.svg?v=d8fa9adf" alt="Contribuciones de los últimos 31 días" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=8f214dd2" /><img width="100%" src="assets/actividad-claro.svg?v=e7245882" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
 <p align="center">
@@ -132,9 +132,7 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 
 <p align="center">
   ¿Tienes algo que se pueda automatizar, un proyecto o una idea? Escríbeme.<br/>
-  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=salvador16117v@gmail.com" title="Escribirme por Gmail: salvador16117v@gmail.com"><img src="https://cdn.simpleicons.org/gmail/9ec3cf" width="40" height="40" alt="Correo: salvador16117v@gmail.com" /></a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/Chava-27/Chava-27/issues/new?title=Hola%20Chava_27&body=Cu%C3%A9ntame%20qu%C3%A9%20quieres%20automatizar%2C%20tu%20proyecto%20o%20tu%20idea%3A%0A%0A" title="Dejarme un mensaje en GitHub"><img src="https://cdn.simpleicons.org/github/9ec3cf" width="40" height="40" alt="GitHub: Chava-27" /></a>
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=salvador16117v@gmail.com" title="Escribirme por Gmail"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contacto-correo-oscuro.svg?v=80107814" /><img src="assets/contacto-correo-claro.svg?v=2598b5f8" height="64" alt="Correo: salvador16117v@gmail.com" /></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/separador-oscuro.svg?v=cae56f14" /><img src="assets/separador-claro.svg?v=d63bf9df" height="64" alt="" /></picture><a href="https://github.com/Chava-27/Chava-27/issues/new?title=Hola%20Chava_27&body=Cu%C3%A9ntame%20qu%C3%A9%20quieres%20automatizar%2C%20tu%20proyecto%20o%20tu%20idea%3A%0A%0A" title="Dejarme un mensaje en GitHub"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contacto-github-oscuro.svg?v=27aac4c7" /><img src="assets/contacto-github-claro.svg?v=ecaeb1e5" height="64" alt="GitHub: Chava-27" /></picture></a>
 </p>
 
 <p align="center">

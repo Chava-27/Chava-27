@@ -473,6 +473,38 @@ def svg_banner():
             f'{cuerpo}<g>{texto}{entrada(0.1, 0, 1.1)}</g></svg>')
 
 
+GITHUB_MARCA = ("M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 "
+                "0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82"
+                "-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 "
+                "0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53"
+                ".34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z")
+
+
+def svg_contacto(t, tipo):
+    """Ícono de una sola línea (sin relleno) con su texto pequeño en cursiva, centrado debajo."""
+    ancho, alto, cx = 240, 64, 120
+    color = t["titulo"]
+    if tipo == "correo":
+        icono = (f'<g fill="none" stroke="{color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">'
+                 f'<rect x="{cx - 14}" y="6" width="28" height="20" rx="3"/><path d="M{cx - 13} 8 L{cx} 18 L{cx + 13} 8"/></g>')
+    else:
+        icono = (f'<path d="{GITHUB_MARCA}" transform="translate({cx - 13} 3) scale(1.625)" fill="none" '
+                 f'stroke="{color}" stroke-width=".95" stroke-linejoin="round"/>')
+    texto = TEMA["contacto"][tipo]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{ancho}" height="{alto}" viewBox="0 0 {ancho} {alto}" role="img" aria-label="{e(texto)}">'
+            f'<style>text{{font-family:{FUENTE};font-style:italic;font-size:13px;fill:{t["tinta2"]}}}</style>'
+            f'{icono}<text x="{cx}" y="52" text-anchor="middle">{e(texto)}</text></svg>')
+
+
+def svg_separador(t):
+    """Línea vertical que se desvanece arriba y abajo, para separar los íconos de contacto."""
+    c = t["marca"]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="64" viewBox="0 0 24 64" role="presentation">'
+            f'<defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c}" stop-opacity="0"/>'
+            f'<stop offset=".5" stop-color="{c}"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></linearGradient></defs>'
+            f'<rect x="11" y="4" width="1.6" height="56" rx=".8" fill="url(#v)"/></svg>')
+
+
 def color_de(t, clave):
     """'marca' → t['marca']; 'ola.1' → t['ola'][1]; '#abc' se usa tal cual."""
     if clave.startswith("#"):
@@ -695,6 +727,9 @@ def main():
     for modo, t in TEMAS.items():
         archivos = {
             "divisor": svg_divisor(t),
+            "contacto-correo": svg_contacto(t, "correo"),
+            "contacto-github": svg_contacto(t, "github"),
+            "separador": svg_separador(t),
             "estadisticas": svg_estadisticas(t, tot, estrellas, usuario["followers"]["totalCount"], publicos),
             "lenguajes": svg_lenguajes(t, lenguajes, colores, fuente),
             "racha": svg_cifras(t, "Racha en GitHub", "Días seguidos con al menos una contribución",
