@@ -5,7 +5,7 @@
 <!-- INSIGNIAS:INICIO -->
 <p align="center">
   <img src="https://img.shields.io/github/followers/Chava-27?label=seguidores&style=flat-square&color=2c5364&labelColor=0f2027&logo=github&logoColor=8fb8c9" alt="Seguidores" />
-  <img src="https://img.shields.io/badge/%E2%98%85%20estrellas-2-2c5364?style=flat-square&labelColor=0f2027" alt="★ estrellas: 2" />
+  <img src="https://img.shields.io/badge/%E2%98%85%20estrellas-1-2c5364?style=flat-square&labelColor=0f2027" alt="★ estrellas: 1" />
   <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=flat-square&color=2c5364&labelColor=0f2027&logo=githubactions&logoColor=8fb8c9" alt="Perfil automático" />
   <img src="https://img.shields.io/badge/proyectos%20activos-6-2c5364?style=flat-square&labelColor=0f2027&logo=files&logoColor=8fb8c9" alt="proyectos activos: 6" />
   <img src="https://img.shields.io/badge/edad-22%20a%C3%B1os-2c5364?style=flat-square&labelColor=0f2027&logo=cakedotjs&logoColor=8fb8c9" alt="edad: 22 años" />
@@ -107,16 +107,16 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ## 📊 En GitHub
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=97354b5e" /><img width="49%" src="assets/estadisticas-claro.svg?v=813e9b00" alt="Estadísticas de GitHub" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=2600644f" /><img width="49%" src="assets/lenguajes-claro.svg?v=81e88684" alt="Lenguajes" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=317dda0b" /><img width="49%" src="assets/estadisticas-claro.svg?v=5c372b3a" alt="Estadísticas de GitHub" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=9b45e0f5" /><img width="49%" src="assets/lenguajes-claro.svg?v=b9b6d9e2" alt="Lenguajes" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=5dcb7920" /><img width="100%" src="assets/racha-claro.svg?v=1353c1eb" alt="Racha de contribuciones" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=47d62a6f" /><img width="100%" src="assets/racha-claro.svg?v=b7b97b9b" alt="Racha de contribuciones" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=07e9acb0" /><img width="100%" src="assets/actividad-claro.svg?v=028c15f4" alt="Contribuciones de los últimos 31 días" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=2b7793d6" /><img width="100%" src="assets/actividad-claro.svg?v=21379294" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
 <p align="center">
