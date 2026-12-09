@@ -1,6 +1,17 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-oscuro.svg" /><img width="100%" src="assets/hero-claro.svg" alt="Chava_27 · desarrollador de software" /></picture>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=240&section=header&reversal=false&text=Chava_27&fontSize=72&fontColor=ffffff&animation=fadeIn&fontAlignY=40&desc=Automatizo%20lo%20que%20no%20quiero%20hacer%20dos%20veces&descAlignY=60&descSize=19" alt="Chava_27" width="100%" />
 </p>
+
+<!-- INSIGNIAS:INICIO -->
+<p align="center">
+  <img src="https://img.shields.io/github/followers/Chava-27?label=seguidores&style=flat-square&color=2c5364&labelColor=0f2027&logo=github&logoColor=8fb8c9" alt="Seguidores" />
+  <img src="https://img.shields.io/badge/%E2%98%85%20estrellas-2-2c5364?style=flat-square&labelColor=0f2027" alt="★ estrellas: 2" />
+  <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=flat-square&labelColor=0f2027&logo=githubactions&logoColor=8fb8c9" alt="Perfil automático" />
+  <img src="https://img.shields.io/badge/proyectos%20activos-6-2c5364?style=flat-square&labelColor=0f2027&logo=files&logoColor=8fb8c9" alt="proyectos activos: 6" />
+  <img src="https://img.shields.io/badge/edad-22%20a%C3%B1os-2c5364?style=flat-square&labelColor=0f2027&logo=cakedotjs&logoColor=8fb8c9" alt="edad: 22 años" />
+  <img src="https://img.shields.io/badge/commits%20esta%20semana-16-2c5364?style=flat-square&labelColor=0f2027&logo=git&logoColor=8fb8c9" alt="commits esta semana: 16" />
+</p>
+<!-- INSIGNIAS:FIN -->
 
 <!-- ANIMADO:INICIO -->
 <p align="center">
@@ -10,11 +21,6 @@
 </p>
 <!-- ANIMADO:FIN -->
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Chava-27&label=Visitas&color=2c5364&style=flat-square" alt="Visitas" />
-  <img src="https://img.shields.io/github/followers/Chava-27?label=Seguidores&style=flat-square&color=203a43" alt="Seguidores" />
-  <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=flat-square" alt="Perfil automático" />
-</p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg" /><img width="100%" src="assets/divisor-claro.svg" alt="" /></picture></p>
 

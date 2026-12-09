@@ -37,11 +37,11 @@ FUENTE = "'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif"
 # un solo tono, de "sin actividad" a "mucha").
 TEMAS = {
     "oscuro": {
-        "fondo": "#162a33", "fondo2": "#243f4a", "borde": "#36596a", "tinta": "#e6eef1", "tinta2": "#a5bcc5",
+        "fondo": "#0f1e25", "fondo2": "#1a3039", "borde": "#2b4855", "tinta": "#e6eef1", "tinta2": "#a5bcc5",
         "titulo": "#a9cbd8", "marca": "#6f9fb3", "punto": "#9ec3cf", "brillo": "#5f8ea1",
         "degradado": ["#8fb8c9", "#6f9fb3", "#4f7f93"],
-        "ola": ["#36596a", "#5f8ea1"],
-        "rampa": ["#223a44", "#2f5262", "#3f6d80", "#5b8ea3", "#8fbccc"],
+        "ola": ["#2b4855", "#4f7f93"],
+        "rampa": ["#1c3039", "#2a4b59", "#3b6678", "#56889d", "#8fbccc"],
     },
     "claro": {
         "fondo": "#ffffff", "fondo2": "#eef3f5", "borde": "#cbd9df", "tinta": "#14252c", "tinta2": "#4f646c",
@@ -191,7 +191,6 @@ def marco(t, ancho, alto, titulo, cuerpo, subtitulo=""):
         f'<clipPath id="cm"><rect x="1" y="1" rx="13" width="{ancho - 2}" height="{alto - 2}"/></clipPath></defs>'
         f'<rect x=".5" y=".5" rx="14" width="{ancho - 1}" height="{alto - 1}" fill="url(#fondo)" stroke="{t["borde"]}"/>'
         f'<g clip-path="url(#cm)">{olas(ancho, alto, t, 15)}</g>'
-        f'<rect x="26" y="0" width="{min(ancho - 52, 220)}" height="3" rx="1.5" fill="url(#acento)"/>'
         f'<text x="26" y="40" class="t">{e(titulo)}</text>{sub}{cuerpo}</svg>'
     )
 
@@ -345,9 +344,24 @@ def svg_mapa_calor(t, por_dia):
     leyenda += f'<text x="{ley_x + 5 * paso + 4:.1f}" y="{ley_y + celda * 0.75:.1f}" class="s">Más</text>'
     total = sum(por_dia.values())
     activos = sum(1 for v in por_dia.values() if v)
-    # Un barrido de luz que recorre el año, semana por semana.
-    leyenda += (f'<rect y="{arr - 4}" width="{paso + 4}" height="{7 * paso + 4}" rx="5" fill="none" stroke="{t["punto"]}" stroke-opacity=".55" x="{izq - 2:.1f}">'
-                f'<animate attributeName="x" values="{izq - 2:.1f};{izq + (semanas - 1) * paso - 2:.1f}" dur="9s" repeatCount="indefinite"/></rect>')
+    # Un relámpago ondulado, vertical, que recorre el año semana por semana:
+    # zigzag de rayo sobre una onda, que cambia de forma y parpadea mientras avanza.
+    y0, y1 = arr - 8, arr + 7 * paso + 4
+    def rayo(fase):
+        puntos, n = [], 14
+        for k in range(n + 1):
+            y = y0 + (y1 - y0) * k / n
+            x = 4.5 * math.sin(k * 0.9 + fase) + (2.5 if k % 2 else -2.5)
+            puntos.append(f"{x:.1f},{y:.1f}")
+        return "M" + " L".join(puntos)
+    formas = ";".join(rayo(f) for f in (0, 1.6, 3.2, 0))
+    trazo = lambda ancho_t, op, color: (f'<path d="{rayo(0)}" fill="none" stroke="{color}" stroke-width="{ancho_t}" stroke-linejoin="round" stroke-linecap="round" opacity="{op}">'
+                                        f'<animate attributeName="d" values="{formas}" dur=".9s" repeatCount="indefinite"/></path>')
+    inicio_x, fin_x = izq + paso / 2, izq + (semanas - 0.5) * paso
+    leyenda += (f'<g transform="translate({fin_x:.1f} 0)">'
+                f'<animateTransform attributeName="transform" type="translate" values="{inicio_x:.1f} 0;{fin_x:.1f} 0" dur="10s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values="1;.55;1;.8;1" dur="1.3s" repeatCount="indefinite"/>'
+                f'{trazo(7, .16, t["ola"][1])}{trazo(3.5, .35, t["marca"])}{trazo(1.6, .95, t["punto"])}</g>')
     return marco(t, ANCHO, ley_y + celda + 26, "En mi máquina · commits locales del último año",
                  cuerpo + leyenda, f"{total:,} commits en {activos} días con actividad, de todos mis proyectos (públicos y privados)")
 
@@ -385,99 +399,6 @@ def chip(x, y, texto, t, acento, retraso):
     borde = t["marca"] if acento else t["borde"]
     return (f'<g><rect x="{x:.1f}" y="{y}" width="{ancho:.1f}" height="36" rx="18" fill="{t["fondo2"]}" stroke="{borde}" stroke-width="1.5"/>'
             f'<text x="{x + ancho / 2:.1f}" y="{y + 23}" text-anchor="middle" class="chip">{e(texto)}</text>{entrada(retraso, 8)}</g>'), ancho
-
-
-def svg_hero(t, anios, local, lenguaje_top, estrellas=None):
-    """Encabezado: nombre, estado de hoy y un grafo vivo de los proyectos recientes."""
-    ancho, alto = ANCHO, 340
-    d0, d1, d2 = t["degradado"]
-    tot = (local or {}).get("totales", {})
-    recientes = (local or {}).get("recientes", [])[:6]
-    ultimo = dt.datetime.fromisoformat(recientes[0]["ultimo"]).astimezone(ZONA) if recientes else None
-
-    defs = (
-        f'<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["fondo"]}"/><stop offset="1" stop-color="{t["fondo2"]}"/></linearGradient>'
-        f'<pattern id="pt" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="{t["marca"]}" opacity=".16"/></pattern>'
-        f'<radialGradient id="glow" cx="0.8" cy="0.5" r="0.45"><stop offset="0" stop-color="{t["brillo"]}" stop-opacity=".30"/><stop offset="1" stop-color="{t["brillo"]}" stop-opacity="0"/></radialGradient>'
-        f'<linearGradient id="nombre" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="{d0}"/><stop offset=".5" stop-color="{d1}"/><stop offset="1" stop-color="{d2}"/>'
-        f'<animateTransform attributeName="gradientTransform" type="translate" values="-0.4 0;0.4 0;-0.4 0" dur="8s" repeatCount="indefinite"/></linearGradient>'
-        f'<linearGradient id="arista" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{d0}" stop-opacity=".95"/><stop offset="1" stop-color="{d1}" stop-opacity=".4"/></linearGradient>'
-        f'<linearGradient id="barrido" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t["marca"]}" stop-opacity="0"/>'
-        f'<stop offset=".5" stop-color="{t["marca"]}" stop-opacity=".10"/><stop offset="1" stop-color="{t["marca"]}" stop-opacity="0"/></linearGradient>'
-        f'<clipPath id="caja"><rect x="1" y="1" rx="18" width="{ancho - 2}" height="{alto - 2}"/></clipPath></defs>'
-    )
-    estilo = (f"<style>text{{font-family:{FUENTE}}}.n{{font-size:72px;font-weight:800;letter-spacing:-1.5px}}"
-              f".tag{{fill:{t['tinta2']};font-size:21px}}.est{{fill:{t['tinta']};font-size:15.5px;font-family:{MONO}}}"
-              f".chip{{fill:{t['tinta']};font-size:15.5px;font-family:{MONO}}}.nl{{fill:{t['tinta2']};font-size:13.5px;font-family:{MONO}}}"
-              f".nc{{fill:{t['fondo']};font-size:16px;font-weight:800;font-family:{MONO}}}</style>")
-
-    cuerpo = (f'<rect x=".5" y=".5" rx="18" width="{ancho - 1}" height="{alto - 1}" fill="url(#bg)" stroke="{t["borde"]}"/>'
-              f'<g clip-path="url(#caja)"><rect width="{ancho}" height="{alto}" fill="url(#pt)"/>'
-              f'<rect width="{ancho}" height="{alto}" fill="url(#glow)"><animate attributeName="opacity" values="1;.5;1" dur="6s" repeatCount="indefinite"/></rect>'
-              # Un barrido de luz que cruza la tarjeta cada tanto, como un escáner.
-              f'<rect y="0" width="220" height="{alto}" fill="url(#barrido)" x="-240"><animate attributeName="x" values="-240;{ancho + 20}" dur="7s" repeatCount="indefinite"/></rect>'
-              f'{olas(ancho, alto, t, 22)}</g>')
-
-    # Estado de hoy, con un pulso como de "en línea".
-    estado = f"activo · último commit {ultimo:%d/%m/%Y}" if ultimo else "construyendo cosas"
-    cuerpo += (f'<g><circle cx="48" cy="58" r="6" fill="{t["marca"]}"><animate attributeName="r" values="6;11;6" dur="2.4s" repeatCount="indefinite"/>'
-               f'<animate attributeName="opacity" values=".8;0;.8" dur="2.4s" repeatCount="indefinite"/></circle>'
-               f'<circle cx="48" cy="58" r="5.5" fill="{t["marca"]}"/><text x="66" y="63" class="est">{e(estado)}</text>{entrada(0, 6)}</g>')
-    cuerpo += (f'<g><text x="40" y="146" class="n" fill="url(#nombre)">Chava_27</text>'
-               f'<rect x="378" y="96" width="5" height="54" rx="2" fill="{t["marca"]}"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></rect>'
-               f'{entrada(0.15, 14)}</g>')
-    cuerpo += f'<g><text x="42" y="184" class="tag">Automatizo lo que no quiero hacer dos veces.</text>{entrada(0.3, 10)}</g>'
-
-    chips = []
-    if anios:
-        chips.append((f"{anios} años", False))
-    if estrellas is not None:
-        chips.append((f"★ {estrellas} estrella{'s' if estrellas != 1 else ''}", False))
-    if lenguaje_top:
-        chips.append((CORTOS.get(lenguaje_top, lenguaje_top) + " · Python · SQL", True))
-    if tot.get("commits_7") is not None:
-        chips.append((f"{tot['commits_7']} commits esta semana", False))
-    if tot.get("proyectos_activos_30"):
-        chips.append((f"{tot['proyectos_activos_30']} proyectos activos", False))
-    x, y = 42, 212
-    for i, (texto, acento) in enumerate(chips):
-        w = 24 + len(texto) * 9.3
-        if x + w > 560:
-            x, y = 42, y + 48
-        pieza, w = chip(x, y, texto, t, acento, 0.45 + i * 0.1)
-        cuerpo += pieza
-        x += w + 10
-
-    # Grafo: el centro soy yo; cada nodo, un proyecto reciente (tamaño = commits en 30 días).
-    cx, cy, radio = 700, 166, 106
-    grafo = ""
-    for i, p in enumerate(recientes):
-        ang = -math.pi / 2 + 2 * math.pi * i / max(len(recientes), 1)
-        nx, ny = cx + radio * math.cos(ang), cy + radio * math.sin(ang)
-        r = min(8 + math.sqrt(p.get("commits_30", 0)) * 1.6, 22)
-        nombre = p["nombre"] if p["nombre"] != "Proyecto privado" else CORTOS.get(p.get("lenguaje") or "", p.get("lenguaje") or "privado")
-        nombre = nombre.split(" · ")[0]
-        nombre = nombre if len(nombre) <= 12 else nombre[:11] + "…"
-        ret = 0.6 + i * 0.12
-        # Un "paquete" de luz viaja del centro a cada proyecto, como datos fluyendo.
-        grafo += (f'<line x1="{cx}" y1="{cy}" x2="{nx:.1f}" y2="{ny:.1f}" stroke="url(#arista)" stroke-width="2" stroke-dasharray="5 7">'
-                  f'<animate attributeName="stroke-dashoffset" values="0;-24" dur="1.4s" repeatCount="indefinite"/></line>'
-                  f'<circle r="3.5" fill="{t["punto"]}" opacity="0"><animateMotion path="M{cx},{cy} L{nx:.1f},{ny:.1f}" dur="2.6s" begin="{i * 0.43:.2f}s" repeatCount="indefinite"/>'
-                  f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="2.6s" begin="{i * 0.43:.2f}s" repeatCount="indefinite"/></circle>'
-                  f'<g><circle cx="{nx:.1f}" cy="{ny:.1f}" r="{r + 8:.1f}" fill="{t["marca"]}" opacity=".16">'
-                  f'<animate attributeName="opacity" values=".16;.42;.16" dur="3.2s" begin="{i * 0.5:.1f}s" repeatCount="indefinite"/></circle>'
-                  f'<circle cx="{nx:.1f}" cy="{ny:.1f}" r="{r:.1f}" fill="{t["fondo2"]}" stroke="{t["marca"]}" stroke-width="2.5"/>'
-                  f'<text x="{nx:.1f}" y="{ny + r + 21:.1f}" text-anchor="middle" class="nl">{e(nombre)}</text>{entrada(ret, 6)}</g>')
-    # Una órbita lenta alrededor del grafo y el nodo central.
-    grafo += (f'<circle cx="{cx}" cy="{cy}" r="{radio + 34}" fill="none" stroke="{t["borde"]}" stroke-dasharray="2 8"/>'
-              f'<circle r="4" fill="{t["marca"]}" opacity="0"><animate attributeName="opacity" values="1;1" dur="16s" repeatCount="indefinite"/><animateMotion dur="16s" repeatCount="indefinite" '
-              f'path="M{cx},{cy - radio - 34} a{radio + 34},{radio + 34} 0 1,1 -0.1,0"/></circle>'
-              f'<circle cx="{cx}" cy="{cy}" r="34" fill="{t["marca"]}" opacity=".25"><animate attributeName="r" values="32;44;32" dur="3s" repeatCount="indefinite"/>'
-              f'<animate attributeName="opacity" values=".3;.05;.3" dur="3s" repeatCount="indefinite"/></circle>'
-              f'<circle cx="{cx}" cy="{cy}" r="30" fill="{t["marca"]}"/><text x="{cx}" y="{cy + 6}" text-anchor="middle" class="nc">&lt;/&gt;</text>')
-
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{ancho}" height="{alto}" viewBox="0 0 {ancho} {alto}" role="img" aria-label="Chava_27">'
-            f"<title>Chava_27 · desarrollador de software</title>{defs}{estilo}{cuerpo}{grafo}</svg>")
 
 
 def svg_divisor(t):
@@ -622,6 +543,27 @@ def ajustar(linea):
     return linea if len(linea) <= MAX_LINEA else linea[:MAX_LINEA - 1].rstrip() + "…"
 
 
+def insignias(anios, estrellas, local):
+    """Las cifras bajo el encabezado: seguidores y estado del flujo en vivo; el resto, del generador."""
+    from urllib.parse import quote
+    tot = (local or {}).get("totales", {})
+    def fija(etq, valor, logo):
+        return (f'  <img src="https://img.shields.io/badge/{quote(etq)}-{quote(str(valor))}-2c5364?style=flat-square'
+                f'&labelColor=0f2027{"&logo=" + logo + "&logoColor=8fb8c9" if logo else ""}" alt="{e(etq)}: {e(str(valor))}" />\n')
+    texto = ('<p align="center">\n'
+             f'  <img src="https://img.shields.io/github/followers/{USUARIO}?label=seguidores&style=flat-square&color=2c5364&labelColor=0f2027&logo=github&logoColor=8fb8c9" alt="Seguidores" />\n'
+             + fija("★ estrellas", estrellas, ""))
+    texto += (f'  <img src="https://img.shields.io/github/actions/workflow/status/{USUARIO}/{USUARIO}/perfil.yml?label=perfil%20autom%C3%A1tico'
+              f'&style=flat-square&labelColor=0f2027&logo=githubactions&logoColor=8fb8c9" alt="Perfil automático" />\n')
+    if tot.get("proyectos_activos_30") is not None:
+        texto += fija("proyectos activos", tot["proyectos_activos_30"], "files")
+    if anios:
+        texto += fija("edad", f"{anios} años", "cakedotjs")
+    if tot.get("commits_7") is not None:
+        texto += fija("commits esta semana", tot["commits_7"], "git")
+    return texto + "</p>\n"
+
+
 def url_animada(lineas):
     from urllib.parse import quote_plus
     lineas = [ajustar(l) for l in lineas]
@@ -667,7 +609,6 @@ def main():
 
     for modo, t in TEMAS.items():
         archivos = {
-            "hero": svg_hero(t, anios, local, lenguaje_top, estrellas),
             "divisor": svg_divisor(t),
             "estadisticas": svg_estadisticas(t, tot, estrellas, usuario["followers"]["totalCount"], publicos),
             "lenguajes": svg_lenguajes(t, lenguajes, colores, fuente),
@@ -689,6 +630,7 @@ def main():
         for nombre, svg in archivos.items():
             (ASSETS / f"{nombre}-{modo}.svg").write_text(svg, encoding="utf-8")
 
+    readme = reemplazar(readme, "INSIGNIAS", insignias(anios, estrellas, local))
     readme = reemplazar(readme, "PROYECTOS", seccion_proyectos(repos, cfg))
     readme = reemplazar(readme, "TALLER", seccion_taller(local))
     if anios:
