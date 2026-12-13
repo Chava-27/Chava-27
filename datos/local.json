@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-12T19:00-06:00",
+  "generado": "2026-12-12T21:00-06:00",
   "commits_por_dia": {
     "2025-12-14": 0,
     "2025-12-15": 0,
@@ -364,13 +364,13 @@
     "2026-12-09": 42,
     "2026-12-10": 10,
     "2026-12-11": 31,
-    "2026-12-12": 23
+    "2026-12-12": 24
   },
   "totales": {
-    "commits_7": 122,
-    "commits_30": 273,
-    "lineas_agregadas_30": 123254,
-    "lineas_quitadas_30": 14531,
+    "commits_7": 123,
+    "commits_30": 274,
+    "lineas_agregadas_30": 122123,
+    "lineas_quitadas_30": 13718,
     "proyectos_activos_30": 7,
     "repos": 22,
     "carpetas_sin_git": 10
@@ -409,7 +409,7 @@
       "url": null,
       "lenguaje": "Python",
       "ultimo": "2026-12-11T11:00:00-06:00",
-      "commits_30": 12
+      "commits_30": 10
     },
     {
       "nombre": "descarga-automatizada-musica",
