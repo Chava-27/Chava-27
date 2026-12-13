@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-12T17:00-06:00",
+  "generado": "2026-12-12T19:00-06:00",
   "commits_por_dia": {
     "2025-12-14": 0,
     "2025-12-15": 0,
@@ -364,38 +364,38 @@
     "2026-12-09": 42,
     "2026-12-10": 10,
     "2026-12-11": 31,
-    "2026-12-12": 19
+    "2026-12-12": 23
   },
   "totales": {
-    "commits_7": 118,
-    "commits_30": 269,
-    "lineas_agregadas_30": 122314,
-    "lineas_quitadas_30": 14498,
+    "commits_7": 122,
+    "commits_30": 273,
+    "lineas_agregadas_30": 123254,
+    "lineas_quitadas_30": 14531,
     "proyectos_activos_30": 7,
     "repos": 22,
     "carpetas_sin_git": 10
   },
   "lenguajes": {
     "Visual Basic .NET": 6333210,
-    "Python": 4555236,
-    "HTML": 2120023,
+    "Python": 4755873,
+    "HTML": 2120743,
     "SQL": 618889,
-    "JavaScript": 221649,
+    "JavaScript": 224420,
+    "TypeScript": 121667,
     "PowerShell": 91161,
-    "CSS": 64489,
+    "CSS": 75283,
     "Shell": 41067,
     "Java": 41000,
     "Kotlin": 29407,
-    "Arduino": 11633,
-    "Batch": 5982
+    "Arduino": 11633
   },
   "recientes": [
     {
       "nombre": "Proyecto privado",
       "url": null,
       "lenguaje": "Python",
-      "ultimo": "2026-12-12T16:58:32-06:00",
-      "commits_30": 17
+      "ultimo": "2026-12-12T17:02:48-06:00",
+      "commits_30": 20
     },
     {
       "nombre": "Proyecto privado",
