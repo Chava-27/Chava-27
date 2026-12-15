@@ -9,14 +9,14 @@
   <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=flat-square&color=2c5364&labelColor=0f2027&logo=githubactions&logoColor=8fb8c9" alt="Perfil automático" />
   <img src="https://img.shields.io/badge/proyectos%20activos-6-2c5364?style=flat-square&labelColor=0f2027&logo=files&logoColor=8fb8c9" alt="proyectos activos: 6" />
   <img src="https://img.shields.io/badge/edad-22%20a%C3%B1os-2c5364?style=flat-square&labelColor=0f2027&logo=cakedotjs&logoColor=8fb8c9" alt="edad: 22 años" />
-  <img src="https://img.shields.io/badge/commits%20esta%20semana-142-2c5364?style=flat-square&labelColor=0f2027&logo=git&logoColor=8fb8c9" alt="commits esta semana: 142" />
+  <img src="https://img.shields.io/badge/commits%20esta%20semana-144-2c5364?style=flat-square&labelColor=0f2027&logo=git&logoColor=8fb8c9" alt="commits esta semana: 144" />
 </p>
 <!-- INSIGNIAS:FIN -->
 
 <!-- ANIMADO:INICIO -->
 <p align="center">
   <a href="https://github.com/Chava-27">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2800&pause=1100&color=8FB8C9&center=true&vCenter=true&width=860&height=56&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;142+commits+esta+semana+%C2%B7+6+proyectos+en+marcha;Ahora+mismo%3A+VB.NET+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2844%25%29;%2B121%2C882+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+p%C3%BAblico%3A+descarga-automatizada-musica;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2800&pause=1100&color=8FB8C9&center=true&vCenter=true&width=860&height=56&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;144+commits+esta+semana+%C2%B7+6+proyectos+en+marcha;Ahora+mismo%3A+VB.NET+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2844%25%29;%2B122%2C180+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+p%C3%BAblico%3A+descarga-automatizada-musica;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
   </a>
 </p>
 <!-- ANIMADO:FIN -->
@@ -40,25 +40,25 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 
 <!-- TALLER:INICIO -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/taller-oscuro.svg?v=17cf0940" /><img width="100%" src="assets/taller-claro.svg?v=542ac24f" alt="Resumen del taller local" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/taller-oscuro.svg?v=9e5b4b4d" /><img width="100%" src="assets/taller-claro.svg?v=aec1ddc5" alt="Resumen del taller local" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/mapa-local-oscuro.svg?v=b8b4315d" /><img width="100%" src="assets/mapa-local-claro.svg?v=74e13b9a" alt="Commits locales por día" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/mapa-local-oscuro.svg?v=c7c5c698" /><img width="100%" src="assets/mapa-local-claro.svg?v=19efdbb1" alt="Commits locales por día" /></picture>
 </p>
 
 **Lo último que toqué**
 
 | Proyecto | Lenguaje | Commits en 30 días | Última actividad |
 |---|---|---:|---|
-| 🔒 Proyecto privado | Visual Basic .NET | 32 | 15/12/2026 |
+| 🔒 Proyecto privado | Visual Basic .NET | 33 | 15/12/2026 |
 | 🔒 Proyecto privado | Python | 20 | 12/12/2026 |
 | 🔒 Proyecto privado | Python | 10 | 11/12/2026 |
 | [descarga-automatizada-musica](https://github.com/Chava-27/descarga-automatizada-musica) | Python | 3 | 06/12/2026 |
 | 🔒 Proyecto privado | — | 5 | 29/11/2026 |
 | **SGC · Sistema Gestor de Cuartos** | Visual Basic .NET | 122 | 22/11/2026 |
 
-<sub>22 repos y 10 carpetas escaneadas en mi equipo · datos del 15/12/2026 11:00 (hora del centro de México)</sub>
+<sub>22 repos y 10 carpetas escaneadas en mi equipo · datos del 15/12/2026 13:00 (hora del centro de México)</sub>
 <!-- TALLER:FIN -->
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=3b51c21b" /><img width="100%" src="assets/divisor-claro.svg?v=c926b4ba" alt="" /></picture></p>
@@ -107,16 +107,16 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ## 📊 En GitHub
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=80d5e566" /><img width="49%" src="assets/estadisticas-claro.svg?v=77110828" alt="Estadísticas de GitHub" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=1095b5e1" /><img width="49%" src="assets/lenguajes-claro.svg?v=764298b7" alt="Lenguajes" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=25e0bce3" /><img width="49%" src="assets/estadisticas-claro.svg?v=b6c483f4" alt="Estadísticas de GitHub" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=4e334ed9" /><img width="49%" src="assets/lenguajes-claro.svg?v=3c6c8e7e" alt="Lenguajes" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=37472b35" /><img width="100%" src="assets/racha-claro.svg?v=810f2f07" alt="Racha de contribuciones" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=4e23604a" /><img width="100%" src="assets/racha-claro.svg?v=5e2b006f" alt="Racha de contribuciones" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=c60ce971" /><img width="100%" src="assets/actividad-claro.svg?v=c8568c42" alt="Contribuciones de los últimos 31 días" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=fc6408b6" /><img width="100%" src="assets/actividad-claro.svg?v=b1aa1c1b" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
 <p align="center">
