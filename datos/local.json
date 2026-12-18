@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-17T21:00-06:00",
+  "generado": "2026-12-17T23:00-06:00",
   "commits_por_dia": {
     "2025-12-19": 0,
     "2025-12-20": 0,
@@ -364,13 +364,13 @@
     "2026-12-14": 15,
     "2026-12-15": 14,
     "2026-12-16": 10,
-    "2026-12-17": 19
+    "2026-12-17": 22
   },
   "totales": {
-    "commits_7": 127,
-    "commits_30": 336,
-    "lineas_agregadas_30": 164313,
-    "lineas_quitadas_30": 25282,
+    "commits_7": 130,
+    "commits_30": 339,
+    "lineas_agregadas_30": 193574,
+    "lineas_quitadas_30": 25289,
     "proyectos_activos_30": 6,
     "repos": 22,
     "carpetas_sin_git": 10
@@ -378,18 +378,32 @@
   "lenguajes": {
     "Visual Basic .NET": 6445779,
     "Python": 4761566,
-    "HTML": 2120743,
+    "HTML": 2131594,
     "SQL": 640246,
-    "JavaScript": 224420,
+    "JavaScript": 464077,
     "TypeScript": 121667,
+    "CSS": 109919,
     "PowerShell": 91161,
-    "CSS": 75283,
     "Shell": 41067,
     "Java": 41000,
     "Kotlin": 29407,
     "Arduino": 11633
   },
   "recientes": [
+    {
+      "nombre": "Proyecto privado",
+      "url": null,
+      "lenguaje": "JavaScript",
+      "ultimo": "2026-12-17T22:51:15-06:00",
+      "commits_30": 6
+    },
+    {
+      "nombre": "SGC · Sistema Gestor de Cuartos",
+      "url": null,
+      "lenguaje": "Visual Basic .NET",
+      "ultimo": "2026-12-17T22:19:04-06:00",
+      "commits_30": 123
+    },
     {
       "nombre": "Proyecto privado",
       "url": null,
@@ -417,20 +431,6 @@
       "lenguaje": "Python",
       "ultimo": "2026-12-06T10:46:40-06:00",
       "commits_30": 3
-    },
-    {
-      "nombre": "Proyecto privado",
-      "url": null,
-      "lenguaje": null,
-      "ultimo": "2026-11-29T23:45:02-06:00",
-      "commits_30": 5
-    },
-    {
-      "nombre": "SGC · Sistema Gestor de Cuartos",
-      "url": null,
-      "lenguaje": "Visual Basic .NET",
-      "ultimo": "2026-11-22T21:47:14-06:00",
-      "commits_30": 122
     }
   ],
   "github": {
