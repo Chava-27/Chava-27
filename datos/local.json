@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-17T19:00-06:00",
+  "generado": "2026-12-17T21:00-06:00",
   "commits_por_dia": {
     "2025-12-19": 0,
     "2025-12-20": 0,
@@ -364,13 +364,13 @@
     "2026-12-14": 15,
     "2026-12-15": 14,
     "2026-12-16": 10,
-    "2026-12-17": 18
+    "2026-12-17": 19
   },
   "totales": {
-    "commits_7": 126,
-    "commits_30": 335,
-    "lineas_agregadas_30": 164268,
-    "lineas_quitadas_30": 25237,
+    "commits_7": 127,
+    "commits_30": 336,
+    "lineas_agregadas_30": 164313,
+    "lineas_quitadas_30": 25282,
     "proyectos_activos_30": 6,
     "repos": 22,
     "carpetas_sin_git": 10
