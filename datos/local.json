@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-18T17:00-06:00",
+  "generado": "2026-12-18T19:00-06:00",
   "commits_por_dia": {
     "2025-12-20": 0,
     "2025-12-21": 0,
@@ -364,19 +364,19 @@
     "2026-12-15": 20,
     "2026-12-16": 10,
     "2026-12-17": 55,
-    "2026-12-18": 36
+    "2026-12-18": 25
   },
   "totales": {
-    "commits_7": 195,
-    "commits_30": 498,
-    "lineas_agregadas_30": 405305,
-    "lineas_quitadas_30": 70555,
+    "commits_7": 184,
+    "commits_30": 487,
+    "lineas_agregadas_30": 405052,
+    "lineas_quitadas_30": 70606,
     "proyectos_activos_30": 10,
     "repos": 26,
     "carpetas_sin_git": 10
   },
   "lenguajes": {
-    "Visual Basic .NET": 10497074,
+    "Visual Basic .NET": 10499983,
     "Python": 4919279,
     "HTML": 2143866,
     "JavaScript": 1075632,
@@ -393,34 +393,6 @@
     {
       "nombre": "Proyecto privado",
       "url": null,
-      "lenguaje": "Visual Basic .NET",
-      "ultimo": "2026-12-18T16:58:03-06:00",
-      "commits_30": 42
-    },
-    {
-      "nombre": "Proyecto privado",
-      "url": null,
-      "lenguaje": "Visual Basic .NET",
-      "ultimo": "2026-12-18T16:58:03-06:00",
-      "commits_30": 42
-    },
-    {
-      "nombre": "Proyecto privado",
-      "url": null,
-      "lenguaje": "Visual Basic .NET",
-      "ultimo": "2026-12-18T16:58:03-06:00",
-      "commits_30": 42
-    },
-    {
-      "nombre": "Proyecto privado",
-      "url": null,
-      "lenguaje": "Visual Basic .NET",
-      "ultimo": "2026-12-18T16:58:03-06:00",
-      "commits_30": 42
-    },
-    {
-      "nombre": "Proyecto privado",
-      "url": null,
       "lenguaje": "Python",
       "ultimo": "2026-12-18T16:54:04-06:00",
       "commits_30": 2
@@ -431,6 +403,34 @@
       "lenguaje": "JavaScript",
       "ultimo": "2026-12-18T16:52:30-06:00",
       "commits_30": 17
+    },
+    {
+      "nombre": "SGC · Sistema Gestor de Cuartos",
+      "url": null,
+      "lenguaje": "Visual Basic .NET",
+      "ultimo": "2026-12-18T16:28:40-06:00",
+      "commits_30": 131
+    },
+    {
+      "nombre": "Proyecto privado",
+      "url": null,
+      "lenguaje": "Visual Basic .NET",
+      "ultimo": "2026-12-17T18:07:57-06:00",
+      "commits_30": 39
+    },
+    {
+      "nombre": "Proyecto privado",
+      "url": null,
+      "lenguaje": "Visual Basic .NET",
+      "ultimo": "2026-12-17T18:07:57-06:00",
+      "commits_30": 39
+    },
+    {
+      "nombre": "Proyecto privado",
+      "url": null,
+      "lenguaje": "Visual Basic .NET",
+      "ultimo": "2026-12-17T18:07:57-06:00",
+      "commits_30": 39
     }
   ],
   "github": {
