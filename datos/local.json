@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-19T07:00-06:00",
+  "generado": "2026-12-19T09:00-06:00",
   "commits_por_dia": {
     "2025-12-21": 0,
     "2025-12-22": 0,
@@ -364,13 +364,13 @@
     "2026-12-16": 10,
     "2026-12-17": 28,
     "2026-12-18": 55,
-    "2026-12-19": 4
+    "2026-12-19": 6
   },
   "totales": {
-    "commits_7": 138,
-    "commits_30": 403,
-    "lineas_agregadas_30": 225936,
-    "lineas_quitadas_30": 38088,
+    "commits_7": 140,
+    "commits_30": 405,
+    "lineas_agregadas_30": 268244,
+    "lineas_quitadas_30": 53210,
     "proyectos_activos_30": 7,
     "repos": 23,
     "carpetas_sin_git": 10
@@ -391,6 +391,13 @@
   },
   "recientes": [
     {
+      "nombre": "SGC · Sistema Gestor de Cuartos",
+      "url": null,
+      "lenguaje": "Visual Basic .NET",
+      "ultimo": "2026-12-19T07:22:07-06:00",
+      "commits_30": 147
+    },
+    {
       "nombre": "Proyecto privado",
       "url": null,
       "lenguaje": "Visual Basic .NET",
@@ -403,13 +410,6 @@
       "lenguaje": "JavaScript",
       "ultimo": "2026-12-18T23:02:20-06:00",
       "commits_30": 21
-    },
-    {
-      "nombre": "SGC · Sistema Gestor de Cuartos",
-      "url": null,
-      "lenguaje": "Visual Basic .NET",
-      "ultimo": "2026-12-18T22:49:17-06:00",
-      "commits_30": 146
     },
     {
       "nombre": "Proyecto privado",
