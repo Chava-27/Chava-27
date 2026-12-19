@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-19T11:00-06:00",
+  "generado": "2026-12-19T13:00-06:00",
   "commits_por_dia": {
     "2025-12-21": 0,
     "2025-12-22": 0,
@@ -364,26 +364,26 @@
     "2026-12-16": 10,
     "2026-12-17": 28,
     "2026-12-18": 55,
-    "2026-12-19": 13
+    "2026-12-19": 21
   },
   "totales": {
-    "commits_7": 147,
-    "commits_30": 412,
-    "lineas_agregadas_30": 271425,
-    "lineas_quitadas_30": 53426,
+    "commits_7": 155,
+    "commits_30": 420,
+    "lineas_agregadas_30": 273165,
+    "lineas_quitadas_30": 53511,
     "proyectos_activos_30": 7,
     "repos": 23,
     "carpetas_sin_git": 10
   },
   "lenguajes": {
-    "Visual Basic .NET": 6504808,
-    "Python": 4801570,
-    "HTML": 2146299,
-    "JavaScript": 1301186,
-    "SQL": 649449,
-    "CSS": 174734,
+    "Visual Basic .NET": 6497468,
+    "Python": 4817048,
+    "HTML": 2147721,
+    "JavaScript": 1336327,
+    "SQL": 669737,
+    "CSS": 175316,
     "TypeScript": 121667,
-    "PowerShell": 95234,
+    "PowerShell": 96628,
     "Shell": 41067,
     "Java": 41000,
     "Kotlin": 29407,
@@ -394,15 +394,22 @@
       "nombre": "Proyecto privado",
       "url": null,
       "lenguaje": "JavaScript",
-      "ultimo": "2026-12-19T10:36:56-06:00",
-      "commits_30": 24
+      "ultimo": "2026-12-19T12:59:13-06:00",
+      "commits_30": 26
     },
     {
       "nombre": "Proyecto privado",
       "url": null,
       "lenguaje": "Python",
-      "ultimo": "2026-12-19T10:36:20-06:00",
-      "commits_30": 4
+      "ultimo": "2026-12-19T12:57:22-06:00",
+      "commits_30": 6
+    },
+    {
+      "nombre": "SGC · Sistema Gestor de Cuartos",
+      "url": null,
+      "lenguaje": "Visual Basic .NET",
+      "ultimo": "2026-12-19T12:51:48-06:00",
+      "commits_30": 150
     },
     {
       "nombre": "Proyecto privado",
@@ -410,13 +417,6 @@
       "lenguaje": "Visual Basic .NET",
       "ultimo": "2026-12-19T10:14:52-06:00",
       "commits_30": 48
-    },
-    {
-      "nombre": "SGC · Sistema Gestor de Cuartos",
-      "url": null,
-      "lenguaje": "Visual Basic .NET",
-      "ultimo": "2026-12-19T07:22:07-06:00",
-      "commits_30": 147
     },
     {
       "nombre": "Proyecto privado",
