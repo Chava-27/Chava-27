@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-19T09:00-06:00",
+  "generado": "2026-12-19T11:00-06:00",
   "commits_por_dia": {
     "2025-12-21": 0,
     "2025-12-22": 0,
@@ -364,24 +364,24 @@
     "2026-12-16": 10,
     "2026-12-17": 28,
     "2026-12-18": 55,
-    "2026-12-19": 6
+    "2026-12-19": 13
   },
   "totales": {
-    "commits_7": 140,
-    "commits_30": 405,
-    "lineas_agregadas_30": 268244,
-    "lineas_quitadas_30": 53210,
+    "commits_7": 147,
+    "commits_30": 412,
+    "lineas_agregadas_30": 271425,
+    "lineas_quitadas_30": 53426,
     "proyectos_activos_30": 7,
     "repos": 23,
     "carpetas_sin_git": 10
   },
   "lenguajes": {
     "Visual Basic .NET": 6504808,
-    "Python": 4792173,
-    "HTML": 2145966,
-    "JavaScript": 1119969,
+    "Python": 4801570,
+    "HTML": 2146299,
+    "JavaScript": 1301186,
     "SQL": 649449,
-    "CSS": 162624,
+    "CSS": 174734,
     "TypeScript": 121667,
     "PowerShell": 95234,
     "Shell": 41067,
@@ -391,32 +391,32 @@
   },
   "recientes": [
     {
-      "nombre": "SGC · Sistema Gestor de Cuartos",
-      "url": null,
-      "lenguaje": "Visual Basic .NET",
-      "ultimo": "2026-12-19T07:22:07-06:00",
-      "commits_30": 147
-    },
-    {
-      "nombre": "Proyecto privado",
-      "url": null,
-      "lenguaje": "Visual Basic .NET",
-      "ultimo": "2026-12-19T02:23:25-06:00",
-      "commits_30": 47
-    },
-    {
       "nombre": "Proyecto privado",
       "url": null,
       "lenguaje": "JavaScript",
-      "ultimo": "2026-12-18T23:02:20-06:00",
-      "commits_30": 21
+      "ultimo": "2026-12-19T10:36:56-06:00",
+      "commits_30": 24
     },
     {
       "nombre": "Proyecto privado",
       "url": null,
       "lenguaje": "Python",
-      "ultimo": "2026-12-18T16:54:04-06:00",
-      "commits_30": 2
+      "ultimo": "2026-12-19T10:36:20-06:00",
+      "commits_30": 4
+    },
+    {
+      "nombre": "Proyecto privado",
+      "url": null,
+      "lenguaje": "Visual Basic .NET",
+      "ultimo": "2026-12-19T10:14:52-06:00",
+      "commits_30": 48
+    },
+    {
+      "nombre": "SGC · Sistema Gestor de Cuartos",
+      "url": null,
+      "lenguaje": "Visual Basic .NET",
+      "ultimo": "2026-12-19T07:22:07-06:00",
+      "commits_30": 147
     },
     {
       "nombre": "Proyecto privado",
