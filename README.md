@@ -9,14 +9,14 @@
   <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=flat-square&color=2c5364&labelColor=0f2027&logo=githubactions&logoColor=8fb8c9" alt="Perfil automático" />
   <img src="https://img.shields.io/badge/proyectos%20activos-7-2c5364?style=flat-square&labelColor=0f2027&logo=files&logoColor=8fb8c9" alt="proyectos activos: 7" />
   <img src="https://img.shields.io/badge/edad-22%20a%C3%B1os-2c5364?style=flat-square&labelColor=0f2027&logo=cakedotjs&logoColor=8fb8c9" alt="edad: 22 años" />
-  <img src="https://img.shields.io/badge/commits%20esta%20semana-171-2c5364?style=flat-square&labelColor=0f2027&logo=git&logoColor=8fb8c9" alt="commits esta semana: 171" />
+  <img src="https://img.shields.io/badge/commits%20esta%20semana-172-2c5364?style=flat-square&labelColor=0f2027&logo=git&logoColor=8fb8c9" alt="commits esta semana: 172" />
 </p>
 <!-- INSIGNIAS:FIN -->
 
 <!-- ANIMADO:INICIO -->
 <p align="center">
   <a href="https://github.com/Chava-27">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2800&pause=1100&color=8FB8C9&center=true&vCenter=true&width=860&height=56&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;171+commits+esta+semana+%C2%B7+7+proyectos+en+marcha;Ahora+mismo%3A+Python+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2840%25%29;%2B272%2C621+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+proyecto+p%C3%BAblico%3A+SGC-actualizaciones;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2800&pause=1100&color=8FB8C9&center=true&vCenter=true&width=860&height=56&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;172+commits+esta+semana+%C2%B7+7+proyectos+en+marcha;Ahora+mismo%3A+Python+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2840%25%29;%2B271%2C487+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+proyecto+p%C3%BAblico%3A+SGC-actualizaciones;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
   </a>
 </p>
 <!-- ANIMADO:FIN -->
@@ -40,11 +40,11 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 
 <!-- TALLER:INICIO -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/taller-oscuro.svg?v=8042dccc" /><img width="100%" src="assets/taller-claro.svg?v=277b951e" alt="Resumen del taller local" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/taller-oscuro.svg?v=bdecf7fc" /><img width="100%" src="assets/taller-claro.svg?v=3a36c11e" alt="Resumen del taller local" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/mapa-local-oscuro.svg?v=9e96c52f" /><img width="100%" src="assets/mapa-local-claro.svg?v=6e6a3608" alt="Commits locales por día" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/mapa-local-oscuro.svg?v=3aa42e67" /><img width="100%" src="assets/mapa-local-claro.svg?v=e3a36a9c" alt="Commits locales por día" /></picture>
 </p>
 
 **Lo último que toqué**
@@ -52,13 +52,13 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 | Proyecto | Lenguaje | Commits en 30 días | Última actividad |
 |---|---|---:|---|
 | 🔒 Proyecto privado | Python | 10 | 20/12/2026 |
-| **SGC · Sistema Gestor de Cuartos** | Visual Basic .NET | 154 | 20/12/2026 |
+| **SGC · Sistema Gestor de Cuartos** | Visual Basic .NET | 153 | 20/12/2026 |
 | 🔒 Proyecto privado | JavaScript | 31 | 19/12/2026 |
 | 🔒 Proyecto privado | Visual Basic .NET | 48 | 19/12/2026 |
 | 🔒 Proyecto privado | Python | 20 | 12/12/2026 |
 | 🔒 Proyecto privado | Python | 10 | 11/12/2026 |
 
-<sub>23 repos y 10 carpetas escaneadas en mi equipo · datos del 21/12/2026 03:00 (hora del centro de México)</sub>
+<sub>23 repos y 10 carpetas escaneadas en mi equipo · datos del 21/12/2026 05:00 (hora del centro de México)</sub>
 <!-- TALLER:FIN -->
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=3b51c21b" /><img width="100%" src="assets/divisor-claro.svg?v=c926b4ba" alt="" /></picture></p>
@@ -107,16 +107,16 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ## 📊 En GitHub
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=47fb500f" /><img width="49%" src="assets/estadisticas-claro.svg?v=9408ad66" alt="Estadísticas de GitHub" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=8518519f" /><img width="49%" src="assets/estadisticas-claro.svg?v=e7cf1ca6" alt="Estadísticas de GitHub" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=551ed236" /><img width="49%" src="assets/lenguajes-claro.svg?v=b43a9b20" alt="Lenguajes" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=5bce1857" /><img width="100%" src="assets/racha-claro.svg?v=ea531a3f" alt="Racha de contribuciones" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=c7133151" /><img width="100%" src="assets/racha-claro.svg?v=5f69aa9c" alt="Racha de contribuciones" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=4a5616a0" /><img width="100%" src="assets/actividad-claro.svg?v=8a171a68" alt="Contribuciones de los últimos 31 días" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=49215c46" /><img width="100%" src="assets/actividad-claro.svg?v=e69bbda4" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
 <p align="center">
