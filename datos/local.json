@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-21T21:00-06:00",
+  "generado": "2026-12-21T23:00-06:00",
   "commits_por_dia": {
     "2025-12-23": 0,
     "2025-12-24": 0,
@@ -364,13 +364,13 @@
     "2026-12-18": 55,
     "2026-12-19": 50,
     "2026-12-20": 13,
-    "2026-12-21": 10
+    "2026-12-21": 11
   },
   "totales": {
-    "commits_7": 180,
-    "commits_30": 405,
-    "lineas_agregadas_30": 237803,
-    "lineas_quitadas_30": 50570,
+    "commits_7": 181,
+    "commits_30": 406,
+    "lineas_agregadas_30": 237780,
+    "lineas_quitadas_30": 50555,
     "proyectos_activos_30": 7,
     "repos": 23,
     "carpetas_sin_git": 10
@@ -402,7 +402,7 @@
       "url": null,
       "lenguaje": "Visual Basic .NET",
       "ultimo": "2026-12-20T04:34:01-06:00",
-      "commits_30": 101
+      "commits_30": 100
     },
     {
       "nombre": "Proyecto privado",
