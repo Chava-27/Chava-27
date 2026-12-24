@@ -9,14 +9,14 @@
   <img src="https://img.shields.io/github/actions/workflow/status/Chava-27/Chava-27/perfil.yml?label=perfil%20autom%C3%A1tico&style=flat-square&color=2c5364&labelColor=0f2027&logo=githubactions&logoColor=8fb8c9" alt="Perfil automático" />
   <img src="https://img.shields.io/badge/proyectos%20activos-7-2c5364?style=flat-square&labelColor=0f2027&logo=files&logoColor=8fb8c9" alt="proyectos activos: 7" />
   <img src="https://img.shields.io/badge/edad-22%20a%C3%B1os-2c5364?style=flat-square&labelColor=0f2027&logo=cakedotjs&logoColor=8fb8c9" alt="edad: 22 años" />
-  <img src="https://img.shields.io/badge/commits%20esta%20semana-156-2c5364?style=flat-square&labelColor=0f2027&logo=git&logoColor=8fb8c9" alt="commits esta semana: 156" />
+  <img src="https://img.shields.io/badge/commits%20esta%20semana-157-2c5364?style=flat-square&labelColor=0f2027&logo=git&logoColor=8fb8c9" alt="commits esta semana: 157" />
 </p>
 <!-- INSIGNIAS:FIN -->
 
 <!-- ANIMADO:INICIO -->
 <p align="center">
   <a href="https://github.com/Chava-27">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2800&pause=1100&color=8FB8C9&center=true&vCenter=true&width=860&height=56&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;156+commits+esta+semana+%C2%B7+7+proyectos+en+marcha;Ahora+mismo%3A+Python+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2840%25%29;%2B219%2C676+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+proyecto+p%C3%BAblico%3A+SGC-actualizaciones;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2800&pause=1100&color=8FB8C9&center=true&vCenter=true&width=860&height=56&lines=Desarrollador+de+software+%C2%B7+22+a%C3%B1os;157+commits+esta+semana+%C2%B7+7+proyectos+en+marcha;Ahora+mismo%3A+Python+en+un+proyecto+privado;Mi+lenguaje+principal%3A+Visual+Basic+.NET+%2840%25%29;%2B219%2C682+l%C3%ADneas+escritas+en+30+d%C3%ADas;%C3%9Altimo+proyecto+p%C3%BAblico%3A+SGC-actualizaciones;Si+me+da+flojera+hacerlo+dos+veces%2C+lo+automatizo" alt="Lo que hago" />
   </a>
 </p>
 <!-- ANIMADO:FIN -->
@@ -40,11 +40,11 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 
 <!-- TALLER:INICIO -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/taller-oscuro.svg?v=7c03319e" /><img width="100%" src="assets/taller-claro.svg?v=fda44d10" alt="Resumen del taller local" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/taller-oscuro.svg?v=6c9e5cbb" /><img width="100%" src="assets/taller-claro.svg?v=7d0b4369" alt="Resumen del taller local" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/mapa-local-oscuro.svg?v=92021262" /><img width="100%" src="assets/mapa-local-claro.svg?v=7488dc19" alt="Commits locales por día" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/mapa-local-oscuro.svg?v=06ca9d3a" /><img width="100%" src="assets/mapa-local-claro.svg?v=8b4e0db1" alt="Commits locales por día" /></picture>
 </p>
 
 **Lo último que toqué**
@@ -58,7 +58,7 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 | 🔒 Proyecto privado | Python | 20 | 12/12/2026 |
 | 🔒 Proyecto privado | Python | 10 | 11/12/2026 |
 
-<sub>23 repos y 10 carpetas escaneadas en mi equipo · datos del 24/12/2026 05:00 (hora del centro de México)</sub>
+<sub>23 repos y 10 carpetas escaneadas en mi equipo · datos del 24/12/2026 07:00 (hora del centro de México)</sub>
 <!-- TALLER:FIN -->
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divisor-oscuro.svg?v=3b51c21b" /><img width="100%" src="assets/divisor-claro.svg?v=c926b4ba" alt="" /></picture></p>
@@ -107,16 +107,16 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ## 📊 En GitHub
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=e3c1fa31" /><img width="49%" src="assets/estadisticas-claro.svg?v=5bb95484" alt="Estadísticas de GitHub" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=d4c3ca95" /><img width="49%" src="assets/estadisticas-claro.svg?v=b24a9091" alt="Estadísticas de GitHub" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=551ed236" /><img width="49%" src="assets/lenguajes-claro.svg?v=b43a9b20" alt="Lenguajes" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=3263ba75" /><img width="100%" src="assets/racha-claro.svg?v=746d99c5" alt="Racha de contribuciones" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=2467e93d" /><img width="100%" src="assets/racha-claro.svg?v=9d01d651" alt="Racha de contribuciones" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=a9ec5570" /><img width="100%" src="assets/actividad-claro.svg?v=921a4ef3" alt="Contribuciones de los últimos 31 días" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=84ab0c1d" /><img width="100%" src="assets/actividad-claro.svg?v=48513965" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
 <p align="center">
