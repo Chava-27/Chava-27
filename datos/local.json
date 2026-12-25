@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-25T15:00-06:00",
+  "generado": "2026-12-25T17:01-06:00",
   "commits_por_dia": {
     "2025-12-27": 0,
     "2025-12-28": 0,
@@ -364,26 +364,26 @@
     "2026-12-22": 12,
     "2026-12-23": 12,
     "2026-12-24": 12,
-    "2026-12-25": 13
+    "2026-12-25": 29
   },
   "totales": {
-    "commits_7": 124,
-    "commits_30": 398,
-    "lineas_agregadas_30": 220396,
-    "lineas_quitadas_30": 48123,
+    "commits_7": 140,
+    "commits_30": 414,
+    "lineas_agregadas_30": 235591,
+    "lineas_quitadas_30": 50364,
     "proyectos_activos_30": 8,
     "repos": 24,
     "carpetas_sin_git": 10
   },
   "lenguajes": {
     "Visual Basic .NET": 6585375,
-    "Python": 4927421,
-    "HTML": 2214211,
-    "JavaScript": 1491059,
+    "Python": 5118887,
+    "HTML": 2226857,
+    "JavaScript": 1837510,
     "SQL": 689609,
-    "CSS": 219935,
+    "CSS": 301465,
+    "PowerShell": 144718,
     "TypeScript": 121667,
-    "PowerShell": 102940,
     "Shell": 41067,
     "Java": 41000,
     "Kotlin": 29407,
@@ -391,25 +391,25 @@
   },
   "recientes": [
     {
-      "nombre": "descarga-automatizada-musica",
-      "url": "https://github.com/Chava-27/descarga-automatizada-musica",
+      "nombre": "Proyecto privado",
+      "url": null,
       "lenguaje": "Python",
-      "ultimo": "2026-12-25T12:04:15-06:00",
-      "commits_30": 6
+      "ultimo": "2026-12-25T17:00:50-06:00",
+      "commits_30": 17
     },
     {
       "nombre": "Proyecto privado",
       "url": null,
-      "lenguaje": "Python",
-      "ultimo": "2026-12-25T11:53:23-06:00",
-      "commits_30": 12
+      "lenguaje": "JavaScript",
+      "ultimo": "2026-12-25T17:00:25-06:00",
+      "commits_30": 13
     },
     {
       "nombre": "Proyecto privado",
       "url": null,
-      "lenguaje": "HTML",
-      "ultimo": "2026-12-25T11:43:04-06:00",
-      "commits_30": 1
+      "lenguaje": "JavaScript",
+      "ultimo": "2026-12-25T16:33:44-06:00",
+      "commits_30": 4
     },
     {
       "nombre": "SGC · Sistema Gestor de Cuartos",
