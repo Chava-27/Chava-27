@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-25T11:00-06:00",
+  "generado": "2026-12-25T13:00-06:00",
   "commits_por_dia": {
     "2025-12-27": 0,
     "2025-12-28": 0,
@@ -364,26 +364,26 @@
     "2026-12-22": 12,
     "2026-12-23": 12,
     "2026-12-24": 12,
-    "2026-12-25": 5
+    "2026-12-25": 12
   },
   "totales": {
-    "commits_7": 116,
-    "commits_30": 390,
-    "lineas_agregadas_30": 216748,
-    "lineas_quitadas_30": 48032,
-    "proyectos_activos_30": 7,
-    "repos": 23,
+    "commits_7": 123,
+    "commits_30": 397,
+    "lineas_agregadas_30": 220367,
+    "lineas_quitadas_30": 48094,
+    "proyectos_activos_30": 8,
+    "repos": 24,
     "carpetas_sin_git": 10
   },
   "lenguajes": {
     "Visual Basic .NET": 6585375,
-    "Python": 4876341,
-    "HTML": 2171318,
-    "JavaScript": 1427786,
+    "Python": 4927421,
+    "HTML": 2214211,
+    "JavaScript": 1491059,
     "SQL": 689609,
-    "CSS": 197339,
+    "CSS": 219935,
     "TypeScript": 121667,
-    "PowerShell": 97059,
+    "PowerShell": 102940,
     "Shell": 41067,
     "Java": 41000,
     "Kotlin": 29407,
@@ -391,11 +391,25 @@
   },
   "recientes": [
     {
+      "nombre": "descarga-automatizada-musica",
+      "url": "https://github.com/Chava-27/descarga-automatizada-musica",
+      "lenguaje": "Python",
+      "ultimo": "2026-12-25T12:04:15-06:00",
+      "commits_30": 6
+    },
+    {
       "nombre": "Proyecto privado",
       "url": null,
       "lenguaje": "Python",
-      "ultimo": "2026-12-20T04:47:31-06:00",
-      "commits_30": 10
+      "ultimo": "2026-12-25T11:53:23-06:00",
+      "commits_30": 12
+    },
+    {
+      "nombre": "Proyecto privado",
+      "url": null,
+      "lenguaje": "HTML",
+      "ultimo": "2026-12-25T11:43:04-06:00",
+      "commits_30": 1
     },
     {
       "nombre": "SGC · Sistema Gestor de Cuartos",
@@ -417,20 +431,6 @@
       "lenguaje": "Visual Basic .NET",
       "ultimo": "2026-12-19T10:14:52-06:00",
       "commits_30": 48
-    },
-    {
-      "nombre": "Proyecto privado",
-      "url": null,
-      "lenguaje": "Python",
-      "ultimo": "2026-12-12T17:02:48-06:00",
-      "commits_30": 20
-    },
-    {
-      "nombre": "Proyecto privado",
-      "url": null,
-      "lenguaje": "Python",
-      "ultimo": "2026-12-11T11:00:00-06:00",
-      "commits_30": 7
     }
   ],
   "github": {
