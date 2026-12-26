@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-26T11:00-06:00",
+  "generado": "2026-12-26T13:00-06:00",
   "commits_por_dia": {
     "2025-12-28": 0,
     "2025-12-29": 0,
@@ -364,24 +364,24 @@
     "2026-12-23": 12,
     "2026-12-24": 12,
     "2026-12-25": 42,
-    "2026-12-26": 6
+    "2026-12-26": 12
   },
   "totales": {
-    "commits_7": 109,
-    "commits_30": 433,
-    "lineas_agregadas_30": 241734,
-    "lineas_quitadas_30": 51055,
-    "proyectos_activos_30": 8,
+    "commits_7": 115,
+    "commits_30": 439,
+    "lineas_agregadas_30": 247132,
+    "lineas_quitadas_30": 51424,
+    "proyectos_activos_30": 9,
     "repos": 24,
     "carpetas_sin_git": 10
   },
   "lenguajes": {
-    "Visual Basic .NET": 6585375,
-    "Python": 5255841,
-    "HTML": 2235807,
-    "JavaScript": 1952650,
+    "Visual Basic .NET": 6711868,
+    "Python": 5295396,
+    "HTML": 2237620,
+    "JavaScript": 2018135,
     "SQL": 689609,
-    "CSS": 321462,
+    "CSS": 325410,
     "PowerShell": 160763,
     "TypeScript": 121667,
     "Shell": 41067,
@@ -393,23 +393,30 @@
     {
       "nombre": "Proyecto privado",
       "url": null,
+      "lenguaje": "Visual Basic .NET",
+      "ultimo": "2026-12-26T12:11:38-06:00",
+      "commits_30": 2
+    },
+    {
+      "nombre": "Proyecto privado",
+      "url": null,
       "lenguaje": "JavaScript",
-      "ultimo": "2026-12-26T10:54:43-06:00",
-      "commits_30": 19
+      "ultimo": "2026-12-26T11:27:49-06:00",
+      "commits_30": 20
     },
     {
       "nombre": "Proyecto privado",
       "url": null,
       "lenguaje": "Python",
-      "ultimo": "2026-12-26T10:47:54-06:00",
-      "commits_30": 21
+      "ultimo": "2026-12-26T11:11:49-06:00",
+      "commits_30": 22
     },
     {
       "nombre": "Proyecto privado",
       "url": null,
       "lenguaje": "JavaScript",
-      "ultimo": "2026-12-26T10:41:45-06:00",
-      "commits_30": 7
+      "ultimo": "2026-12-26T11:07:13-06:00",
+      "commits_30": 8
     },
     {
       "nombre": "SGC · Sistema Gestor de Cuartos",
@@ -424,13 +431,6 @@
       "lenguaje": "JavaScript",
       "ultimo": "2026-12-19T18:18:08-06:00",
       "commits_30": 31
-    },
-    {
-      "nombre": "Proyecto privado",
-      "url": null,
-      "lenguaje": "Visual Basic .NET",
-      "ultimo": "2026-12-19T10:14:52-06:00",
-      "commits_30": 48
     }
   ],
   "github": {
