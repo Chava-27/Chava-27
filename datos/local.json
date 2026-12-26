@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-25T17:01-06:00",
+  "generado": "2026-12-25T20:48-06:00",
   "commits_por_dia": {
     "2025-12-27": 0,
     "2025-12-28": 0,
@@ -364,25 +364,25 @@
     "2026-12-22": 12,
     "2026-12-23": 12,
     "2026-12-24": 12,
-    "2026-12-25": 29
+    "2026-12-25": 39
   },
   "totales": {
-    "commits_7": 140,
-    "commits_30": 414,
-    "lineas_agregadas_30": 235591,
-    "lineas_quitadas_30": 50364,
+    "commits_7": 150,
+    "commits_30": 424,
+    "lineas_agregadas_30": 240040,
+    "lineas_quitadas_30": 50709,
     "proyectos_activos_30": 8,
     "repos": 24,
     "carpetas_sin_git": 10
   },
   "lenguajes": {
     "Visual Basic .NET": 6585375,
-    "Python": 5118887,
-    "HTML": 2226857,
-    "JavaScript": 1837510,
+    "Python": 5230777,
+    "HTML": 2233507,
+    "JavaScript": 1923511,
     "SQL": 689609,
-    "CSS": 301465,
-    "PowerShell": 144718,
+    "CSS": 314848,
+    "PowerShell": 146046,
     "TypeScript": 121667,
     "Shell": 41067,
     "Java": 41000,
@@ -393,23 +393,23 @@
     {
       "nombre": "Proyecto privado",
       "url": null,
-      "lenguaje": "Python",
-      "ultimo": "2026-12-25T17:00:50-06:00",
+      "lenguaje": "JavaScript",
+      "ultimo": "2026-12-25T17:55:05-06:00",
       "commits_30": 17
     },
     {
       "nombre": "Proyecto privado",
       "url": null,
       "lenguaje": "JavaScript",
-      "ultimo": "2026-12-25T17:00:25-06:00",
-      "commits_30": 13
+      "ultimo": "2026-12-25T17:40:27-06:00",
+      "commits_30": 6
     },
     {
       "nombre": "Proyecto privado",
       "url": null,
-      "lenguaje": "JavaScript",
-      "ultimo": "2026-12-25T16:33:44-06:00",
-      "commits_30": 4
+      "lenguaje": "Python",
+      "ultimo": "2026-12-25T17:39:35-06:00",
+      "commits_30": 20
     },
     {
       "nombre": "SGC · Sistema Gestor de Cuartos",
