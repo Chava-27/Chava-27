@@ -87,7 +87,6 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 
 | Proyecto | Qué hace | Tecnología |
 |---|---|---|
-| 🎵 [descarga-automatizada-musica](https://github.com/Chava-27/descarga-automatizada-musica) ⭐ 1 | Descarga en lote canciones de YouTube como MP3 desde una lista de texto: un clic, FFmpeg incluido, reintentos y búsqueda de respaldo. | Python, PowerShell |
 | 📶 [muestreo_internet](https://github.com/Chava-27/muestreo_internet) ⭐ 1 | Mide tu conexión una y otra vez (velocidad, latencia, jitter, pérdida, DNS, Wi-Fi) y diagnostica si la falla es tu red o tu proveedor. | Python |
 | 💳 [fraud_detection](https://github.com/Chava-27/fraud_detection) ⭐ 1 | Pipeline de Machine Learning que compara modelos para detectar transacciones fraudulentas, con reportes visuales y conclusiones con IA. Todo desde `config.yaml`. | Python, scikit-learn, XGBoost |
 | 🩺 [diabetes_detection](https://github.com/Chava-27/diabetes_detection) ⭐ 1 | Detección de diabetes con varios datasets, validación cruzada y optimización de hiperparámetros. | Python, scikit-learn |
@@ -107,16 +106,16 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 ## 📊 En GitHub
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=147f77c0" /><img width="49%" src="assets/estadisticas-claro.svg?v=20d8bac7" alt="Estadísticas de GitHub" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/estadisticas-oscuro.svg?v=9578f09f" /><img width="49%" src="assets/estadisticas-claro.svg?v=1b9cd0e2" alt="Estadísticas de GitHub" /></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lenguajes-oscuro.svg?v=cd7b6d5c" /><img width="49%" src="assets/lenguajes-claro.svg?v=077539da" alt="Lenguajes" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=b2040c0c" /><img width="100%" src="assets/racha-claro.svg?v=d083d02c" alt="Racha de contribuciones" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=5f64bcbd" /><img width="100%" src="assets/racha-claro.svg?v=485400a6" alt="Racha de contribuciones" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=10c12956" /><img width="100%" src="assets/actividad-claro.svg?v=a4317633" alt="Contribuciones de los últimos 31 días" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=fd250446" /><img width="100%" src="assets/actividad-claro.svg?v=967607d4" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
 <p align="center">
