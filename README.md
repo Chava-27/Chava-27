@@ -111,11 +111,11 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=5f64bcbd" /><img width="100%" src="assets/racha-claro.svg?v=485400a6" alt="Racha de contribuciones" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/racha-oscuro.svg?v=efb4af0d" /><img width="100%" src="assets/racha-claro.svg?v=02c4e3be" alt="Racha de contribuciones" /></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=63b3cd09" /><img width="100%" src="assets/actividad-claro.svg?v=fbdc7b81" alt="Contribuciones de los últimos 31 días" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=4fb5ba69" /><img width="100%" src="assets/actividad-claro.svg?v=6fcc482b" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
 <p align="center">
