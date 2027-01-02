@@ -115,7 +115,7 @@ Lo que pasa en mi carpeta de proyectos, contado por una tarea programada en mi c
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=af6e15f8" /><img width="100%" src="assets/actividad-claro.svg?v=9266fd24" alt="Contribuciones de los últimos 31 días" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/actividad-oscuro.svg?v=cb7ed551" /><img width="100%" src="assets/actividad-claro.svg?v=b4c5e8c5" alt="Contribuciones de los últimos 31 días" /></picture>
 </p>
 
 <p align="center">
